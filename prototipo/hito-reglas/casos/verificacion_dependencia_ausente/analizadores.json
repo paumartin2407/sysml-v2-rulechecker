@@ -1,0 +1,6248 @@
+{
+  "caso": "verificacion_dependencia_ausente",
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "archivos": {
+    "arquitectura.sysml": "a4a4409903404e93f66ad3f7a034cb713a03c362fb50008f2fc90d770d32257e",
+    "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+    "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b"
+  },
+  "piloto": {
+    "diagnosticos": [],
+    "elementos": [
+      {
+        "tipo": "Package",
+        "nombre": "Arquitectura",
+        "cualificado": "Arquitectura",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 1,
+          "columna": 1,
+          "offset": 0
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "Namespace",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "ownedMember": [
+          {
+            "tipo": "PartDefinition",
+            "nombre": "Arquitectura::Dron",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::dron",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ]
+      },
+      {
+        "tipo": "PartDefinition",
+        "nombre": "Dron",
+        "cualificado": "Arquitectura::Dron",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 4,
+          "columna": 5,
+          "offset": 96
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "Arquitectura",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "endFeature": [],
+        "ownedMember": [
+          {
+            "tipo": "AttributeUsage",
+            "nombre": "Arquitectura::Dron::masa",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::motor",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::control",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::bateria",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "ConnectionUsage",
+            "nombre": "Arquitectura::Dron::enlace",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedFeature": [
+          {
+            "tipo": "AttributeUsage",
+            "nombre": "Arquitectura::Dron::masa",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::motor",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::control",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::bateria",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "ConnectionUsage",
+            "nombre": "Arquitectura::Dron::enlace",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ]
+      },
+      {
+        "tipo": "AttributeUsage",
+        "nombre": "masa",
+        "cualificado": "Arquitectura::Dron::masa",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 5,
+          "columna": 9,
+          "offset": 120
+        },
+        "contenedor": {
+          "tipo": "FeatureMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "type": [
+          {
+            "tipo": "DataType",
+            "nombre": "ScalarValues::Real",
+            "proxy": false,
+            "archivo": "ScalarValues.kerml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [
+          {
+            "tipo": "Multiplicity",
+            "nombre": null,
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre": "motor",
+        "cualificado": "Arquitectura::Dron::motor",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 6,
+          "columna": 9,
+          "offset": 151
+        },
+        "contenedor": {
+          "tipo": "FeatureMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "type": [
+          {
+            "tipo": "PartDefinition",
+            "nombre": "TiposDron::Motor",
+            "proxy": false,
+            "archivo": "tipos.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [
+          {
+            "tipo": "Multiplicity",
+            "nombre": null,
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre": "control",
+        "cualificado": "Arquitectura::Dron::control",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 7,
+          "columna": 9,
+          "offset": 179
+        },
+        "contenedor": {
+          "tipo": "FeatureMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "type": [
+          {
+            "tipo": "PartDefinition",
+            "nombre": "TiposDron::Control",
+            "proxy": false,
+            "archivo": "tipos.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [
+          {
+            "tipo": "Multiplicity",
+            "nombre": null,
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre": "bateria",
+        "cualificado": "Arquitectura::Dron::bateria",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 8,
+          "columna": 9,
+          "offset": 211
+        },
+        "contenedor": {
+          "tipo": "FeatureMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "type": [
+          {
+            "tipo": "PartDefinition",
+            "nombre": "Parts::Part",
+            "proxy": false,
+            "archivo": "Parts.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [
+          {
+            "tipo": "Multiplicity",
+            "nombre": null,
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "ConnectionUsage",
+        "nombre": "enlace",
+        "cualificado": "Arquitectura::Dron::enlace",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 9,
+          "columna": 9,
+          "offset": 233
+        },
+        "contenedor": {
+          "tipo": "FeatureMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "type": [
+          {
+            "tipo": "ConnectionDefinition",
+            "nombre": "Connections::Connection",
+            "proxy": false,
+            "archivo": "Connections.sysml"
+          },
+          {
+            "tipo": "AssociationStructure",
+            "nombre": "Objects::BinaryLinkObject",
+            "proxy": false,
+            "archivo": "Objects.kerml"
+          }
+        ],
+        "source": [
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::control",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "target": [
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::motor",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "endFeature": [
+          {
+            "tipo": "ReferenceUsage",
+            "nombre": "Arquitectura::Dron::enlace::source",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "ReferenceUsage",
+            "nombre": "Arquitectura::Dron::enlace::target",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "relatedElement": [
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::control",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "PartUsage",
+            "nombre": "Arquitectura::Dron::motor",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedMember": [
+          {
+            "tipo": "ReferenceUsage",
+            "nombre": "Arquitectura::Dron::enlace::source",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "ReferenceUsage",
+            "nombre": "Arquitectura::Dron::enlace::target",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "ownedFeature": [
+          {
+            "tipo": "ReferenceUsage",
+            "nombre": "Arquitectura::Dron::enlace::source",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          {
+            "tipo": "ReferenceUsage",
+            "nombre": "Arquitectura::Dron::enlace::target",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ]
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre": "dron",
+        "cualificado": "Arquitectura::dron",
+        "archivo": "arquitectura.sysml",
+        "posicion": {
+          "linea": 11,
+          "columna": 5,
+          "offset": 287
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "Arquitectura",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        "type": [
+          {
+            "tipo": "PartDefinition",
+            "nombre": "Arquitectura::Dron",
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "Package",
+        "nombre": "Requisitos",
+        "cualificado": "Requisitos",
+        "archivo": "requisitos.sysml",
+        "posicion": {
+          "linea": 1,
+          "columna": 1,
+          "offset": 0
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "owner": {
+          "tipo": "Namespace",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "ownedMember": [
+          {
+            "tipo": "RequirementUsage",
+            "nombre": "Requisitos::autonomia",
+            "proxy": false,
+            "archivo": "requisitos.sysml"
+          },
+          {
+            "tipo": "RequirementUsage",
+            "nombre": "Requisitos::controlSeguro",
+            "proxy": false,
+            "archivo": "requisitos.sysml"
+          },
+          {
+            "tipo": "RequirementUsage",
+            "nombre": "Requisitos::pendienteVerificacion",
+            "proxy": false,
+            "archivo": "requisitos.sysml"
+          }
+        ]
+      },
+      {
+        "tipo": "RequirementUsage",
+        "nombre": "autonomia",
+        "cualificado": "Requisitos::autonomia",
+        "archivo": "requisitos.sysml",
+        "posicion": {
+          "linea": 2,
+          "columna": 5,
+          "offset": 25
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "Requisitos",
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "type": [
+          {
+            "tipo": "RequirementDefinition",
+            "nombre": "Requirements::RequirementCheck",
+            "proxy": false,
+            "archivo": "Requirements.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "RequirementUsage",
+        "nombre": "controlSeguro",
+        "cualificado": "Requisitos::controlSeguro",
+        "archivo": "requisitos.sysml",
+        "posicion": {
+          "linea": 3,
+          "columna": 5,
+          "offset": 52
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "Requisitos",
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "type": [
+          {
+            "tipo": "RequirementDefinition",
+            "nombre": "Requirements::RequirementCheck",
+            "proxy": false,
+            "archivo": "Requirements.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "RequirementUsage",
+        "nombre": "pendienteVerificacion",
+        "cualificado": "Requisitos::pendienteVerificacion",
+        "archivo": "requisitos.sysml",
+        "posicion": {
+          "linea": 4,
+          "columna": 5,
+          "offset": 83
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "Requisitos",
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        "type": [
+          {
+            "tipo": "RequirementDefinition",
+            "nombre": "Requirements::RequirementCheck",
+            "proxy": false,
+            "archivo": "Requirements.sysml"
+          }
+        ],
+        "endFeature": [],
+        "ownedMember": [],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "Package",
+        "nombre": "TiposDron",
+        "cualificado": "TiposDron",
+        "archivo": "tipos.sysml",
+        "posicion": {
+          "linea": 1,
+          "columna": 1,
+          "offset": 0
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        "owner": {
+          "tipo": "Namespace",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        "ownedMember": [
+          {
+            "tipo": "PartDefinition",
+            "nombre": "TiposDron::Motor",
+            "proxy": false,
+            "archivo": "tipos.sysml"
+          },
+          {
+            "tipo": "PartDefinition",
+            "nombre": "TiposDron::Control",
+            "proxy": false,
+            "archivo": "tipos.sysml"
+          }
+        ]
+      },
+      {
+        "tipo": "PartDefinition",
+        "nombre": "Motor",
+        "cualificado": "TiposDron::Motor",
+        "archivo": "tipos.sysml",
+        "posicion": {
+          "linea": 2,
+          "columna": 5,
+          "offset": 24
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "TiposDron",
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        "endFeature": [],
+        "ownedMember": [],
+        "ownedFeature": []
+      },
+      {
+        "tipo": "PartDefinition",
+        "nombre": "Control",
+        "cualificado": "TiposDron::Control",
+        "archivo": "tipos.sysml",
+        "posicion": {
+          "linea": 3,
+          "columna": 5,
+          "offset": 44
+        },
+        "contenedor": {
+          "tipo": "OwningMembership",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        "owner": {
+          "tipo": "Package",
+          "nombre": "TiposDron",
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        "endFeature": [],
+        "ownedMember": [],
+        "ownedFeature": []
+      }
+    ]
+  },
+  "toolkit": {
+    "diagnosticos": [],
+    "resumen": {
+      "errors": 0,
+      "hints": 0,
+      "infos": 0,
+      "suppressed": 0,
+      "warnings": 0
+    },
+    "convert_exit": 0,
+    "convert_error": "",
+    "elementos": [
+      {
+        "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b",
+        "@type": "Namespace",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "c5d9bac4-2899-524f-8adf-894bca8ff41b",
+        "importedMembership": [],
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "member": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "b3ac7d2e-7178-5a33-b604-c292c995726a"
+          }
+        ],
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "ownedImport": [],
+        "ownedMember": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "b3ac7d2e-7178-5a33-b604-c292c995726a"
+          }
+        ],
+        "ownedRelationship": [
+          {
+            "@id": "b3ac7d2e-7178-5a33-b604-c292c995726a"
+          }
+        ],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "shortName": null,
+        "textualRepresentation": []
+      },
+      {
+        "@id": "b3ac7d2e-7178-5a33-b604-c292c995726a",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "b3ac7d2e-7178-5a33-b604-c292c995726a",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "memberElementId": "2125e647-41a9-5382-86b2-0215c6e5a219",
+        "memberName": "Arquitectura",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "ownedMemberElementId": "2125e647-41a9-5382-86b2-0215c6e5a219",
+        "ownedMemberName": "Arquitectura",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b"
+          },
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b"
+          }
+        ],
+        "target": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "2125e647-41a9-5382-86b2-0215c6e5a219",
+        "@type": "Package",
+        "aliasIds": [],
+        "declaredName": "Arquitectura",
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "2125e647-41a9-5382-86b2-0215c6e5a219",
+        "filterCondition": [],
+        "importedMembership": [],
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "member": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "126298a4-72fd-5139-9560-9b9abe3f5ac8"
+          },
+          {
+            "@id": "b924f3a0-b08a-5c40-8a65-1a8f3c808193"
+          }
+        ],
+        "name": "Arquitectura",
+        "ownedAnnotation": [],
+        "ownedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "ownedImport": [
+          {
+            "@id": "ac221c39-ef12-5da7-8063-28bcc6dfabe9"
+          },
+          {
+            "@id": "5a2462dd-9c3b-568e-9883-f988f40ede6f"
+          }
+        ],
+        "ownedMember": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "126298a4-72fd-5139-9560-9b9abe3f5ac8"
+          },
+          {
+            "@id": "b924f3a0-b08a-5c40-8a65-1a8f3c808193"
+          }
+        ],
+        "ownedRelationship": [
+          {
+            "@id": "ac221c39-ef12-5da7-8063-28bcc6dfabe9"
+          },
+          {
+            "@id": "5a2462dd-9c3b-568e-9883-f988f40ede6f"
+          },
+          {
+            "@id": "126298a4-72fd-5139-9560-9b9abe3f5ac8"
+          },
+          {
+            "@id": "b924f3a0-b08a-5c40-8a65-1a8f3c808193"
+          }
+        ],
+        "owner": {
+          "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b"
+        },
+        "owningMembership": {
+          "@id": "b3ac7d2e-7178-5a33-b604-c292c995726a"
+        },
+        "owningNamespace": {
+          "@id": "c5d9bac4-2899-524f-8adf-894bca8ff41b"
+        },
+        "owningRelationship": {
+          "@id": "b3ac7d2e-7178-5a33-b604-c292c995726a"
+        },
+        "qualifiedName": "Arquitectura",
+        "shortName": null,
+        "textualRepresentation": []
+      },
+      {
+        "@id": "ac221c39-ef12-5da7-8063-28bcc6dfabe9",
+        "@type": "NamespaceImport",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "ac221c39-ef12-5da7-8063-28bcc6dfabe9",
+        "importOwningNamespace": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "importedElement": {
+          "@id": "40bb440c-5036-58e1-8675-5afccb8b8f1d"
+        },
+        "importedNamespace": {
+          "@id": "40bb440c-5036-58e1-8675-5afccb8b8f1d"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isImportAll": false,
+        "isLibraryElement": false,
+        "isRecursive": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          },
+          {
+            "@id": "40bb440c-5036-58e1-8675-5afccb8b8f1d"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "target": [
+          {
+            "@id": "40bb440c-5036-58e1-8675-5afccb8b8f1d"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "private"
+      },
+      {
+        "@id": "5a2462dd-9c3b-568e-9883-f988f40ede6f",
+        "@type": "NamespaceImport",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "5a2462dd-9c3b-568e-9883-f988f40ede6f",
+        "importOwningNamespace": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "importedElement": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "importedNamespace": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isImportAll": false,
+        "isLibraryElement": false,
+        "isRecursive": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          },
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "target": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "private"
+      },
+      {
+        "@id": "126298a4-72fd-5139-9560-9b9abe3f5ac8",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "126298a4-72fd-5139-9560-9b9abe3f5ac8",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "memberElementId": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74",
+        "memberName": "Dron",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "ownedMemberElementId": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74",
+        "ownedMemberName": "Dron",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          },
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "target": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74",
+        "@type": "PartDefinition",
+        "aliasIds": [],
+        "declaredName": "Dron",
+        "declaredShortName": null,
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "documentation": [],
+        "elementId": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74",
+        "endFeature": [],
+        "feature": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "featureMembership": [
+          {
+            "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+          },
+          {
+            "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+          },
+          {
+            "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+          },
+          {
+            "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+          },
+          {
+            "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+          }
+        ],
+        "importedMembership": [],
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isConjugated": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isSufficient": false,
+        "isVariation": false,
+        "member": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+          },
+          {
+            "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+          },
+          {
+            "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+          },
+          {
+            "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+          },
+          {
+            "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+          }
+        ],
+        "multiplicity": null,
+        "name": "Dron",
+        "output": [],
+        "ownedAction": [],
+        "ownedAllocation": [],
+        "ownedAnalysisCase": [],
+        "ownedAnnotation": [],
+        "ownedAttribute": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          }
+        ],
+        "ownedCalculation": [],
+        "ownedCase": [],
+        "ownedConcern": [],
+        "ownedConjugator": null,
+        "ownedConnection": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedConstraint": [],
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedEndFeature": [],
+        "ownedEnumeration": [],
+        "ownedFeature": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedFeatureMembership": [
+          {
+            "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+          },
+          {
+            "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+          },
+          {
+            "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+          },
+          {
+            "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+          },
+          {
+            "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+          }
+        ],
+        "ownedFlow": [],
+        "ownedImport": [],
+        "ownedInterface": [],
+        "ownedIntersecting": [],
+        "ownedItem": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedMember": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+          },
+          {
+            "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+          },
+          {
+            "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+          },
+          {
+            "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+          },
+          {
+            "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+          }
+        ],
+        "ownedMetadata": [],
+        "ownedOccurrence": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedPart": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedPort": [],
+        "ownedReference": [],
+        "ownedRelationship": [
+          {
+            "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+          },
+          {
+            "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+          },
+          {
+            "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+          },
+          {
+            "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+          },
+          {
+            "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+          },
+          {
+            "@id": "7c16a4df-932a-56df-8ede-e794f67c3965"
+          }
+        ],
+        "ownedRendering": [],
+        "ownedRequirement": [],
+        "ownedSpecialization": [
+          {
+            "@id": "7c16a4df-932a-56df-8ede-e794f67c3965"
+          }
+        ],
+        "ownedState": [],
+        "ownedSubclassification": [
+          {
+            "@id": "7c16a4df-932a-56df-8ede-e794f67c3965"
+          }
+        ],
+        "ownedTransition": [],
+        "ownedUnioning": [],
+        "ownedUsage": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedUseCase": [],
+        "ownedVerificationCase": [],
+        "ownedView": [],
+        "ownedViewpoint": [],
+        "owner": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningMembership": {
+          "@id": "126298a4-72fd-5139-9560-9b9abe3f5ac8"
+        },
+        "owningNamespace": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningRelationship": {
+          "@id": "126298a4-72fd-5139-9560-9b9abe3f5ac8"
+        },
+        "qualifiedName": "Arquitectura::Dron",
+        "shortName": null,
+        "textualRepresentation": [],
+        "unioningType": [],
+        "usage": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78",
+        "@type": "FeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "17a375ca-578a-56d2-9e6f-1fdb561b5c78",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "memberElementId": "034929af-dcd1-51b3-a28f-e37ad50daffc",
+        "memberName": "masa",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "ownedMemberElementId": "034929af-dcd1-51b3-a28f-e37ad50daffc",
+        "ownedMemberFeature": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "ownedMemberName": "masa",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "target": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc",
+        "@type": "AttributeUsage",
+        "aliasIds": [],
+        "attributeDefinition": [
+          {
+            "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+          }
+        ],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": "masa",
+        "declaredShortName": null,
+        "definition": [
+          {
+            "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+          }
+        ],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "034929af-dcd1-51b3-a28f-e37ad50daffc",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "masa",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "6f5b0faa-91d2-5a2a-b028-9bdbe1910d7a"
+          },
+          {
+            "@id": "dd65f4da-193b-51fa-b5b2-61e8623150d4"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "6f5b0faa-91d2-5a2a-b028-9bdbe1910d7a"
+          },
+          {
+            "@id": "dd65f4da-193b-51fa-b5b2-61e8623150d4"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "dd65f4da-193b-51fa-b5b2-61e8623150d4"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [
+          {
+            "@id": "6f5b0faa-91d2-5a2a-b028-9bdbe1910d7a"
+          }
+        ],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningDefinition": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningFeatureMembership": {
+          "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+        },
+        "owningMembership": {
+          "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+        },
+        "owningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": {
+          "@id": "17a375ca-578a-56d2-9e6f-1fdb561b5c78"
+        },
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningUsage": null,
+        "qualifiedName": "Arquitectura::Dron::masa",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [
+          {
+            "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+          }
+        ],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "6f5b0faa-91d2-5a2a-b028-9bdbe1910d7a",
+        "@type": "FeatureTyping",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "6f5b0faa-91d2-5a2a-b028-9bdbe1910d7a",
+        "general": {
+          "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          }
+        ],
+        "specific": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "target": [
+          {
+            "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+          }
+        ],
+        "textualRepresentation": [],
+        "type": {
+          "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31"
+        },
+        "typedFeature": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        }
+      },
+      {
+        "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b",
+        "@type": "FeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "91cd2b00-e5c6-5f4e-bd13-454469cf973b",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "memberElementId": "5403ad48-5cab-57a9-9813-7c544ce276da",
+        "memberName": "motor",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "ownedMemberElementId": "5403ad48-5cab-57a9-9813-7c544ce276da",
+        "ownedMemberFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "ownedMemberName": "motor",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "target": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "5403ad48-5cab-57a9-9813-7c544ce276da",
+        "@type": "PartUsage",
+        "aliasIds": [],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": "motor",
+        "declaredShortName": null,
+        "definition": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "5403ad48-5cab-57a9-9813-7c544ce276da",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": true,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": false,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "itemDefinition": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "motor",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "0384a9e1-d8b8-598a-99e0-ff753772e0dc"
+          },
+          {
+            "@id": "c0692990-2fa8-52d9-a262-e8cd3fa50dff"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "0384a9e1-d8b8-598a-99e0-ff753772e0dc"
+          },
+          {
+            "@id": "c0692990-2fa8-52d9-a262-e8cd3fa50dff"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "c0692990-2fa8-52d9-a262-e8cd3fa50dff"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [
+          {
+            "@id": "0384a9e1-d8b8-598a-99e0-ff753772e0dc"
+          }
+        ],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningDefinition": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningFeatureMembership": {
+          "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+        },
+        "owningMembership": {
+          "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+        },
+        "owningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": {
+          "@id": "91cd2b00-e5c6-5f4e-bd13-454469cf973b"
+        },
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningUsage": null,
+        "partDefinition": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "portionKind": null,
+        "qualifiedName": "Arquitectura::Dron::motor",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "0384a9e1-d8b8-598a-99e0-ff753772e0dc",
+        "@type": "FeatureTyping",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "0384a9e1-d8b8-598a-99e0-ff753772e0dc",
+        "general": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "specific": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "target": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "textualRepresentation": [],
+        "type": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "typedFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        }
+      },
+      {
+        "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114",
+        "@type": "FeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "memberElementId": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac",
+        "memberName": "control",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "ownedMemberElementId": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac",
+        "ownedMemberFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "ownedMemberName": "control",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "target": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac",
+        "@type": "PartUsage",
+        "aliasIds": [],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": "control",
+        "declaredShortName": null,
+        "definition": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": true,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": false,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "itemDefinition": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "control",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "227aba47-b45a-59dd-b83f-21f86f67dbff"
+          },
+          {
+            "@id": "a1f7f35d-9902-5cb4-95d9-2ff7be413b70"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "227aba47-b45a-59dd-b83f-21f86f67dbff"
+          },
+          {
+            "@id": "a1f7f35d-9902-5cb4-95d9-2ff7be413b70"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "a1f7f35d-9902-5cb4-95d9-2ff7be413b70"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [
+          {
+            "@id": "227aba47-b45a-59dd-b83f-21f86f67dbff"
+          }
+        ],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningDefinition": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningFeatureMembership": {
+          "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+        },
+        "owningMembership": {
+          "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+        },
+        "owningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": {
+          "@id": "99b3fa3e-713a-5e29-8a5d-62bbce0d1114"
+        },
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningUsage": null,
+        "partDefinition": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "portionKind": null,
+        "qualifiedName": "Arquitectura::Dron::control",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "227aba47-b45a-59dd-b83f-21f86f67dbff",
+        "@type": "FeatureTyping",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "227aba47-b45a-59dd-b83f-21f86f67dbff",
+        "general": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "specific": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "target": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "textualRepresentation": [],
+        "type": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "typedFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        }
+      },
+      {
+        "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543",
+        "@type": "FeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "2cd09adf-8cbd-5368-8b06-de68f7e19543",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "memberElementId": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045",
+        "memberName": "bateria",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "ownedMemberElementId": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045",
+        "ownedMemberFeature": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "ownedMemberName": "bateria",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "target": [
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045",
+        "@type": "PartUsage",
+        "aliasIds": [],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": "bateria",
+        "declaredShortName": null,
+        "definition": [],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": true,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": false,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "itemDefinition": [],
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "bateria",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "7137c310-2993-52aa-9021-573b0100244d"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "7137c310-2993-52aa-9021-573b0100244d"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "7137c310-2993-52aa-9021-573b0100244d"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningDefinition": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningFeatureMembership": {
+          "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+        },
+        "owningMembership": {
+          "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+        },
+        "owningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": {
+          "@id": "2cd09adf-8cbd-5368-8b06-de68f7e19543"
+        },
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningUsage": null,
+        "partDefinition": [],
+        "portionKind": null,
+        "qualifiedName": "Arquitectura::Dron::bateria",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "329c808c-40e1-5346-b8b3-367129d50ab2",
+        "@type": "FeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "329c808c-40e1-5346-b8b3-367129d50ab2",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "memberElementId": "22593416-7f59-5484-be91-05f38515e3aa",
+        "memberName": "enlace",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "ownedMemberElementId": "22593416-7f59-5484-be91-05f38515e3aa",
+        "ownedMemberFeature": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "ownedMemberName": "enlace",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "target": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "22593416-7f59-5484-be91-05f38515e3aa",
+        "@type": "ConnectionUsage",
+        "aliasIds": [],
+        "association": [],
+        "chainingFeature": [],
+        "connectionDefinition": [],
+        "connectorEnd": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "crossFeature": null,
+        "declaredName": "enlace",
+        "declaredShortName": null,
+        "defaultFeaturingType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "definition": [],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "22593416-7f59-5484-be91-05f38515e3aa",
+        "endFeature": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "endOwningType": null,
+        "feature": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "featureMembership": [
+          {
+            "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+          },
+          {
+            "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+          }
+        ],
+        "featureTarget": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": true,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": false,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "itemDefinition": [],
+        "mayTimeVary": null,
+        "member": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+          },
+          {
+            "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+          }
+        ],
+        "multiplicity": null,
+        "name": "enlace",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "ownedEndFeature": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "ownedFeature": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [
+          {
+            "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+          },
+          {
+            "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+          }
+        ],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+          },
+          {
+            "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+          }
+        ],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelatedElement": [],
+        "ownedRelationship": [
+          {
+            "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+          },
+          {
+            "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+          },
+          {
+            "@id": "2c108fb7-ade0-5691-abf2-77560f1e1802"
+          },
+          {
+            "@id": "57f4e15d-2d89-5277-a635-07db2865fa87"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "2c108fb7-ade0-5691-abf2-77560f1e1802"
+          },
+          {
+            "@id": "57f4e15d-2d89-5277-a635-07db2865fa87"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "2c108fb7-ade0-5691-abf2-77560f1e1802"
+          },
+          {
+            "@id": "57f4e15d-2d89-5277-a635-07db2865fa87"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningDefinition": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningFeatureMembership": {
+          "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+        },
+        "owningMembership": {
+          "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+        },
+        "owningNamespace": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelatedElement": null,
+        "owningRelationship": {
+          "@id": "329c808c-40e1-5346-b8b3-367129d50ab2"
+        },
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningUsage": null,
+        "partDefinition": [],
+        "portionKind": null,
+        "qualifiedName": "Arquitectura::Dron::enlace",
+        "relatedElement": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "relatedFeature": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "sourceFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "target": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "targetFeature": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "textualRepresentation": [],
+        "type": [],
+        "unioningType": [],
+        "usage": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3",
+        "@type": "EndFeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "memberElementId": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8",
+        "memberName": "source",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "ownedMemberElementId": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8",
+        "ownedMemberFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "ownedMemberName": "source",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          },
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "target": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8",
+        "@type": "ReferenceUsage",
+        "aliasIds": [],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": null,
+        "declaredShortName": null,
+        "definition": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8",
+        "endFeature": [],
+        "endOwningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": true,
+        "isDerived": false,
+        "isEnd": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": true,
+        "isVariation": false,
+        "mayTimeVary": true,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "source",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [
+          {
+            "@id": "722edd68-5c42-5ff7-8a32-b6f88512b758"
+          }
+        ],
+        "ownedReferenceSubsetting": {
+          "@id": "8b642af9-d02a-5516-bf30-823b7a17179b"
+        },
+        "ownedRelationship": [
+          {
+            "@id": "8b642af9-d02a-5516-bf30-823b7a17179b"
+          },
+          {
+            "@id": "722edd68-5c42-5ff7-8a32-b6f88512b758"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "8b642af9-d02a-5516-bf30-823b7a17179b"
+          },
+          {
+            "@id": "722edd68-5c42-5ff7-8a32-b6f88512b758"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "8b642af9-d02a-5516-bf30-823b7a17179b"
+          },
+          {
+            "@id": "722edd68-5c42-5ff7-8a32-b6f88512b758"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningDefinition": null,
+        "owningFeatureMembership": {
+          "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+        },
+        "owningMembership": {
+          "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+        },
+        "owningNamespace": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningRelationship": {
+          "@id": "ab5d8b5e-eb34-5135-8074-9b0ac06552a3"
+        },
+        "owningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningUsage": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "qualifiedName": "Arquitectura::Dron::enlace::source",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "8b642af9-d02a-5516-bf30-823b7a17179b",
+        "@type": "ReferenceSubsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "8b642af9-d02a-5516-bf30-823b7a17179b",
+        "general": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "qualifiedName": null,
+        "referencedFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "referencingFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "relatedElement": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          }
+        ],
+        "specific": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "subsettedFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "subsettingFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "target": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0",
+        "@type": "EndFeatureMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "acad33c1-c6e3-57f9-a383-959dcbd03ee0",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "memberElementId": "d010aa46-42df-5048-83d0-9b78c95fb45e",
+        "memberName": "target",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "ownedMemberElementId": "d010aa46-42df-5048-83d0-9b78c95fb45e",
+        "ownedMemberFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "ownedMemberName": "target",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          },
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "target": [
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e",
+        "@type": "ReferenceUsage",
+        "aliasIds": [],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": null,
+        "declaredShortName": null,
+        "definition": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "d010aa46-42df-5048-83d0-9b78c95fb45e",
+        "endFeature": [],
+        "endOwningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": true,
+        "isDerived": false,
+        "isEnd": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": true,
+        "isVariation": false,
+        "mayTimeVary": true,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "target",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [
+          {
+            "@id": "7f75e117-7a51-5624-8e1b-0adccb0cbf2d"
+          }
+        ],
+        "ownedReferenceSubsetting": {
+          "@id": "28042283-b802-5fe0-9835-21db1ab17140"
+        },
+        "ownedRelationship": [
+          {
+            "@id": "28042283-b802-5fe0-9835-21db1ab17140"
+          },
+          {
+            "@id": "7f75e117-7a51-5624-8e1b-0adccb0cbf2d"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "28042283-b802-5fe0-9835-21db1ab17140"
+          },
+          {
+            "@id": "7f75e117-7a51-5624-8e1b-0adccb0cbf2d"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "28042283-b802-5fe0-9835-21db1ab17140"
+          },
+          {
+            "@id": "7f75e117-7a51-5624-8e1b-0adccb0cbf2d"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningDefinition": null,
+        "owningFeatureMembership": {
+          "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+        },
+        "owningMembership": {
+          "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+        },
+        "owningNamespace": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningRelationship": {
+          "@id": "acad33c1-c6e3-57f9-a383-959dcbd03ee0"
+        },
+        "owningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningUsage": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "qualifiedName": "Arquitectura::Dron::enlace::target",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "28042283-b802-5fe0-9835-21db1ab17140",
+        "@type": "ReferenceSubsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "28042283-b802-5fe0-9835-21db1ab17140",
+        "general": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "qualifiedName": null,
+        "referencedFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "referencingFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "relatedElement": [
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          },
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "specific": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "subsettedFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "subsettingFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "target": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "b924f3a0-b08a-5c40-8a65-1a8f3c808193",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "b924f3a0-b08a-5c40-8a65-1a8f3c808193",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "memberElementId": "d86eef53-c4fc-5a10-a2c1-94512f48fb41",
+        "memberName": "dron",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "ownedMemberElementId": "d86eef53-c4fc-5a10-a2c1-94512f48fb41",
+        "ownedMemberName": "dron",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          },
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+          }
+        ],
+        "target": [
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41",
+        "@type": "PartUsage",
+        "aliasIds": [],
+        "chainingFeature": [],
+        "crossFeature": null,
+        "declaredName": "dron",
+        "declaredShortName": null,
+        "definition": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "d86eef53-c4fc-5a10-a2c1-94512f48fb41",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "featuringType": [],
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "itemDefinition": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "dron",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "b46d8989-c2ee-599b-9e75-fd1307475f69"
+          },
+          {
+            "@id": "1f6a4d9c-faf7-5085-abb5-71a91e2dc874"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "b46d8989-c2ee-599b-9e75-fd1307475f69"
+          },
+          {
+            "@id": "1f6a4d9c-faf7-5085-abb5-71a91e2dc874"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "1f6a4d9c-faf7-5085-abb5-71a91e2dc874"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [
+          {
+            "@id": "b46d8989-c2ee-599b-9e75-fd1307475f69"
+          }
+        ],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningDefinition": null,
+        "owningFeatureMembership": null,
+        "owningMembership": {
+          "@id": "b924f3a0-b08a-5c40-8a65-1a8f3c808193"
+        },
+        "owningNamespace": {
+          "@id": "2125e647-41a9-5382-86b2-0215c6e5a219"
+        },
+        "owningRelationship": {
+          "@id": "b924f3a0-b08a-5c40-8a65-1a8f3c808193"
+        },
+        "owningType": null,
+        "owningUsage": null,
+        "partDefinition": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "portionKind": null,
+        "qualifiedName": "Arquitectura::dron",
+        "shortName": null,
+        "textualRepresentation": [],
+        "type": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "b46d8989-c2ee-599b-9e75-fd1307475f69",
+        "@type": "FeatureTyping",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "b46d8989-c2ee-599b-9e75-fd1307475f69",
+        "general": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "specific": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "target": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "textualRepresentation": [],
+        "type": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "typedFeature": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        }
+      },
+      {
+        "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e",
+        "@type": "Namespace",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e",
+        "importedMembership": [],
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "member": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "8719e306-33df-5c3a-b69c-a133a9c0ec36"
+          }
+        ],
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "ownedImport": [],
+        "ownedMember": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "8719e306-33df-5c3a-b69c-a133a9c0ec36"
+          }
+        ],
+        "ownedRelationship": [
+          {
+            "@id": "8719e306-33df-5c3a-b69c-a133a9c0ec36"
+          }
+        ],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "shortName": null,
+        "textualRepresentation": []
+      },
+      {
+        "@id": "8719e306-33df-5c3a-b69c-a133a9c0ec36",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "8719e306-33df-5c3a-b69c-a133a9c0ec36",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "memberElementId": "ba59b94a-109a-5cfa-bca8-c168227f69e5",
+        "memberName": "Requisitos",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "ownedMemberElementId": "ba59b94a-109a-5cfa-bca8-c168227f69e5",
+        "ownedMemberName": "Requisitos",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e"
+          },
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e"
+          }
+        ],
+        "target": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5",
+        "@type": "Package",
+        "aliasIds": [],
+        "declaredName": "Requisitos",
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "ba59b94a-109a-5cfa-bca8-c168227f69e5",
+        "filterCondition": [],
+        "importedMembership": [],
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "member": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "d88076c2-dbc8-508b-94da-ad5155355ced"
+          },
+          {
+            "@id": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9"
+          },
+          {
+            "@id": "41d6c159-0dcb-5a8f-81c0-0c9658134b22"
+          }
+        ],
+        "name": "Requisitos",
+        "ownedAnnotation": [],
+        "ownedElement": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "ownedImport": [],
+        "ownedMember": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "d88076c2-dbc8-508b-94da-ad5155355ced"
+          },
+          {
+            "@id": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9"
+          },
+          {
+            "@id": "41d6c159-0dcb-5a8f-81c0-0c9658134b22"
+          }
+        ],
+        "ownedRelationship": [
+          {
+            "@id": "d88076c2-dbc8-508b-94da-ad5155355ced"
+          },
+          {
+            "@id": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9"
+          },
+          {
+            "@id": "41d6c159-0dcb-5a8f-81c0-0c9658134b22"
+          }
+        ],
+        "owner": {
+          "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e"
+        },
+        "owningMembership": {
+          "@id": "8719e306-33df-5c3a-b69c-a133a9c0ec36"
+        },
+        "owningNamespace": {
+          "@id": "8dc92911-c97b-5bfd-bddb-47a69ac16b5e"
+        },
+        "owningRelationship": {
+          "@id": "8719e306-33df-5c3a-b69c-a133a9c0ec36"
+        },
+        "qualifiedName": "Requisitos",
+        "shortName": null,
+        "textualRepresentation": []
+      },
+      {
+        "@id": "d88076c2-dbc8-508b-94da-ad5155355ced",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "d88076c2-dbc8-508b-94da-ad5155355ced",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "memberElementId": "26d9f342-ee0c-579e-be12-99558c724a12",
+        "memberName": "autonomia",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "ownedMemberElementId": "26d9f342-ee0c-579e-be12-99558c724a12",
+        "ownedMemberName": "autonomia",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          },
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "target": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "26d9f342-ee0c-579e-be12-99558c724a12",
+        "@type": "RequirementUsage",
+        "actorParameter": [],
+        "aliasIds": [],
+        "assumedConstraint": [],
+        "behavior": [],
+        "chainingFeature": [],
+        "constraintDefinition": null,
+        "crossFeature": null,
+        "declaredName": "autonomia",
+        "declaredShortName": null,
+        "definition": [],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "26d9f342-ee0c-579e-be12-99558c724a12",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "featuringType": [],
+        "framedConcern": [],
+        "function": null,
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isModelLevelEvaluable": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "autonomia",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "ef48e8cb-6b06-515f-ae62-90fcda635238"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "ef48e8cb-6b06-515f-ae62-90fcda635238"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "ef48e8cb-6b06-515f-ae62-90fcda635238"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningDefinition": null,
+        "owningFeatureMembership": null,
+        "owningMembership": {
+          "@id": "d88076c2-dbc8-508b-94da-ad5155355ced"
+        },
+        "owningNamespace": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningRelationship": {
+          "@id": "d88076c2-dbc8-508b-94da-ad5155355ced"
+        },
+        "owningType": null,
+        "owningUsage": null,
+        "parameter": [],
+        "portionKind": null,
+        "predicate": null,
+        "qualifiedName": "Requisitos::autonomia",
+        "reqId": null,
+        "requiredConstraint": [],
+        "requirementDefinition": null,
+        "result": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "shortName": null,
+        "stakeholderParameter": [],
+        "subjectParameter": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "text": [],
+        "textualRepresentation": [],
+        "type": [],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "memberElementId": "04fdba89-564f-5f31-b347-c7632e1c7630",
+        "memberName": "controlSeguro",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "ownedMemberElementId": "04fdba89-564f-5f31-b347-c7632e1c7630",
+        "ownedMemberName": "controlSeguro",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          },
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "target": [
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "04fdba89-564f-5f31-b347-c7632e1c7630",
+        "@type": "RequirementUsage",
+        "actorParameter": [],
+        "aliasIds": [],
+        "assumedConstraint": [],
+        "behavior": [],
+        "chainingFeature": [],
+        "constraintDefinition": null,
+        "crossFeature": null,
+        "declaredName": "controlSeguro",
+        "declaredShortName": null,
+        "definition": [],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "04fdba89-564f-5f31-b347-c7632e1c7630",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "featuringType": [],
+        "framedConcern": [],
+        "function": null,
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isModelLevelEvaluable": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "controlSeguro",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "acd9fa2b-6131-5818-a92b-a344ff4d16f8"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "acd9fa2b-6131-5818-a92b-a344ff4d16f8"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "acd9fa2b-6131-5818-a92b-a344ff4d16f8"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningDefinition": null,
+        "owningFeatureMembership": null,
+        "owningMembership": {
+          "@id": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9"
+        },
+        "owningNamespace": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningRelationship": {
+          "@id": "c5e529d4-7708-52b7-8ff0-72cfe684a5d9"
+        },
+        "owningType": null,
+        "owningUsage": null,
+        "parameter": [],
+        "portionKind": null,
+        "predicate": null,
+        "qualifiedName": "Requisitos::controlSeguro",
+        "reqId": null,
+        "requiredConstraint": [],
+        "requirementDefinition": null,
+        "result": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "shortName": null,
+        "stakeholderParameter": [],
+        "subjectParameter": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "text": [],
+        "textualRepresentation": [],
+        "type": [],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "41d6c159-0dcb-5a8f-81c0-0c9658134b22",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "41d6c159-0dcb-5a8f-81c0-0c9658134b22",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "memberElementId": "09076354-8af2-5be0-a632-e583f94d0990",
+        "memberName": "pendienteVerificacion",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "ownedMemberElementId": "09076354-8af2-5be0-a632-e583f94d0990",
+        "ownedMemberName": "pendienteVerificacion",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          },
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+          }
+        ],
+        "target": [
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "09076354-8af2-5be0-a632-e583f94d0990",
+        "@type": "RequirementUsage",
+        "actorParameter": [],
+        "aliasIds": [],
+        "assumedConstraint": [],
+        "behavior": [],
+        "chainingFeature": [],
+        "constraintDefinition": null,
+        "crossFeature": null,
+        "declaredName": "pendienteVerificacion",
+        "declaredShortName": null,
+        "definition": [],
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "direction": null,
+        "documentation": [],
+        "elementId": "09076354-8af2-5be0-a632-e583f94d0990",
+        "endFeature": [],
+        "endOwningType": null,
+        "feature": [],
+        "featureMembership": [],
+        "featureTarget": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "featuringType": [],
+        "framedConcern": [],
+        "function": null,
+        "importedMembership": [],
+        "individualDefinition": null,
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isComposite": false,
+        "isConjugated": false,
+        "isConstant": false,
+        "isDerived": false,
+        "isEnd": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isModelLevelEvaluable": false,
+        "isOrdered": false,
+        "isPortion": false,
+        "isReference": true,
+        "isSufficient": false,
+        "isUnique": true,
+        "isVariable": null,
+        "isVariation": false,
+        "mayTimeVary": null,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "pendienteVerificacion",
+        "nestedAction": [],
+        "nestedAllocation": [],
+        "nestedAnalysisCase": [],
+        "nestedAttribute": [],
+        "nestedCalculation": [],
+        "nestedCase": [],
+        "nestedConcern": [],
+        "nestedConnection": [],
+        "nestedConstraint": [],
+        "nestedEnumeration": [],
+        "nestedFlow": [],
+        "nestedInterface": [],
+        "nestedItem": [],
+        "nestedMetadata": [],
+        "nestedOccurrence": [],
+        "nestedPart": [],
+        "nestedPort": [],
+        "nestedReference": [],
+        "nestedRendering": [],
+        "nestedRequirement": [],
+        "nestedState": [],
+        "nestedTransition": [],
+        "nestedUsage": [],
+        "nestedUseCase": [],
+        "nestedVerificationCase": [],
+        "nestedView": [],
+        "nestedViewpoint": [],
+        "occurrenceDefinition": [],
+        "output": [],
+        "ownedAnnotation": [],
+        "ownedConjugator": null,
+        "ownedCrossSubsetting": null,
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedFeature": [],
+        "ownedFeatureChaining": [],
+        "ownedFeatureInverting": [],
+        "ownedFeatureMembership": [],
+        "ownedImport": [],
+        "ownedIntersecting": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedRedefinition": [],
+        "ownedReferenceSubsetting": null,
+        "ownedRelationship": [
+          {
+            "@id": "c0356c07-3e78-5c1e-b9b2-32223b71b990"
+          }
+        ],
+        "ownedSpecialization": [
+          {
+            "@id": "c0356c07-3e78-5c1e-b9b2-32223b71b990"
+          }
+        ],
+        "ownedSubsetting": [
+          {
+            "@id": "c0356c07-3e78-5c1e-b9b2-32223b71b990"
+          }
+        ],
+        "ownedTypeFeaturing": [],
+        "ownedTyping": [],
+        "ownedUnioning": [],
+        "owner": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningDefinition": null,
+        "owningFeatureMembership": null,
+        "owningMembership": {
+          "@id": "41d6c159-0dcb-5a8f-81c0-0c9658134b22"
+        },
+        "owningNamespace": {
+          "@id": "ba59b94a-109a-5cfa-bca8-c168227f69e5"
+        },
+        "owningRelationship": {
+          "@id": "41d6c159-0dcb-5a8f-81c0-0c9658134b22"
+        },
+        "owningType": null,
+        "owningUsage": null,
+        "parameter": [],
+        "portionKind": null,
+        "predicate": null,
+        "qualifiedName": "Requisitos::pendienteVerificacion",
+        "reqId": null,
+        "requiredConstraint": [],
+        "requirementDefinition": null,
+        "result": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "shortName": null,
+        "stakeholderParameter": [],
+        "subjectParameter": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "text": [],
+        "textualRepresentation": [],
+        "type": [],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715",
+        "@type": "Namespace",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "783eb187-b3e1-5a8d-a803-60c66b19e715",
+        "importedMembership": [],
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "member": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "d7596c0c-9699-58ae-912f-365dfe49a7f2"
+          }
+        ],
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "ownedImport": [],
+        "ownedMember": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "d7596c0c-9699-58ae-912f-365dfe49a7f2"
+          }
+        ],
+        "ownedRelationship": [
+          {
+            "@id": "d7596c0c-9699-58ae-912f-365dfe49a7f2"
+          }
+        ],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "shortName": null,
+        "textualRepresentation": []
+      },
+      {
+        "@id": "d7596c0c-9699-58ae-912f-365dfe49a7f2",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "d7596c0c-9699-58ae-912f-365dfe49a7f2",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "memberElementId": "a6b5c589-b88d-5467-bc70-7d40867f1f3e",
+        "memberName": "TiposDron",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "ownedMemberElementId": "a6b5c589-b88d-5467-bc70-7d40867f1f3e",
+        "ownedMemberName": "TiposDron",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715"
+          },
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715"
+          }
+        ],
+        "target": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e",
+        "@type": "Package",
+        "aliasIds": [],
+        "declaredName": "TiposDron",
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "a6b5c589-b88d-5467-bc70-7d40867f1f3e",
+        "filterCondition": [],
+        "importedMembership": [],
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "member": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "membership": [
+          {
+            "@id": "65e7c981-d796-5938-91f3-23078defe995"
+          },
+          {
+            "@id": "5972ae95-d143-52fe-9770-ffc5ef40018f"
+          }
+        ],
+        "name": "TiposDron",
+        "ownedAnnotation": [],
+        "ownedElement": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "ownedImport": [],
+        "ownedMember": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "ownedMembership": [
+          {
+            "@id": "65e7c981-d796-5938-91f3-23078defe995"
+          },
+          {
+            "@id": "5972ae95-d143-52fe-9770-ffc5ef40018f"
+          }
+        ],
+        "ownedRelationship": [
+          {
+            "@id": "65e7c981-d796-5938-91f3-23078defe995"
+          },
+          {
+            "@id": "5972ae95-d143-52fe-9770-ffc5ef40018f"
+          }
+        ],
+        "owner": {
+          "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715"
+        },
+        "owningMembership": {
+          "@id": "d7596c0c-9699-58ae-912f-365dfe49a7f2"
+        },
+        "owningNamespace": {
+          "@id": "783eb187-b3e1-5a8d-a803-60c66b19e715"
+        },
+        "owningRelationship": {
+          "@id": "d7596c0c-9699-58ae-912f-365dfe49a7f2"
+        },
+        "qualifiedName": "TiposDron",
+        "shortName": null,
+        "textualRepresentation": []
+      },
+      {
+        "@id": "65e7c981-d796-5938-91f3-23078defe995",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "65e7c981-d796-5938-91f3-23078defe995",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "memberElementId": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0",
+        "memberName": "Motor",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "ownedMemberElementId": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0",
+        "ownedMemberName": "Motor",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          },
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "target": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0",
+        "@type": "PartDefinition",
+        "aliasIds": [],
+        "declaredName": "Motor",
+        "declaredShortName": null,
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "documentation": [],
+        "elementId": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0",
+        "endFeature": [],
+        "feature": [],
+        "featureMembership": [],
+        "importedMembership": [],
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isConjugated": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isSufficient": false,
+        "isVariation": false,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "Motor",
+        "output": [],
+        "ownedAction": [],
+        "ownedAllocation": [],
+        "ownedAnalysisCase": [],
+        "ownedAnnotation": [],
+        "ownedAttribute": [],
+        "ownedCalculation": [],
+        "ownedCase": [],
+        "ownedConcern": [],
+        "ownedConjugator": null,
+        "ownedConnection": [],
+        "ownedConstraint": [],
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedEnumeration": [],
+        "ownedFeature": [],
+        "ownedFeatureMembership": [],
+        "ownedFlow": [],
+        "ownedImport": [],
+        "ownedInterface": [],
+        "ownedIntersecting": [],
+        "ownedItem": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedMetadata": [],
+        "ownedOccurrence": [],
+        "ownedPart": [],
+        "ownedPort": [],
+        "ownedReference": [],
+        "ownedRelationship": [
+          {
+            "@id": "352ea7f3-2475-5c7c-8b3a-55e8589154d2"
+          }
+        ],
+        "ownedRendering": [],
+        "ownedRequirement": [],
+        "ownedSpecialization": [
+          {
+            "@id": "352ea7f3-2475-5c7c-8b3a-55e8589154d2"
+          }
+        ],
+        "ownedState": [],
+        "ownedSubclassification": [
+          {
+            "@id": "352ea7f3-2475-5c7c-8b3a-55e8589154d2"
+          }
+        ],
+        "ownedTransition": [],
+        "ownedUnioning": [],
+        "ownedUsage": [],
+        "ownedUseCase": [],
+        "ownedVerificationCase": [],
+        "ownedView": [],
+        "ownedViewpoint": [],
+        "owner": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "owningMembership": {
+          "@id": "65e7c981-d796-5938-91f3-23078defe995"
+        },
+        "owningNamespace": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "owningRelationship": {
+          "@id": "65e7c981-d796-5938-91f3-23078defe995"
+        },
+        "qualifiedName": "TiposDron::Motor",
+        "shortName": null,
+        "textualRepresentation": [],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "5972ae95-d143-52fe-9770-ffc5ef40018f",
+        "@type": "OwningMembership",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "5972ae95-d143-52fe-9770-ffc5ef40018f",
+        "isImplied": false,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "memberElement": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "memberElementId": "32e680ca-0305-55c9-94c7-49cd75a07b8a",
+        "memberName": "Control",
+        "memberShortName": null,
+        "membershipOwningNamespace": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedMemberElement": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "ownedMemberElementId": "32e680ca-0305-55c9-94c7-49cd75a07b8a",
+        "ownedMemberName": "Control",
+        "ownedMemberShortName": null,
+        "ownedRelatedElement": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "owningRelationship": null,
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          },
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+          }
+        ],
+        "target": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "textualRepresentation": [],
+        "visibility": "public"
+      },
+      {
+        "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a",
+        "@type": "PartDefinition",
+        "aliasIds": [],
+        "declaredName": "Control",
+        "declaredShortName": null,
+        "differencingType": [],
+        "directedFeature": [],
+        "directedUsage": [],
+        "documentation": [],
+        "elementId": "32e680ca-0305-55c9-94c7-49cd75a07b8a",
+        "endFeature": [],
+        "feature": [],
+        "featureMembership": [],
+        "importedMembership": [],
+        "inheritedFeature": [],
+        "inheritedMembership": [],
+        "input": [],
+        "intersectingType": [],
+        "isAbstract": false,
+        "isConjugated": false,
+        "isImpliedIncluded": true,
+        "isIndividual": false,
+        "isLibraryElement": false,
+        "isSufficient": false,
+        "isVariation": false,
+        "member": [],
+        "membership": [],
+        "multiplicity": null,
+        "name": "Control",
+        "output": [],
+        "ownedAction": [],
+        "ownedAllocation": [],
+        "ownedAnalysisCase": [],
+        "ownedAnnotation": [],
+        "ownedAttribute": [],
+        "ownedCalculation": [],
+        "ownedCase": [],
+        "ownedConcern": [],
+        "ownedConjugator": null,
+        "ownedConnection": [],
+        "ownedConstraint": [],
+        "ownedDifferencing": [],
+        "ownedDisjoining": [],
+        "ownedElement": [],
+        "ownedEndFeature": [],
+        "ownedEnumeration": [],
+        "ownedFeature": [],
+        "ownedFeatureMembership": [],
+        "ownedFlow": [],
+        "ownedImport": [],
+        "ownedInterface": [],
+        "ownedIntersecting": [],
+        "ownedItem": [],
+        "ownedMember": [],
+        "ownedMembership": [],
+        "ownedMetadata": [],
+        "ownedOccurrence": [],
+        "ownedPart": [],
+        "ownedPort": [],
+        "ownedReference": [],
+        "ownedRelationship": [
+          {
+            "@id": "95435d89-1c8b-5920-9aa9-58d6864bff7c"
+          }
+        ],
+        "ownedRendering": [],
+        "ownedRequirement": [],
+        "ownedSpecialization": [
+          {
+            "@id": "95435d89-1c8b-5920-9aa9-58d6864bff7c"
+          }
+        ],
+        "ownedState": [],
+        "ownedSubclassification": [
+          {
+            "@id": "95435d89-1c8b-5920-9aa9-58d6864bff7c"
+          }
+        ],
+        "ownedTransition": [],
+        "ownedUnioning": [],
+        "ownedUsage": [],
+        "ownedUseCase": [],
+        "ownedVerificationCase": [],
+        "ownedView": [],
+        "ownedViewpoint": [],
+        "owner": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "owningMembership": {
+          "@id": "5972ae95-d143-52fe-9770-ffc5ef40018f"
+        },
+        "owningNamespace": {
+          "@id": "a6b5c589-b88d-5467-bc70-7d40867f1f3e"
+        },
+        "owningRelationship": {
+          "@id": "5972ae95-d143-52fe-9770-ffc5ef40018f"
+        },
+        "qualifiedName": "TiposDron::Control",
+        "shortName": null,
+        "textualRepresentation": [],
+        "unioningType": [],
+        "usage": [],
+        "variant": [],
+        "variantMembership": []
+      },
+      {
+        "@id": "7c16a4df-932a-56df-8ede-e794f67c3965",
+        "@type": "Subclassification",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "7c16a4df-932a-56df-8ede-e794f67c3965",
+        "general": {
+          "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningClassifier": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          },
+          {
+            "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+          }
+        ],
+        "specific": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "subclassifier": {
+          "@id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+        },
+        "superclassifier": {
+          "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+        },
+        "target": [
+          {
+            "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "dd65f4da-193b-51fa-b5b2-61e8623150d4",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "dd65f4da-193b-51fa-b5b2-61e8623150d4",
+        "general": {
+          "@id": "e3cf6666-8d68-5824-9480-7acad0d4512c"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          },
+          {
+            "@id": "e3cf6666-8d68-5824-9480-7acad0d4512c"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+          }
+        ],
+        "specific": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "subsettedFeature": {
+          "@id": "e3cf6666-8d68-5824-9480-7acad0d4512c"
+        },
+        "subsettingFeature": {
+          "@id": "034929af-dcd1-51b3-a28f-e37ad50daffc"
+        },
+        "target": [
+          {
+            "@id": "e3cf6666-8d68-5824-9480-7acad0d4512c"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "c0692990-2fa8-52d9-a262-e8cd3fa50dff",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "c0692990-2fa8-52d9-a262-e8cd3fa50dff",
+        "general": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          }
+        ],
+        "specific": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "subsettedFeature": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "subsettingFeature": {
+          "@id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+        },
+        "target": [
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "a1f7f35d-9902-5cb4-95d9-2ff7be413b70",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "a1f7f35d-9902-5cb4-95d9-2ff7be413b70",
+        "general": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          },
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+          }
+        ],
+        "specific": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "subsettedFeature": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "subsettingFeature": {
+          "@id": "a8313fc6-ca47-5e1e-ad0c-3793148b26ac"
+        },
+        "target": [
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "7137c310-2993-52aa-9021-573b0100244d",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "7137c310-2993-52aa-9021-573b0100244d",
+        "general": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          },
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+          }
+        ],
+        "specific": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "subsettedFeature": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "subsettingFeature": {
+          "@id": "59f01ddb-f4d6-5cc0-9a47-72f8eee42045"
+        },
+        "target": [
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "2c108fb7-ade0-5691-abf2-77560f1e1802",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "2c108fb7-ade0-5691-abf2-77560f1e1802",
+        "general": {
+          "@id": "d4dd8424-b998-55e6-8d14-348157b04ef2"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          },
+          {
+            "@id": "d4dd8424-b998-55e6-8d14-348157b04ef2"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "specific": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "subsettedFeature": {
+          "@id": "d4dd8424-b998-55e6-8d14-348157b04ef2"
+        },
+        "subsettingFeature": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "target": [
+          {
+            "@id": "d4dd8424-b998-55e6-8d14-348157b04ef2"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "57f4e15d-2d89-5277-a635-07db2865fa87",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "57f4e15d-2d89-5277-a635-07db2865fa87",
+        "general": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          },
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+          }
+        ],
+        "specific": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "subsettedFeature": {
+          "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+        },
+        "subsettingFeature": {
+          "@id": "22593416-7f59-5484-be91-05f38515e3aa"
+        },
+        "target": [
+          {
+            "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "722edd68-5c42-5ff7-8a32-b6f88512b758",
+        "@type": "Redefinition",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "722edd68-5c42-5ff7-8a32-b6f88512b758",
+        "general": {
+          "@id": "63d685f6-e64e-5f75-8fcb-ef01b735f047"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "qualifiedName": null,
+        "redefinedFeature": {
+          "@id": "63d685f6-e64e-5f75-8fcb-ef01b735f047"
+        },
+        "redefiningFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "relatedElement": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          },
+          {
+            "@id": "63d685f6-e64e-5f75-8fcb-ef01b735f047"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+          }
+        ],
+        "specific": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "subsettedFeature": {
+          "@id": "63d685f6-e64e-5f75-8fcb-ef01b735f047"
+        },
+        "subsettingFeature": {
+          "@id": "1f718bf8-aa03-52bd-8fe8-26dfd3fb38d8"
+        },
+        "target": [
+          {
+            "@id": "63d685f6-e64e-5f75-8fcb-ef01b735f047"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "7f75e117-7a51-5624-8e1b-0adccb0cbf2d",
+        "@type": "Redefinition",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "7f75e117-7a51-5624-8e1b-0adccb0cbf2d",
+        "general": {
+          "@id": "882a962b-82eb-55bc-aade-772fd2884849"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "qualifiedName": null,
+        "redefinedFeature": {
+          "@id": "882a962b-82eb-55bc-aade-772fd2884849"
+        },
+        "redefiningFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "relatedElement": [
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          },
+          {
+            "@id": "882a962b-82eb-55bc-aade-772fd2884849"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+          }
+        ],
+        "specific": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "subsettedFeature": {
+          "@id": "882a962b-82eb-55bc-aade-772fd2884849"
+        },
+        "subsettingFeature": {
+          "@id": "d010aa46-42df-5048-83d0-9b78c95fb45e"
+        },
+        "target": [
+          {
+            "@id": "882a962b-82eb-55bc-aade-772fd2884849"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "1f6a4d9c-faf7-5085-abb5-71a91e2dc874",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "1f6a4d9c-faf7-5085-abb5-71a91e2dc874",
+        "general": {
+          "@id": "0c6a9942-4bb9-58da-8344-57ecd220d4de"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          {
+            "@id": "0c6a9942-4bb9-58da-8344-57ecd220d4de"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          }
+        ],
+        "specific": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "subsettedFeature": {
+          "@id": "0c6a9942-4bb9-58da-8344-57ecd220d4de"
+        },
+        "subsettingFeature": {
+          "@id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+        },
+        "target": [
+          {
+            "@id": "0c6a9942-4bb9-58da-8344-57ecd220d4de"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "ef48e8cb-6b06-515f-ae62-90fcda635238",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "ef48e8cb-6b06-515f-ae62-90fcda635238",
+        "general": {
+          "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          {
+            "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          }
+        ],
+        "specific": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "subsettedFeature": {
+          "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+        },
+        "subsettingFeature": {
+          "@id": "26d9f342-ee0c-579e-be12-99558c724a12"
+        },
+        "target": [
+          {
+            "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "acd9fa2b-6131-5818-a92b-a344ff4d16f8",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "acd9fa2b-6131-5818-a92b-a344ff4d16f8",
+        "general": {
+          "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          {
+            "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          }
+        ],
+        "specific": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "subsettedFeature": {
+          "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+        },
+        "subsettingFeature": {
+          "@id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+        },
+        "target": [
+          {
+            "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "c0356c07-3e78-5c1e-b9b2-32223b71b990",
+        "@type": "Subsetting",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "c0356c07-3e78-5c1e-b9b2-32223b71b990",
+        "general": {
+          "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningFeature": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          {
+            "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+          }
+        ],
+        "specific": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "subsettedFeature": {
+          "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+        },
+        "subsettingFeature": {
+          "@id": "09076354-8af2-5be0-a632-e583f94d0990"
+        },
+        "target": [
+          {
+            "@id": "8bad436f-8f9a-5197-b184-58a7e0145d9d"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "352ea7f3-2475-5c7c-8b3a-55e8589154d2",
+        "@type": "Subclassification",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "352ea7f3-2475-5c7c-8b3a-55e8589154d2",
+        "general": {
+          "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningClassifier": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          {
+            "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          }
+        ],
+        "specific": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "subclassifier": {
+          "@id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+        },
+        "superclassifier": {
+          "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+        },
+        "target": [
+          {
+            "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+          }
+        ],
+        "textualRepresentation": []
+      },
+      {
+        "@id": "95435d89-1c8b-5920-9aa9-58d6864bff7c",
+        "@type": "Subclassification",
+        "aliasIds": [],
+        "declaredName": null,
+        "declaredShortName": null,
+        "documentation": [],
+        "elementId": "95435d89-1c8b-5920-9aa9-58d6864bff7c",
+        "general": {
+          "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+        },
+        "isImplied": true,
+        "isImpliedIncluded": true,
+        "isLibraryElement": false,
+        "name": null,
+        "ownedAnnotation": [],
+        "ownedElement": [],
+        "ownedRelatedElement": [],
+        "ownedRelationship": [],
+        "owner": null,
+        "owningClassifier": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "owningMembership": null,
+        "owningNamespace": null,
+        "owningRelatedElement": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "owningRelationship": null,
+        "owningType": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "qualifiedName": null,
+        "relatedElement": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          },
+          {
+            "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+          }
+        ],
+        "shortName": null,
+        "source": [
+          {
+            "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+          }
+        ],
+        "specific": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "subclassifier": {
+          "@id": "32e680ca-0305-55c9-94c7-49cd75a07b8a"
+        },
+        "superclassifier": {
+          "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+        },
+        "target": [
+          {
+            "@id": "0774a545-39e3-5bc1-9607-63beabc6bf65"
+          }
+        ],
+        "textualRepresentation": []
+      }
+    ]
+  }
+}

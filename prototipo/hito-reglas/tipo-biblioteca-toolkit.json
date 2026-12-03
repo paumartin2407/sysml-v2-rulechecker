@@ -1,0 +1,7 @@
+{
+  "caso": "base",
+  "consultado": "Arquitectura::Dron::masa",
+  "ejecutable_sha256": "8a0ef194021c2a2c28e068d10d9beb8fb94eb7cc134b0e676b79229c37ddb2a9",
+  "salida": "Arquitectura::Dron::masa\n  metaclass  AttributeUsage\n  owner      Arquitectura::Dron\n  type       ScalarValues::Real\n  position   1 of 5\n  location   arquitectura.sysml:5:19\n",
+  "stderr": ""
+}

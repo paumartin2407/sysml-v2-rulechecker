@@ -1,0 +1,52 @@
+{
+  "alcance": "Entorno nuevo con copias locales; requiere JDK 21 y Node instalados. Medición única, sin caché de biblioteca toolkit.",
+  "perfil": {
+    "sysml": "2.1 Beta 2",
+    "kerml": "1.1 Beta 2"
+  },
+  "archivos": {
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "toolkit_sha256": "8a0ef194021c2a2c28e068d10d9beb8fb94eb7cc134b0e676b79229c37ddb2a9",
+    "bibliotecas": 94,
+    "biblioteca_sha256_calculado": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "biblioteca_sha256_declarado": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "modelo": {
+      "arquitectura.sysml": "a4a4409903404e93f66ad3f7a034cb713a03c362fb50008f2fc90d770d32257e",
+      "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+      "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b",
+      "verificacion.sysml": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+    }
+  },
+  "versiones": {
+    "java": "openjdk version \"21.0.13\" 2026-10-20 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.13+9 (build 21.0.13+9-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13+9 (build 21.0.13+9-LTS, mixed mode, sharing)",
+    "javac": "javac 21.0.13",
+    "toolkit": null
+  },
+  "licencias_en_bundle": {
+    "piloto": "Eclipse Public License - v 2.0",
+    "toolkit": "                                 Apache License",
+    "revision_dependencias_transitivas": "Pendiente de inventario completo del JAR antes de redistribuir"
+  },
+  "tiempos_segundos": {
+    "compilacion_inspector": 2.5307474,
+    "piloto_analisis": 11.772127499999998,
+    "toolkit_check": null,
+    "toolkit_convert": null
+  },
+  "resultado": {
+    "piloto_diagnosticos": 0,
+    "piloto_elementos": 22,
+    "toolkit_diagnosticos": null,
+    "toolkit_elementos": null,
+    "toolkit_copia_ejecutable": "fallo_de_ejecucion",
+    "toolkit_error_ejecucion": "spawnSync C:\\Users\\pauma\\Documents\\ChatGPT\\Dig Ing Sis\\aceptacion-final\\entorno-aislado-2\\bundle\\sysmlv2.exe UNKNOWN",
+    "comprobacion_manual_powershell": "Una directiva de Control de aplicaciones bloqueó este archivo"
+  },
+  "contraste_toolkit_ejecutable_original": {
+    "alcance": "El ejecutable se ejecutó desde su ubicación original; modelo y bibliotecas son los copiados en el entorno aislado.",
+    "check_segundos": 1.7878161,
+    "convert_segundos": 6.5415311,
+    "diagnosticos": 0,
+    "elementos": 121
+  }
+}

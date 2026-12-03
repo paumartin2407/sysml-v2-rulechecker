@@ -1,0 +1,247 @@
+{
+  "nota": "Hechos extraídos y comprobados; no son resultados de las diez reglas",
+  "controles": [
+    {
+      "caso": "base_relaciones_y_tipo",
+      "dato": {
+        "piloto": {
+          "satisfaccion": [
+            {
+              "tipo": "RequirementUsage",
+              "nombre": "Requisitos::autonomia",
+              "proxy": false,
+              "archivo": "requisitos.sysml"
+            },
+            {
+              "tipo": "PartUsage",
+              "nombre": "Arquitectura::dron",
+              "proxy": false,
+              "archivo": "arquitectura.sysml"
+            }
+          ],
+          "verificacion": [
+            {
+              "tipo": "VerificationCaseUsage",
+              "nombre": "Validacion::pruebaAutonomia",
+              "proxy": false,
+              "archivo": "verificacion.sysml"
+            },
+            {
+              "tipo": "RequirementUsage",
+              "nombre": "Requisitos::autonomia",
+              "proxy": false,
+              "archivo": "requisitos.sysml"
+            }
+          ],
+          "motor_tipo": {
+            "tipo": "PartDefinition",
+            "nombre": "TiposDron::Motor",
+            "proxy": false,
+            "archivo": "tipos.sysml"
+          }
+        },
+        "toolkit": {
+          "satisfaccion": [
+            "RequirementUsage",
+            "PartUsage"
+          ],
+          "verificacion": [
+            "VerificationCaseUsage",
+            "RequirementUsage"
+          ],
+          "motor_tipo": "TiposDron::Motor"
+        }
+      },
+      "ambito": "Los cuatro archivos declarados y las 94 bibliotecas están presentes; no hay diagnósticos en base."
+    },
+    {
+      "caso": "conexion_destino_inexistente",
+      "archivos": {
+        "arquitectura.sysml": "ba70eff4ef0f7aef38b25f6ba59f13d090a2e24fbf827e5dc4b6219a023b92c8",
+        "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+        "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b",
+        "verificacion.sysml": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+      },
+      "diagnosticos": {
+        "piloto": [
+          {
+            "linea": 9,
+            "columna": 46,
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Feature 'extremoInexistente'."
+          }
+        ],
+        "toolkit": [
+          {
+            "linea": 9,
+            "columna": 46,
+            "fase": "referential",
+            "mensaje": "unresolved reference `extremoInexistente`"
+          }
+        ]
+      },
+      "dato": {
+        "piloto": {
+          "source": "Arquitectura::Dron::control",
+          "target": [
+            {
+              "tipo": "Feature",
+              "nombre": null,
+              "proxy": true,
+              "archivo": null
+            }
+          ]
+        },
+        "toolkit": {
+          "target_id": "bb16cef9-c432-5d90-bf85-277fa021e494",
+          "target_resuelto": false
+        }
+      },
+      "ambito": "Referencia del destino no resuelta: E03/P02 no pueden asignarle tipo ni probar aislamiento."
+    },
+    {
+      "caso": "conexion_sintaxis",
+      "archivos": {
+        "arquitectura.sysml": "157f038de2a26d0b113994550497ea9188006c7be4c22ab3e40eb15e59dd463d",
+        "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+        "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b",
+        "verificacion.sysml": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+      },
+      "diagnosticos": {
+        "piloto": [
+          {
+            "linea": 9,
+            "columna": 46,
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+            "mensaje": "no viable alternative at input ';'"
+          },
+          {
+            "linea": 9,
+            "columna": 9,
+            "codigo": "validateConnectorRelatedFeatures",
+            "mensaje": "Must have at least two related elements"
+          }
+        ],
+        "toolkit": [
+          {
+            "linea": 9,
+            "columna": 46,
+            "fase": "parse",
+            "mensaje": "expected a name, found `;`"
+          }
+        ]
+      },
+      "dato": {
+        "piloto": {
+          "source": [
+            "Arquitectura::Dron::control"
+          ],
+          "target": []
+        },
+        "toolkit": null
+      },
+      "ambito": "El fragmento de conexión no se interpreta de forma fiable: E02 no evaluable pese al objeto parcial del piloto."
+    },
+    {
+      "caso": "atributo_tipo_invalido",
+      "archivos": {
+        "arquitectura.sysml": "722dd8204d6767238e4ecd33b5ea692720abc53fc1e4c442dbb4b0fdaa23ed91",
+        "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+        "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b",
+        "verificacion.sysml": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+      },
+      "diagnosticos": {
+        "piloto": [
+          {
+            "linea": 5,
+            "columna": 26,
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Type 'TipoInexistente'."
+          },
+          {
+            "linea": 5,
+            "columna": 9,
+            "codigo": "validateAttributeUsageType_",
+            "mensaje": "An attribute must be typed by attribute definitions."
+          }
+        ],
+        "toolkit": [
+          {
+            "linea": 5,
+            "columna": 26,
+            "fase": "referential",
+            "mensaje": "unresolved reference `TipoInexistente`"
+          },
+          {
+            "linea": 2,
+            "columna": 5,
+            "fase": "referential",
+            "mensaje": "unused private import"
+          }
+        ]
+      },
+      "dato": {
+        "tipo_escrito": "TipoInexistente",
+        "piloto": [
+          "Base::DataValue"
+        ],
+        "toolkit": {
+          "type_id": "ea1b3a4d-f211-5b87-9c8b-3a5fc50bf462",
+          "tipo_resuelto": false
+        }
+      },
+      "ambito": "El nombre masa existe, pero su tipo escrito no se resuelve: la obligación de presencia se puede ver; una política que exige tipo válido no se puede certificar."
+    },
+    {
+      "caso": "propietario_sintaxis",
+      "archivos": {
+        "arquitectura.sysml": "6c882e652907cf2fc1c66beb8df4993fbce61e512ed9b870e51f06590fb176cc",
+        "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+        "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b",
+        "verificacion.sysml": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+      },
+      "diagnosticos": {
+        "piloto": [
+          {
+            "linea": 11,
+            "columna": 17,
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Type 'Dron'."
+          },
+          {
+            "linea": 11,
+            "columna": 5,
+            "codigo": "validateOccurrenceUsageType_",
+            "mensaje": "An occurrence, item or part must be typed by occurrence definitions."
+          }
+        ],
+        "toolkit": [
+          {
+            "linea": 11,
+            "columna": 17,
+            "fase": "referential",
+            "mensaje": "unresolved reference `Dron`"
+          }
+        ]
+      },
+      "dato": {
+        "piloto": {
+          "motor": "motor",
+          "owner": {
+            "tipo": "PartDefinition",
+            "nombre": null,
+            "proxy": false,
+            "archivo": "arquitectura.sysml"
+          },
+          "nombre_cualificado": null
+        },
+        "toolkit": {
+          "motor_id": "6b301b1a-79c0-5514-8818-52affd094d2f",
+          "owner_id": "a956efe5-a583-5200-a1f0-f7be41a24c3e",
+          "owner_nombre": null
+        }
+      },
+      "ambito": "No se puede asociar esta definición anónima a la política nombrada Arquitectura::Dron. Toolkit conserva identidad de propietario; el JSON piloto ensayado no la conserva."
+    }
+  ]
+}
