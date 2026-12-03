@@ -1,0 +1,9 @@
+{
+  "archivos": [
+    "dron.sysml"
+  ],
+  "ambito_completo": true,
+  "politica_t02": [
+    "Dron::autonomia"
+  ]
+}

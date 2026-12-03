@@ -1,0 +1,10 @@
+{
+  "perfil": "prototipo_dron_2026_08",
+  "sysml": "2.1 Beta 2",
+  "kerml": "1.1 Beta 2",
+  "distribucion_biblioteca": "SysML-v2-Pilot-Implementation 2026-08",
+  "biblioteca_sha256_conjunto": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+  "piloto": {"distribucion": "2026-08", "jar": "0.62.0"},
+  "toolkit_contraste": {"version": "0.11.3", "base_declarada": "SysML 2.0 / KerML 1.0", "compatibilidad_con_perfil": "no_demostrada"},
+  "alcance": "Solo las construcciones y bibliotecas verificadas en los casos; no se declara conformidad general"
+}

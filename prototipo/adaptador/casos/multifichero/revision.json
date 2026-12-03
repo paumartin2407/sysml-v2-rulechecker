@@ -1,0 +1,10 @@
+{
+  "archivos": [
+    "modelo.sysml",
+    "ensayo.sysml"
+  ],
+  "ambito_completo": true,
+  "politica_t02": [
+    "ModeloDron::autonomia"
+  ]
+}
