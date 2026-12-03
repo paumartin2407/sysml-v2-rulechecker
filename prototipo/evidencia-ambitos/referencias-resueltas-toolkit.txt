@@ -1,0 +1,5 @@
+A::dron
+validacion.sysml memberElement (105, 112) (108, 112) A::dron
+R::autonomia
+validacion.sysml referencedFeature (92, 101) (92, 101) autonomia
+validacion.sysml referencedFeature (155, 164) (155, 164) autonomia

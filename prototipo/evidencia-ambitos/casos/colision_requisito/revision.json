@@ -1,0 +1,13 @@
+{
+  "archivos": [
+    "a.sysml",
+    "b.sysml",
+    "requisitos.sysml",
+    "validacion.sysml",
+    "r2.sysml"
+  ],
+  "ambito_completo": true,
+  "politica_t02": [
+    "R::autonomia"
+  ]
+}

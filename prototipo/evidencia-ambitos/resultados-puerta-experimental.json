@@ -1,0 +1,315 @@
+{
+  "nota": "Grafo real aún no certificado; no sustituye al adaptador.",
+  "casos": {
+    "colision": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "fcde6eb52509ba954630b43e942de90c345ee15431ee23cadb1ffbe942e86197"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "fcde6eb52509ba954630b43e942de90c345ee15431ee23cadb1ffbe942e86197"
+      }
+    },
+    "colision_invertida": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "d73a3b0a20bd84fbcc0be7da6efd099403d5570d2b78acd56ce8f52de5ad8b0a"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "d73a3b0a20bd84fbcc0be7da6efd099403d5570d2b78acd56ce8f52de5ad8b0a"
+      }
+    },
+    "colision_requisito": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "7de5fadaa0580c2a2fedf60c9cbd684c78a31b49a87995b3e5bff231510d8572"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "7de5fadaa0580c2a2fedf60c9cbd684c78a31b49a87995b3e5bff231510d8572"
+      }
+    },
+    "dependencia_ausente": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "ambito_incompleto:revision",
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "d07af5cec01ac984aea226e21e46cc5a03468f5be6012d5c1a9cbbee1106ed91"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "ambito_incompleto:revision",
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "d07af5cec01ac984aea226e21e46cc5a03468f5be6012d5c1a9cbbee1106ed91"
+      }
+    },
+    "error_en_vinculo": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "6200724c5c3fcff13e6445b16f07567d4dc6ff523b5989cc8a47688b7bb2fdd8"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "6200724c5c3fcff13e6445b16f07567d4dc6ff523b5989cc8a47688b7bb2fdd8"
+      }
+    },
+    "error_verificacion": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "e18656df4c994953a1e14a351d2b1dc24651db4bef200263efc8421648e74f84"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "e18656df4c994953a1e14a351d2b1dc24651db4bef200263efc8421648e74f84"
+      }
+    },
+    "importacion_simple": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "af2464af22e57e05f8fa177c723b4716cb55f329892386da4afa95203acc90a0"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "af2464af22e57e05f8fa177c723b4716cb55f329892386da4afa95203acc90a0"
+      }
+    },
+    "importaciones_disjuntas": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "c68c66c39c86ebe784aad998b93a63f1ccc4469bb6668fc5327e6857bd2c5009"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "c68c66c39c86ebe784aad998b93a63f1ccc4469bb6668fc5327e6857bd2c5009"
+      }
+    },
+    "nombre_cualificado": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "bed21375c864695f407ab9d535232aaadb3fe67d9a9f54ea8d43217e2983aebe"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "bed21375c864695f407ab9d535232aaadb3fe67d9a9f54ea8d43217e2983aebe"
+      }
+    },
+    "privada_no_reexportada": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "ac2206709697e9f690e7115bfd6aaab290713c5c61cd1ddec1d8dc319d7c4dce"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "ac2206709697e9f690e7115bfd6aaab290713c5c61cd1ddec1d8dc319d7c4dce"
+      }
+    },
+    "publica_reexportada": {
+      "E01": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado"
+        ],
+        "revision": "5337ac3c2c42fb352fbe61a35bd753d531d02ac9fceb833fb0f3bf9c1fc1d97a"
+      },
+      "T02": {
+        "evaluable": false,
+        "ambitos_visitados": [
+          "revision"
+        ],
+        "motivos": [
+          "atribucion_no_verificada",
+          "busqueda_no_cubre_universo",
+          "dependencias_no_verificadas:revision",
+          "grafo_no_verificado",
+          "universo_no_verificado"
+        ],
+        "revision": "5337ac3c2c42fb352fbe61a35bd753d531d02ac9fceb833fb0f3bf9c1fc1d97a"
+      }
+    }
+  }
+}

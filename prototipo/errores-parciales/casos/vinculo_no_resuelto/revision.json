@@ -1,0 +1,13 @@
+{
+  "archivos": [
+    "arquitectura.sysml",
+    "requisitos.sysml",
+    "tipos.sysml",
+    "verificacion.sysml"
+  ],
+  "ambito_completo": true,
+  "politica_t02": [
+    "Requisitos::autonomia",
+    "Requisitos::pendienteVerificacion"
+  ]
+}
