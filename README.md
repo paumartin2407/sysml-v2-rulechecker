@@ -4,7 +4,7 @@ Propuesta de una herramienta para revisar modelos SysML v2 mediante reglas de es
 
 Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, centrado en la verificación y validación inteligente de modelos SysML v2.
 
-> **Estado:** propuesta y requisitos iniciales. El diseño, la implementación y la evaluación de la herramienta están pendientes.
+> **Prototipo cerrado (03/12/2026):** se ha seleccionado el piloto 2026-08 como analizador para la integración inicial, con el subconjunto y las carencias documentados. E01/T02 tienen evaluación experimental; las otras ocho reglas aún no están implementadas. La aplicación completa sigue pendiente. [Decisión y límites](docs/estado-prototipo.md).
 
 ## Qué se pretende hacer
 
@@ -28,6 +28,10 @@ Para ponerla a prueba se plantea un caso de estudio de un dron pequeño, con mod
 
 ## Documentación
 
+- [Estado actual del prototipo](docs/estado-prototipo.md): decisión vigente, alcance, límites y evidencia.
+- [02 · Criterios de aceptación](docs/02-criterios-aceptacion-analizador.md): datos que debe entregar cualquier analizador candidato.
+- [03 · Ensayos del prototipo](docs/03-ensayos-del-prototipo.md): once pruebas y sus observaciones principales.
+- [04 · Batería de datos](docs/04-bateria-aceptacion-datos.md): controles de las diez reglas con ambos analizadores.
 - [Planteamiento de la investigación](docs/00-planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
 - [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
 - [Página web de la entrega](https://paumartin2407.github.io/sysml-v2-rulechecker/).

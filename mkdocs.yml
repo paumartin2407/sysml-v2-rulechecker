@@ -1,9 +1,13 @@
 site_name: sysml-v2-rulechecker
-site_description: Planteamiento del Proyecto 7 de Digitalización de Ingeniería de Sistemas Complejos
+site_description: Estado y evidencia del prototipo de análisis SysML v2
 docs_dir: docs
 theme:
   name: mkdocs
 nav:
   - Inicio: index.md
-  - Planteamiento: 00-planteamiento.md
+  - Estado del prototipo: estado-prototipo.md
   - Requisitos: 01-requisitos.md
+  - Criterios de aceptación: 02-criterios-aceptacion-analizador.md
+  - Resumen de ensayos: 03-ensayos-del-prototipo.md
+  - Resultados de las diez reglas: 04-bateria-aceptacion-datos.md
+  - Planteamiento de investigación: 00-planteamiento.md
