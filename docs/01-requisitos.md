@@ -1,7 +1,6 @@
 # Requisitos de sysml-v2-rulechecker
 
-**Versión:** 1.1  
-**Fecha:** 23/10/2026
+**Versión:** 1.2 · **Fecha:** 03/12/2026
 
 ## 1. Propósito y usuarios
 
@@ -9,7 +8,7 @@ La aplicación ayudará a revisar modelos SysML v2. Aplicará reglas de estructu
 
 La utilizarán las personas que preparan el modelo y las que lo revisan. Una misma persona puede desempeñar ambos papeles. Los modelos se modificarán fuera de la aplicación.
 
-El caso de estudio será un dron pequeño. Los objetivos y las metas de evaluación indicados en este documento se consideran acordados para el proyecto.
+El caso de estudio será un dron pequeño. La evaluación comprobará los resultados técnicos de la herramienta sobre modelos etiquetados; no afirmará ahorro de tiempo de revisión ni utilidad para usuarios sin un estudio específico.
 
 ## 2. Alcance
 
@@ -218,36 +217,35 @@ E05 es una comprobación especializada de tipos; si coincide con E01 en una mism
 
 ## 8. Evaluación del proyecto
 
-Estos criterios corresponden al estudio y a la documentación del proyecto. No obligan a incorporar funciones para gestionar participantes dentro de la aplicación.
+Estos criterios corresponden a la evaluación técnica del proyecto y a su documentación. No exigen participantes ni una comparación cronometrada con revisión manual. La verificación funcional de cada requisito y regla se mantiene en sus apartados respectivos.
 
 | ID | Criterio | Verificación |
 |---|---|---|
 | EV-01 | El equipo documentará seis trabajos, incluidos tres artículos y una herramienta, consultando dos bases bibliográficas y comprobando sus DOI o URL. | Revisar búsquedas, referencias y comparación. |
 | EV-02 | El equipo preparará ejemplos correctos y defectuosos de cada regla, más los casos de no evaluación y no aplicación indicados en el catálogo. | Comprobar el conjunto etiquetado y ejecutar las pruebas de cada regla. |
-| EV-03 | El equipo comparará revisión manual y asistida con al menos cuatro personas y dos versiones comparables del dron. | Mantener instrucciones comunes y alternar orden y versión asignada. |
-| EV-04 | La mediana del tiempo con la herramienta será como máximo el 70 % de la mediana manual. | Registrar los tiempos y las tareas incompletas con el protocolo previo al ensayo. |
-| EV-05 | La sensibilidad será al menos del 85 % sobre los defectos conocidos detectables por el catálogo fijado para el ensayo. | Dividir defectos correctamente detectados entre defectos conocidos detectables. Publicar el denominador y las exclusiones. |
-| EV-06 | La proporción de avisos falsos será como máximo del 10 %. | Dividir avisos sin defecto correspondiente entre el total de avisos, siguiendo el criterio de duplicados del protocolo. Sin avisos, la proporción queda no definida. |
-| EV-07 | El equipo evaluará cada explicación de la muestra por fidelidad, claridad y utilidad. | Registrar por dimensión «satisface», «necesita revisión» o «no valorable», con una justificación. |
+| EV-03 | El equipo fijará un conjunto de modelos etiquetados, con casos usados en desarrollo y variantes reservadas para la evaluación final. | Registrar por revisión, regla y contexto el estado esperado y su justificación antes de ejecutar la versión final. Identificar quién estableció las etiquetas y si hubo revisión independiente. |
+| EV-04 | Todas las comprobaciones obligatorias predefinidas de la batería deberán coincidir con su estado esperado, incluidos `no_evaluable` y `no_aplicable` cuando procedan. | Comparar resultados y evidencias con la referencia, publicar aciertos y discrepancias por regla y no excluir a posteriori casos difíciles. |
+| EV-05 | El equipo informará la sensibilidad y la proporción de avisos falsos observadas en los defectos conocidos, sin convertirlas en una estimación de rendimiento general. | Publicar detecciones correctas, defectos omitidos, avisos sin defecto, denominadores y política de correspondencia/duplicados. Si un denominador es cero, indicar que la tasa no está definida. |
+| EV-06 | El equipo comprobará la reproducibilidad de estados y evidencias deterministas y registrará el tiempo de ejecución como dato técnico. | Repetir el mismo análisis con versiones, entradas y configuración fijas conforme a C-REP. Si se miden tiempos, indicar equipo, tamaño del modelo y número de repeticiones, sin compararlos con revisión humana. |
+| EV-07 | El equipo evaluará cada explicación de la muestra por fidelidad, claridad y utilidad aparente. | Registrar por dimensión «satisface», «necesita revisión» o «no valorable», con una justificación. |
 
-Para EV-07, fidelidad significa que las afirmaciones se apoyan en la evidencia o se identifican como hipótesis. Claridad significa que se reconocen problema, elemento y motivo sin ambigüedad detectada por el revisor. Utilidad significa que se identifica una actuación posible o el dato que falta, sin inventar información. Se registran estas dimensiones por separado, junto con las cuatro preguntas de C-IA; no se deduce la calidad de las explicaciones a partir de la rapidez del usuario.
+Para EV-07, fidelidad significa que las afirmaciones se apoyan en la evidencia o se identifican como hipótesis. Claridad significa que se reconocen problema, elemento y motivo sin ambigüedad detectada por el revisor. Utilidad aparente significa que se identifica una actuación posible o el dato que falta, sin inventar información. Se registran estas dimensiones por separado, junto con las cuatro preguntas de C-IA. Una revisión del equipo no demuestra utilidad para usuarios externos.
 
-Antes del ensayo se publicará un protocolo con estos datos:
+Antes de la ejecución final se publicará un protocolo con estos datos:
 
 - Versiones de modelos, reglas y configuración congeladas para la prueba.
-- Defectos conocidos, ubicación y regla esperada, fijados antes de ejecutar la herramienta.
-- Distribución de tipos y número de defectos en ambas versiones del dron y criterio de dificultad utilizado para hacerlas comparables.
-- Unidad de tarea, evento de inicio, evento de finalización y límite de tiempo si se utiliza.
-- Tratamiento de abandonos, defectos no encontrados y tareas incompletas; una terminación rápida sin localizar correctamente no cuenta como éxito.
+- Estados y evidencias esperados por revisión, regla y contexto, incluidos defectos conocidos y dependencias incompletas; modo de fijar la referencia sin utilizar la salida del programa.
+- Separación entre casos de desarrollo y variantes reservadas, distribución de reglas/estados y alcance del subconjunto SysML v2.
+- Tratamiento de defectos no detectados, resultados fuera de cobertura, errores internos y comprobaciones no evaluables; ninguno se eliminará después para mejorar las medidas.
 - Correspondencia entre aviso y defecto y tratamiento de avisos duplicados.
-- Revisores, instrucciones, asignación de versiones y orden, sin publicar nombres personales en los resultados.
+- Responsables de las etiquetas y de la revisión de explicaciones; se indicará expresamente si no hubo revisión independiente.
 
-La sensibilidad del detector se calculará sobre la verdad de referencia; las detecciones correctas realizadas por las personas se registrarán además para interpretar la comparación de tiempos. Las reglas o dependencias no evaluables se comunicarán como limitaciones y no se excluirán del conjunto de defectos fijado a posteriori para mejorar las métricas.
+La sensibilidad y la proporción de avisos falsos se calcularán sobre la referencia fijada, con sus denominadores. Se informarán junto con la cobertura y las discrepancias, sin extrapolarlas a otros modelos. Las reglas o dependencias no evaluables se comunicarán como limitaciones y no se excluirán del conjunto fijado a posteriori para mejorar las medidas.
 
-Si no se alcanza cualquiera de EV-04, EV-05 o EV-06, la hipótesis no queda confirmada. Si faltan datos para calcular una métrica, se comunica que no puede evaluarse. Las conclusiones se limitan a los modelos y participantes estudiados.
+Si una comprobación obligatoria no coincide con la referencia o falla la reproducibilidad exigida en EV-06, la hipótesis técnica no queda respaldada para esa batería. EV-05 describe lo observado, sin umbrales de aprobación. Si falta información para una medida, se indicará. Las conclusiones se limitarán a los modelos y construcciones ensayados; la utilidad y el ahorro de tiempo humano quedarían pendientes de otro estudio.
 
 ## 9. Documentos de diseño y aceptación
 
-El diseño seleccionará el analizador, las bibliotecas de interfaz y el servicio de IA. Antes de aceptar la implementación se entregarán la declaración de entrada de C-ENT, las fichas y tablas de C-REG, el esquema JSON de C-SAL, el manual con navegador de referencia y el protocolo de evaluación del apartado 8.
+El analizador piloto ya se seleccionó con el alcance del [prototipo](04-bateria-aceptacion-datos.md). El diseño concretará las bibliotecas de interfaz y el servicio de IA. Antes de aceptar la implementación se entregarán la declaración de entrada de C-ENT, las fichas y tablas de C-REG, el esquema JSON de C-SAL, el manual con navegador de referencia y el protocolo de evaluación del apartado 8.
 
 Estos documentos concretan la implementación y sus pruebas sin ampliar el alcance descrito aquí. Si una dependencia no permite cumplir una capacidad exigida, se resolverá su integración o se revisará explícitamente el alcance antes de declarar el requisito satisfecho.

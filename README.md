@@ -22,9 +22,9 @@ El motor de reglas determinará los resultados; la IA ayudará a interpretarlos.
 
 El objetivo general es desarrollar y evaluar una herramienta que detecte problemas de estructura y trazabilidad en modelos SysML v2 mediante reglas reproducibles y facilite su revisión con explicaciones basadas en evidencias.
 
-La hipótesis propone que, frente a la revisión manual, la herramienta permita localizar los defectos conocidos al menos un **30 % más rápido**, con una **sensibilidad mínima del 85 %** y un **máximo del 10 % de avisos falsos** entre los emitidos. Estos son objetivos de evaluación, no resultados obtenidos.
+La hipótesis técnica propone que, dentro del subconjunto SysML v2 declarado, la herramienta clasifique correctamente casos previamente etiquetados, aporte evidencia reproducible y declare `no_evaluable` cuando falten datos necesarios. La sensibilidad, los avisos falsos y el tiempo de ejecución se documentarán para los modelos ensayados, sin afirmar mejoras de productividad.
 
-Para ponerla a prueba se plantea un caso de estudio de un dron pequeño, con modelos que contienen defectos conocidos, y una comparación entre revisión manual y asistida. Las conclusiones se limitarán a los modelos y participantes estudiados.
+Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defectuosos e incompletos, incluidos casos reservados para la evaluación final. Los resultados se compararán con estados esperados fijados antes de esa ejecución. No se realizará un estudio cronometrado con participantes; las conclusiones se limitarán a los modelos y construcciones ensayados.
 
 ## Documentación
 
