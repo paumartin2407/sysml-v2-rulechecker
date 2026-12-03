@@ -1,0 +1,1561 @@
+{
+  "sin_error": {
+    "segundos": 16.51,
+    "informe": {
+      "version_esquema": "0.1.0",
+      "herramientas": {
+        "analizador": "SysML v2 pilot 2026-08 / 0.62.0",
+        "sha256_jar": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+        "sha256_biblioteca": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+        "java": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+        "javac": "javac 21.0.13",
+        "adaptador": "0.1.1",
+        "reglas": "0.1.1"
+      },
+      "revision": {
+        "declarado_completo": true,
+        "archivos": [
+          {
+            "archivo": "arquitectura.sysml",
+            "sha256": "a4a4409903404e93f66ad3f7a034cb713a03c362fb50008f2fc90d770d32257e"
+          },
+          {
+            "archivo": "requisitos.sysml",
+            "sha256": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733"
+          },
+          {
+            "archivo": "tipos.sysml",
+            "sha256": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b"
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "sha256": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+          }
+        ],
+        "faltantes": [],
+        "id_revision": "sha256:3a21b3e3bb97a3baa3948ddec6227d0677896e62399035f84453e93877428169"
+      },
+      "configuracion": {
+        "politica_t02": [
+          "Requisitos::autonomia",
+          "Requisitos::pendienteVerificacion"
+        ],
+        "vinculos_t02": [
+          "objective_verify"
+        ],
+        "referencias_e01": [
+          "satisfaccion.requisito",
+          "satisfaccion.componente",
+          "verificacion.requisito"
+        ]
+      },
+      "cobertura": {
+        "estado": "sin_errores_observados_en_subconjunto",
+        "motivos": [],
+        "limites": "Solo referencias de satisfacción y verificación explícitas interpretadas por el adaptador."
+      },
+      "modelo": {
+        "elementos": [
+          {
+            "id": "arquitectura.sysml#PartUsage@151",
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "nombre_cualificado": "Arquitectura::Dron::motor",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 9,
+              "desplazamiento": 151,
+              "longitud": 19
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@179",
+            "tipo": "PartUsage",
+            "nombre": "control",
+            "nombre_cualificado": "Arquitectura::Dron::control",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 7,
+              "columna": 9,
+              "desplazamiento": 179,
+              "longitud": 23
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@211",
+            "tipo": "PartUsage",
+            "nombre": "bateria",
+            "nombre_cualificado": "Arquitectura::Dron::bateria",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 8,
+              "columna": 9,
+              "desplazamiento": 211,
+              "longitud": 13
+            }
+          },
+          {
+            "id": "arquitectura.sysml#ConnectionUsage@233",
+            "tipo": "ConnectionUsage",
+            "nombre": "enlace",
+            "nombre_cualificado": "Arquitectura::Dron::enlace",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 9,
+              "columna": 9,
+              "desplazamiento": 233,
+              "longitud": 43
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@287",
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "nombre_cualificado": "Arquitectura::dron",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 11,
+              "columna": 5,
+              "desplazamiento": 287,
+              "longitud": 17
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@25",
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@52",
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "nombre_cualificado": "Requisitos::controlSeguro",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 3,
+              "columna": 5,
+              "desplazamiento": 52,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@83",
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@126",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "nombre_cualificado": "Validacion::pruebaAutonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 5,
+              "desplazamiento": 126,
+              "longitud": 64
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@195",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "nombre_cualificado": "Validacion::pruebaControl",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 5,
+              "desplazamiento": 195,
+              "longitud": 66
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@266",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaHuerfana",
+            "nombre_cualificado": "Validacion::pruebaHuerfana",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 7,
+              "columna": 5,
+              "desplazamiento": 266,
+              "longitud": 45
+            }
+          }
+        ],
+        "relaciones": [
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "tipo": "satisfaccion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "componente": "arquitectura.sysml#PartUsage@287"
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@169",
+            "tipo": "verificacion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@126"
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@236",
+            "tipo": "verificacion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@52",
+            "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@195"
+          }
+        ],
+        "referencias": [
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+            "relacion": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "rol": "requisito",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::autonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+            "relacion": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "rol": "componente",
+            "destino": "arquitectura.sysml#PartUsage@287",
+            "estado": "resuelta",
+            "destino_observado": "Arquitectura::dron",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+            "relacion": "verificacion.sysml#RequirementVerificationMembership@169",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::autonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            }
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+            "relacion": "verificacion.sysml#RequirementVerificationMembership@236",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@52",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::controlSeguro",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            }
+          }
+        ],
+        "diagnosticos": [],
+        "bibliotecas_cargadas": 94
+      },
+      "resultados": [
+        {
+          "id": "E01:verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+            "rol": "requisito",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#SatisfyRequirementUsage@95/componente",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+            "rol": "componente",
+            "destino": "arquitectura.sysml#PartUsage@287",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@52",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "T02:requisitos.sysml#RequirementUsage@25",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "contexto": "requisitos.sysml#RequirementUsage@25",
+          "estado": "cumple",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            },
+            "vinculos": [
+              "verificacion.sysml#RequirementVerificationMembership@169"
+            ],
+            "recuento": 1
+          },
+          "motivo": null
+        },
+        {
+          "id": "T02:requisitos.sysml#RequirementUsage@83",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "contexto": "requisitos.sysml#RequirementUsage@83",
+          "estado": "incumple",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@83",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            },
+            "vinculos": [],
+            "recuento": 0
+          },
+          "motivo": "No hay vínculo de verificación explícito en el ámbito completo"
+        }
+      ],
+      "hallazgos": [
+        {
+          "id": "hallazgo:T02:requisitos.sysml#RequirementUsage@83",
+          "resultado": "T02:requisitos.sysml#RequirementUsage@83",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "severidad": "advertencia",
+          "mensaje": "No hay vínculo de verificación explícito en el ámbito completo",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@83",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            },
+            "vinculos": [],
+            "recuento": 0
+          }
+        }
+      ],
+      "resumen": {
+        "cumple": 5,
+        "incumple": 1,
+        "no_evaluable": 0,
+        "no_aplicable": 0
+      },
+      "fallos": []
+    }
+  },
+  "error_independiente": {
+    "segundos": 15.49,
+    "informe": {
+      "version_esquema": "0.1.0",
+      "herramientas": {
+        "analizador": "SysML v2 pilot 2026-08 / 0.62.0",
+        "sha256_jar": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+        "sha256_biblioteca": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+        "java": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+        "javac": "javac 21.0.13",
+        "adaptador": "0.1.1",
+        "reglas": "0.1.1"
+      },
+      "revision": {
+        "declarado_completo": true,
+        "archivos": [
+          {
+            "archivo": "arquitectura.sysml",
+            "sha256": "a4a4409903404e93f66ad3f7a034cb713a03c362fb50008f2fc90d770d32257e"
+          },
+          {
+            "archivo": "errores.sysml",
+            "sha256": "166eb66b3cb1b885f868ad2a534f2fbc675d0b1b559857ece686357cd0b1fbf3"
+          },
+          {
+            "archivo": "requisitos.sysml",
+            "sha256": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733"
+          },
+          {
+            "archivo": "tipos.sysml",
+            "sha256": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b"
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "sha256": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+          }
+        ],
+        "faltantes": [],
+        "id_revision": "sha256:13254f394a6bd83333cb4a3985b7057b1018e2234c93aefaf8522ec5336d0c8d"
+      },
+      "configuracion": {
+        "politica_t02": [
+          "Requisitos::autonomia",
+          "Requisitos::pendienteVerificacion"
+        ],
+        "vinculos_t02": [
+          "objective_verify"
+        ],
+        "referencias_e01": [
+          "satisfaccion.requisito",
+          "satisfaccion.componente",
+          "verificacion.requisito"
+        ]
+      },
+      "cobertura": {
+        "estado": "parcial",
+        "motivos": [
+          "Hay diagnósticos de error en el modelo"
+        ],
+        "limites": "Solo referencias de satisfacción y verificación explícitas interpretadas por el adaptador."
+      },
+      "modelo": {
+        "elementos": [
+          {
+            "id": "arquitectura.sysml#PartUsage@151",
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "nombre_cualificado": "Arquitectura::Dron::motor",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 9,
+              "desplazamiento": 151,
+              "longitud": 19
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@179",
+            "tipo": "PartUsage",
+            "nombre": "control",
+            "nombre_cualificado": "Arquitectura::Dron::control",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 7,
+              "columna": 9,
+              "desplazamiento": 179,
+              "longitud": 23
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@211",
+            "tipo": "PartUsage",
+            "nombre": "bateria",
+            "nombre_cualificado": "Arquitectura::Dron::bateria",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 8,
+              "columna": 9,
+              "desplazamiento": 211,
+              "longitud": 13
+            }
+          },
+          {
+            "id": "arquitectura.sysml#ConnectionUsage@233",
+            "tipo": "ConnectionUsage",
+            "nombre": "enlace",
+            "nombre_cualificado": "Arquitectura::Dron::enlace",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 9,
+              "columna": 9,
+              "desplazamiento": 233,
+              "longitud": 43
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@287",
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "nombre_cualificado": "Arquitectura::dron",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 11,
+              "columna": 5,
+              "desplazamiento": 287,
+              "longitud": 17
+            }
+          },
+          {
+            "id": "errores.sysml#PartUsage@18",
+            "tipo": "PartUsage",
+            "nombre": "roto",
+            "nombre_cualificado": "Errores::roto",
+            "archivo": "errores.sysml",
+            "posicion": {
+              "linea": 1,
+              "columna": 19,
+              "desplazamiento": 18,
+              "longitud": 28
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@25",
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@52",
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "nombre_cualificado": "Requisitos::controlSeguro",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 3,
+              "columna": 5,
+              "desplazamiento": 52,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@83",
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@126",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "nombre_cualificado": "Validacion::pruebaAutonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 5,
+              "desplazamiento": 126,
+              "longitud": 64
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@195",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "nombre_cualificado": "Validacion::pruebaControl",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 5,
+              "desplazamiento": 195,
+              "longitud": 66
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@266",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaHuerfana",
+            "nombre_cualificado": "Validacion::pruebaHuerfana",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 7,
+              "columna": 5,
+              "desplazamiento": 266,
+              "longitud": 45
+            }
+          }
+        ],
+        "relaciones": [
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "tipo": "satisfaccion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "componente": "arquitectura.sysml#PartUsage@287"
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@169",
+            "tipo": "verificacion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@126"
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@236",
+            "tipo": "verificacion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@52",
+            "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@195"
+          }
+        ],
+        "referencias": [
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+            "relacion": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "rol": "requisito",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::autonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+            "relacion": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "rol": "componente",
+            "destino": "arquitectura.sysml#PartUsage@287",
+            "estado": "resuelta",
+            "destino_observado": "Arquitectura::dron",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+            "relacion": "verificacion.sysml#RequirementVerificationMembership@169",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::autonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            }
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+            "relacion": "verificacion.sysml#RequirementVerificationMembership@236",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@52",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::controlSeguro",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            }
+          }
+        ],
+        "diagnosticos": [
+          {
+            "origen": "xtext",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Type 'TipoDesconocido'.",
+            "archivo": "errores.sysml",
+            "posicion": {
+              "linea": 1,
+              "columna": 31,
+              "desplazamiento": 30,
+              "longitud": 15
+            }
+          },
+          {
+            "origen": "xtext",
+            "severidad": "ERROR",
+            "codigo": "validateOccurrenceUsageType_",
+            "mensaje": "An occurrence, item or part must be typed by occurrence definitions.",
+            "archivo": "errores.sysml",
+            "posicion": {
+              "linea": 1,
+              "columna": 19,
+              "desplazamiento": 18,
+              "longitud": 28
+            }
+          }
+        ],
+        "bibliotecas_cargadas": 94
+      },
+      "resultados": [
+        {
+          "id": "E01:verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+            "rol": "requisito",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#SatisfyRequirementUsage@95/componente",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+            "rol": "componente",
+            "destino": "arquitectura.sysml#PartUsage@287",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@52",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "T02:requisitos.sysml#RequirementUsage@25",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "contexto": "requisitos.sysml#RequirementUsage@25",
+          "estado": "no_evaluable",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            },
+            "vinculos": [
+              "verificacion.sysml#RequirementVerificationMembership@169"
+            ],
+            "recuento": 1
+          },
+          "motivo": "Hay diagnósticos de error o vínculos sin resolver en el ámbito"
+        },
+        {
+          "id": "T02:requisitos.sysml#RequirementUsage@83",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "contexto": "requisitos.sysml#RequirementUsage@83",
+          "estado": "no_evaluable",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@83",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            },
+            "vinculos": [],
+            "recuento": 0
+          },
+          "motivo": "Hay diagnósticos de error o vínculos sin resolver en el ámbito"
+        }
+      ],
+      "hallazgos": [
+        {
+          "id": "hallazgo:T02:requisitos.sysml#RequirementUsage@25",
+          "resultado": "T02:requisitos.sysml#RequirementUsage@25",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "severidad": "informacion",
+          "mensaje": "Hay diagnósticos de error o vínculos sin resolver en el ámbito",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            },
+            "vinculos": [
+              "verificacion.sysml#RequirementVerificationMembership@169"
+            ],
+            "recuento": 1
+          }
+        },
+        {
+          "id": "hallazgo:T02:requisitos.sysml#RequirementUsage@83",
+          "resultado": "T02:requisitos.sysml#RequirementUsage@83",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "severidad": "informacion",
+          "mensaje": "Hay diagnósticos de error o vínculos sin resolver en el ámbito",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@83",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            },
+            "vinculos": [],
+            "recuento": 0
+          }
+        }
+      ],
+      "resumen": {
+        "cumple": 4,
+        "incumple": 0,
+        "no_evaluable": 2,
+        "no_aplicable": 0
+      },
+      "fallos": []
+    }
+  },
+  "desplazada": {
+    "segundos": 15.8,
+    "informe": {
+      "version_esquema": "0.1.0",
+      "herramientas": {
+        "analizador": "SysML v2 pilot 2026-08 / 0.62.0",
+        "sha256_jar": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+        "sha256_biblioteca": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+        "java": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+        "javac": "javac 21.0.13",
+        "adaptador": "0.1.1",
+        "reglas": "0.1.1"
+      },
+      "revision": {
+        "declarado_completo": true,
+        "archivos": [
+          {
+            "archivo": "arquitectura.sysml",
+            "sha256": "cd6eab9112494b6b3ce26c4310d7962eedb6d1c8db305a635057c326ae904d76"
+          },
+          {
+            "archivo": "requisitos.sysml",
+            "sha256": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733"
+          },
+          {
+            "archivo": "tipos.sysml",
+            "sha256": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b"
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "sha256": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+          }
+        ],
+        "faltantes": [],
+        "id_revision": "sha256:89f314112a200f281a99ab56dcf62582201100ee97e81356b2902992587414e7"
+      },
+      "configuracion": {
+        "politica_t02": [
+          "Requisitos::autonomia",
+          "Requisitos::pendienteVerificacion"
+        ],
+        "vinculos_t02": [
+          "objective_verify"
+        ],
+        "referencias_e01": [
+          "satisfaccion.requisito",
+          "satisfaccion.componente",
+          "verificacion.requisito"
+        ]
+      },
+      "cobertura": {
+        "estado": "sin_errores_observados_en_subconjunto",
+        "motivos": [],
+        "limites": "Solo referencias de satisfacción y verificación explícitas interpretadas por el adaptador."
+      },
+      "modelo": {
+        "elementos": [
+          {
+            "id": "arquitectura.sysml#PartUsage@196",
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "nombre_cualificado": "Arquitectura::Dron::motor",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 7,
+              "columna": 9,
+              "desplazamiento": 196,
+              "longitud": 19
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@225",
+            "tipo": "PartUsage",
+            "nombre": "control",
+            "nombre_cualificado": "Arquitectura::Dron::control",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 8,
+              "columna": 9,
+              "desplazamiento": 225,
+              "longitud": 23
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@258",
+            "tipo": "PartUsage",
+            "nombre": "bateria",
+            "nombre_cualificado": "Arquitectura::Dron::bateria",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 9,
+              "columna": 9,
+              "desplazamiento": 258,
+              "longitud": 13
+            }
+          },
+          {
+            "id": "arquitectura.sysml#ConnectionUsage@281",
+            "tipo": "ConnectionUsage",
+            "nombre": "enlace",
+            "nombre_cualificado": "Arquitectura::Dron::enlace",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 10,
+              "columna": 9,
+              "desplazamiento": 281,
+              "longitud": 43
+            }
+          },
+          {
+            "id": "arquitectura.sysml#PartUsage@337",
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "nombre_cualificado": "Arquitectura::dron",
+            "archivo": "arquitectura.sysml",
+            "posicion": {
+              "linea": 12,
+              "columna": 5,
+              "desplazamiento": 337,
+              "longitud": 17
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@25",
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@52",
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "nombre_cualificado": "Requisitos::controlSeguro",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 3,
+              "columna": 5,
+              "desplazamiento": 52,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "requisitos.sysml#RequirementUsage@83",
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@126",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "nombre_cualificado": "Validacion::pruebaAutonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 5,
+              "desplazamiento": 126,
+              "longitud": 64
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@195",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "nombre_cualificado": "Validacion::pruebaControl",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 5,
+              "desplazamiento": 195,
+              "longitud": 66
+            }
+          },
+          {
+            "id": "verificacion.sysml#VerificationCaseUsage@266",
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaHuerfana",
+            "nombre_cualificado": "Validacion::pruebaHuerfana",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 7,
+              "columna": 5,
+              "desplazamiento": 266,
+              "longitud": 45
+            }
+          }
+        ],
+        "relaciones": [
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "tipo": "satisfaccion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "componente": "arquitectura.sysml#PartUsage@337"
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@169",
+            "tipo": "verificacion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@126"
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@236",
+            "tipo": "verificacion",
+            "nombre": null,
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            },
+            "requisito": "requisitos.sysml#RequirementUsage@52",
+            "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@195"
+          }
+        ],
+        "referencias": [
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+            "relacion": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "rol": "requisito",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::autonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+            "relacion": "verificacion.sysml#SatisfyRequirementUsage@95",
+            "rol": "componente",
+            "destino": "arquitectura.sysml#PartUsage@337",
+            "estado": "resuelta",
+            "destino_observado": "Arquitectura::dron",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            }
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+            "relacion": "verificacion.sysml#RequirementVerificationMembership@169",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::autonomia",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            }
+          },
+          {
+            "id": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+            "relacion": "verificacion.sysml#RequirementVerificationMembership@236",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@52",
+            "estado": "resuelta",
+            "destino_observado": "Requisitos::controlSeguro",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            }
+          }
+        ],
+        "diagnosticos": [],
+        "bibliotecas_cargadas": 94
+      },
+      "resultados": [
+        {
+          "id": "E01:verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#SatisfyRequirementUsage@95/requisito",
+            "rol": "requisito",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#SatisfyRequirementUsage@95/componente",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#SatisfyRequirementUsage@95/componente",
+            "rol": "componente",
+            "destino": "arquitectura.sysml#PartUsage@337",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 95,
+              "longitud": 26
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#RequirementVerificationMembership@169/requisito_verificado",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@25",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 5,
+              "columna": 48,
+              "desplazamiento": 169,
+              "longitud": 17
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "E01:verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+          "regla": "E01",
+          "version_regla": "0.1.1",
+          "contexto": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+          "estado": "cumple",
+          "evidencia": {
+            "referencia": "verificacion.sysml#RequirementVerificationMembership@236/requisito_verificado",
+            "rol": "requisito_verificado",
+            "destino": "requisitos.sysml#RequirementUsage@52",
+            "archivo": "verificacion.sysml",
+            "posicion": {
+              "linea": 6,
+              "columna": 46,
+              "desplazamiento": 236,
+              "longitud": 21
+            },
+            "diagnosticos": []
+          },
+          "motivo": null
+        },
+        {
+          "id": "T02:requisitos.sysml#RequirementUsage@25",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "contexto": "requisitos.sysml#RequirementUsage@25",
+          "estado": "cumple",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@25",
+            "nombre_cualificado": "Requisitos::autonomia",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 2,
+              "columna": 5,
+              "desplazamiento": 25,
+              "longitud": 22
+            },
+            "vinculos": [
+              "verificacion.sysml#RequirementVerificationMembership@169"
+            ],
+            "recuento": 1
+          },
+          "motivo": null
+        },
+        {
+          "id": "T02:requisitos.sysml#RequirementUsage@83",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "contexto": "requisitos.sysml#RequirementUsage@83",
+          "estado": "incumple",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@83",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            },
+            "vinculos": [],
+            "recuento": 0
+          },
+          "motivo": "No hay vínculo de verificación explícito en el ámbito completo"
+        }
+      ],
+      "hallazgos": [
+        {
+          "id": "hallazgo:T02:requisitos.sysml#RequirementUsage@83",
+          "resultado": "T02:requisitos.sysml#RequirementUsage@83",
+          "regla": "T02",
+          "version_regla": "0.1.1",
+          "severidad": "advertencia",
+          "mensaje": "No hay vínculo de verificación explícito en el ámbito completo",
+          "evidencia": {
+            "requisito": "requisitos.sysml#RequirementUsage@83",
+            "nombre_cualificado": "Requisitos::pendienteVerificacion",
+            "archivo": "requisitos.sysml",
+            "posicion": {
+              "linea": 4,
+              "columna": 5,
+              "desplazamiento": 83,
+              "longitud": 34
+            },
+            "vinculos": [],
+            "recuento": 0
+          }
+        }
+      ],
+      "resumen": {
+        "cumple": 5,
+        "incumple": 1,
+        "no_evaluable": 0,
+        "no_aplicable": 0
+      },
+      "fallos": []
+    }
+  },
+  "comparacion": {
+    "correspondencias": [
+      {
+        "tipo": "ConnectionUsage",
+        "nombre_cualificado": "Arquitectura::Dron::enlace",
+        "anterior": "arquitectura.sysml#ConnectionUsage@233",
+        "posterior": "arquitectura.sysml#ConnectionUsage@281"
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre_cualificado": "Arquitectura::Dron::bateria",
+        "anterior": "arquitectura.sysml#PartUsage@211",
+        "posterior": "arquitectura.sysml#PartUsage@258"
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre_cualificado": "Arquitectura::Dron::control",
+        "anterior": "arquitectura.sysml#PartUsage@179",
+        "posterior": "arquitectura.sysml#PartUsage@225"
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre_cualificado": "Arquitectura::Dron::motor",
+        "anterior": "arquitectura.sysml#PartUsage@151",
+        "posterior": "arquitectura.sysml#PartUsage@196"
+      },
+      {
+        "tipo": "PartUsage",
+        "nombre_cualificado": "Arquitectura::dron",
+        "anterior": "arquitectura.sysml#PartUsage@287",
+        "posterior": "arquitectura.sysml#PartUsage@337"
+      },
+      {
+        "tipo": "RequirementUsage",
+        "nombre_cualificado": "Requisitos::autonomia",
+        "anterior": "requisitos.sysml#RequirementUsage@25",
+        "posterior": "requisitos.sysml#RequirementUsage@25"
+      },
+      {
+        "tipo": "RequirementUsage",
+        "nombre_cualificado": "Requisitos::controlSeguro",
+        "anterior": "requisitos.sysml#RequirementUsage@52",
+        "posterior": "requisitos.sysml#RequirementUsage@52"
+      },
+      {
+        "tipo": "RequirementUsage",
+        "nombre_cualificado": "Requisitos::pendienteVerificacion",
+        "anterior": "requisitos.sysml#RequirementUsage@83",
+        "posterior": "requisitos.sysml#RequirementUsage@83"
+      },
+      {
+        "tipo": "VerificationCaseUsage",
+        "nombre_cualificado": "Validacion::pruebaAutonomia",
+        "anterior": "verificacion.sysml#VerificationCaseUsage@126",
+        "posterior": "verificacion.sysml#VerificationCaseUsage@126"
+      },
+      {
+        "tipo": "VerificationCaseUsage",
+        "nombre_cualificado": "Validacion::pruebaControl",
+        "anterior": "verificacion.sysml#VerificationCaseUsage@195",
+        "posterior": "verificacion.sysml#VerificationCaseUsage@195"
+      },
+      {
+        "tipo": "VerificationCaseUsage",
+        "nombre_cualificado": "Validacion::pruebaHuerfana",
+        "anterior": "verificacion.sysml#VerificationCaseUsage@266",
+        "posterior": "verificacion.sysml#VerificationCaseUsage@266"
+      }
+    ],
+    "indeterminadas": [],
+    "sin_nombre_anterior": [],
+    "sin_nombre_posterior": [],
+    "limites": "Un nombre idéntico no demuestra continuidad de identidad tras eliminar y recrear un elemento; no compara hallazgos."
+  }
+}

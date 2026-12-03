@@ -1,0 +1,2317 @@
+{
+  "paquete": "sysmlv2",
+  "version": "0.11.3",
+  "python": "3.12.3",
+  "plataforma": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "modulo_nativo_sha256": "b314a151627f391a5d7faafdecac5c15450166e2ab7c19c7833489b339b6ec3b",
+  "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+  "comparaciones": {
+    "error_independiente": {
+      "vinculos_iguales": true,
+      "referencias_resueltas_iguales": true,
+      "alcance": "observacion_de_estos_modelos_no_prueba_independencia_general"
+    },
+    "sombra": {
+      "antes": {
+        "tipo": "PartUsage",
+        "nombre": "dron",
+        "cualificado": "Arquitectura::dron",
+        "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+      },
+      "despues": {
+        "externa": null,
+        "texto_no_resuelto": "dron"
+      },
+      "alcance": "sin_juicio_sobre_conformidad_normativa"
+    }
+  },
+  "casos": {
+    "base": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [],
+      "referencias_no_resueltas": 2,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            103,
+            112
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            176,
+            185
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            243,
+            256
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            116,
+            120
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [],
+      "segundos": 4.474
+    },
+    "error_independiente": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "errores.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "errores.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [
+        {
+          "archivo": "errores.sysml",
+          "linea": 1,
+          "columna": 31,
+          "severidad": "warning",
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `TipoDesconocido`"
+        }
+      ],
+      "referencias_no_resueltas": 3,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            103,
+            112
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            176,
+            185
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            243,
+            256
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            116,
+            120
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [],
+      "segundos": 0.288
+    },
+    "vinculo_no_resuelto": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [
+        {
+          "archivo": "verificacion.sysml",
+          "linea": 5,
+          "columna": 55,
+          "severidad": "warning",
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `requisitoInexistente`"
+        }
+      ],
+      "referencias_no_resueltas": 3,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            103,
+            112
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            254,
+            267
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            116,
+            120
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "620df59a-b144-5cd4-a727-c9cfcd1abe12",
+          "requisito": null,
+          "caso": "pruebaAutonomia",
+          "id_requisito": null,
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "620df59a-b144-5cd4-a727-c9cfcd1abe12",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "externa": null,
+              "texto_no_resuelto": "requisitoInexistente"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [
+        {
+          "id_relacion": "620df59a-b144-5cd4-a727-c9cfcd1abe12",
+          "tipo": "RequirementVerificationMembership",
+          "rol": "verifiedRequirement",
+          "texto": "requisitoInexistente",
+          "caso": "pruebaAutonomia",
+          "diagnostico": {
+            "archivo": "verificacion.sysml",
+            "linea": 5,
+            "columna": 55,
+            "severidad": "warning",
+            "fase": "referential",
+            "codigo": null,
+            "mensaje": "unresolved reference `requisitoInexistente`"
+          },
+          "metodo": "texto_no_resuelto_y_diagnostico_unico",
+          "garantia": "candidata_no_demostrada"
+        }
+      ],
+      "segundos": 0.247
+    },
+    "dependencia_faltante": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "verificacion-extra.sysml"
+      ],
+      "archivos_ausentes": [
+        "verificacion-extra.sysml"
+      ],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [],
+      "referencias_no_resueltas": 2,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            103,
+            112
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            176,
+            185
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            243,
+            256
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            116,
+            120
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [],
+      "segundos": 0.247
+    },
+    "dependencia_recuperada": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "verificacion-extra.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion-extra.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [],
+      "referencias_no_resueltas": 2,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            103,
+            112
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            176,
+            185
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            243,
+            256
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Requisitos::pendienteVerificacion",
+          "archivo": "verificacion-extra.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            108,
+            129
+          ],
+          "texto": "pendienteVerificacion"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            116,
+            120
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "63aab308-f914-54ef-9a8e-2cc05448ab94",
+          "requisito": "pendienteVerificacion",
+          "caso": "pruebaPendiente",
+          "id_requisito": "09076354-8af2-5be0-a632-e583f94d0990",
+          "id_caso": "7273f288-6615-584d-af7a-ca380d4b2632"
+        },
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "63aab308-f914-54ef-9a8e-2cc05448ab94",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "pendienteVerificacion",
+              "cualificado": "Requisitos::pendienteVerificacion",
+              "id": "09076354-8af2-5be0-a632-e583f94d0990"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [],
+      "segundos": 0.276
+    },
+    "sombra_faltante": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "sombra.sysml"
+      ],
+      "archivos_ausentes": [
+        "sombra.sysml"
+      ],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [
+        {
+          "archivo": "verificacion.sysml",
+          "linea": 4,
+          "columna": 20,
+          "severidad": "warning",
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `Sombra`"
+        }
+      ],
+      "referencias_no_resueltas": 3,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            133,
+            142
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            206,
+            215
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            273,
+            286
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            146,
+            150
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [],
+      "segundos": 0.256
+    },
+    "sombra_presente": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "sombra.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "sombra.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [
+        {
+          "archivo": "verificacion.sysml",
+          "linea": 5,
+          "columna": 26,
+          "severidad": "error",
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "ambiguous reference `dron` resolves to multiple memberships"
+        }
+      ],
+      "referencias_no_resueltas": 3,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            133,
+            142
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            206,
+            215
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            273,
+            286
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "externa": null,
+              "texto_no_resuelto": "dron"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [
+        {
+          "id_relacion": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "rol": "satisfyingFeature",
+          "texto": "dron",
+          "caso": null,
+          "diagnostico": {
+            "archivo": "verificacion.sysml",
+            "linea": 5,
+            "columna": 26,
+            "severidad": "error",
+            "fase": "referential",
+            "codigo": null,
+            "mensaje": "ambiguous reference `dron` resolves to multiple memberships"
+          },
+          "metodo": "texto_no_resuelto_y_diagnostico_unico",
+          "garantia": "candidata_no_demostrada"
+        }
+      ],
+      "segundos": 0.256
+    },
+    "sombra_orden_inverso": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "sombra.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [],
+      "error_sesion": null,
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "sombra.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [
+        {
+          "archivo": "verificacion.sysml",
+          "linea": 5,
+          "columna": 26,
+          "severidad": "error",
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "ambiguous reference `dron` resolves to multiple memberships"
+        }
+      ],
+      "referencias_no_resueltas": 3,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            133,
+            142
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            206,
+            215
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            273,
+            286
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "externa": null,
+              "texto_no_resuelto": "dron"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [
+        {
+          "id_relacion": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "rol": "satisfyingFeature",
+          "texto": "dron",
+          "caso": null,
+          "diagnostico": {
+            "archivo": "verificacion.sysml",
+            "linea": 5,
+            "columna": 26,
+            "severidad": "error",
+            "fase": "referential",
+            "codigo": null,
+            "mensaje": "ambiguous reference `dron` resolves to multiple memberships"
+          },
+          "metodo": "texto_no_resuelto_y_diagnostico_unico",
+          "garantia": "candidata_no_demostrada"
+        }
+      ],
+      "segundos": 0.309
+    },
+    "sintaxis_independiente": {
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml",
+        "errores.sysml"
+      ],
+      "archivos_ausentes": [],
+      "archivos_excluidos_sesion": [
+        "errores.sysml"
+      ],
+      "error_sesion": "FailedError: errores.sysml does not parse: expected a name, found `;`",
+      "archivos_en_sesion": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "diagnosticos": [
+        {
+          "archivo": "errores.sysml",
+          "linea": 1,
+          "columna": 31,
+          "severidad": "error",
+          "fase": "parse",
+          "codigo": null,
+          "mensaje": "expected a name, found `;`"
+        }
+      ],
+      "referencias_no_resueltas": 2,
+      "referencias_en_exportacion": [],
+      "elementos": [
+        {
+          "busqueda": "Requisitos::autonomia",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "autonomia",
+            "cualificado": "Requisitos::autonomia",
+            "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::controlSeguro",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "controlSeguro",
+            "cualificado": "Requisitos::controlSeguro",
+            "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Requisitos::pendienteVerificacion",
+          "resultado": {
+            "tipo": "RequirementUsage",
+            "nombre": "pendienteVerificacion",
+            "cualificado": "Requisitos::pendienteVerificacion",
+            "id": "09076354-8af2-5be0-a632-e583f94d0990"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Arquitectura::dron",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "dron",
+            "cualificado": "Arquitectura::dron",
+            "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Dron",
+              "cualificado": "Arquitectura::Dron",
+              "id": "c03e3f16-8009-5d4b-b077-9ca88ccc3f74"
+            }
+          ]
+        },
+        {
+          "busqueda": "Arquitectura::Dron::motor",
+          "resultado": {
+            "tipo": "PartUsage",
+            "nombre": "motor",
+            "cualificado": "Arquitectura::Dron::motor",
+            "id": "5403ad48-5cab-57a9-9813-7c544ce276da"
+          },
+          "tipos": [
+            {
+              "tipo": "PartDefinition",
+              "nombre": "Motor",
+              "cualificado": "TiposDron::Motor",
+              "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+            }
+          ]
+        },
+        {
+          "busqueda": "TiposDron::Motor",
+          "resultado": {
+            "tipo": "PartDefinition",
+            "nombre": "Motor",
+            "cualificado": "TiposDron::Motor",
+            "id": "e1b1182e-9ac8-5b88-905d-b8fcba2056c0"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaAutonomia",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaAutonomia",
+            "cualificado": "Validacion::pruebaAutonomia",
+            "id": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+          },
+          "tipos": []
+        },
+        {
+          "busqueda": "Validacion::pruebaControl",
+          "resultado": {
+            "tipo": "VerificationCaseUsage",
+            "nombre": "pruebaControl",
+            "cualificado": "Validacion::pruebaControl",
+            "id": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+          },
+          "tipos": []
+        }
+      ],
+      "referencias_resueltas": [
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            103,
+            112
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::autonomia",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            176,
+            185
+          ],
+          "texto": "autonomia"
+        },
+        {
+          "destino": "Requisitos::controlSeguro",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            243,
+            256
+          ],
+          "texto": "controlSeguro"
+        },
+        {
+          "destino": "Arquitectura::dron",
+          "archivo": "verificacion.sysml",
+          "tipo_referencia": "memberElement",
+          "rango_bytes": [
+            116,
+            120
+          ],
+          "texto": "dron"
+        },
+        {
+          "destino": "Arquitectura::Dron::motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "referencedFeature",
+          "rango_bytes": [
+            270,
+            275
+          ],
+          "texto": "motor"
+        },
+        {
+          "destino": "TiposDron::Motor",
+          "archivo": "arquitectura.sysml",
+          "tipo_referencia": "type",
+          "rango_bytes": [
+            164,
+            169
+          ],
+          "texto": "Motor"
+        }
+      ],
+      "vinculos_verificacion": [
+        {
+          "id_relacion": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "requisito": "autonomia",
+          "caso": "pruebaAutonomia",
+          "id_requisito": "26d9f342-ee0c-579e-be12-99558c724a12",
+          "id_caso": "bac4f169-8da0-54a0-b24a-141f9ac135a6"
+        },
+        {
+          "id_relacion": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "requisito": "controlSeguro",
+          "caso": "pruebaControl",
+          "id_requisito": "04fdba89-564f-5f31-b347-c7632e1c7630",
+          "id_caso": "cad1635d-cfe4-5628-b8fc-f5bcbbb66e42"
+        }
+      ],
+      "propiedades_api_directa": [
+        {
+          "id": "ace494a9-4aab-5ec8-a29f-dddff9091ced",
+          "tipo": "SatisfyRequirementUsage",
+          "propiedades": {
+            "satisfiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            },
+            "satisfyingFeature": {
+              "tipo": "PartUsage",
+              "nombre": "dron",
+              "cualificado": "Arquitectura::dron",
+              "id": "d86eef53-c4fc-5a10-a2c1-94512f48fb41"
+            }
+          }
+        },
+        {
+          "id": "5a100c1d-d3ba-5aaf-b6ef-d93c4af46266",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "autonomia",
+              "cualificado": "Requisitos::autonomia",
+              "id": "26d9f342-ee0c-579e-be12-99558c724a12"
+            }
+          }
+        },
+        {
+          "id": "4667a996-dd34-55cd-81cb-ff225074edb7",
+          "tipo": "RequirementVerificationMembership",
+          "propiedades": {
+            "verifiedRequirement": {
+              "tipo": "RequirementUsage",
+              "nombre": "controlSeguro",
+              "cualificado": "Requisitos::controlSeguro",
+              "id": "04fdba89-564f-5f31-b347-c7632e1c7630"
+            }
+          }
+        }
+      ],
+      "atribuciones_candidatas": [],
+      "segundos": 0.254
+    }
+  }
+}

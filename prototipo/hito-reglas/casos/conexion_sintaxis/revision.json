@@ -1,0 +1,42 @@
+{
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "archivos": [
+    "arquitectura.sysml",
+    "requisitos.sysml",
+    "tipos.sysml",
+    "verificacion.sysml"
+  ],
+  "ambito_completo": true,
+  "archivos_presentes_sha256": {
+    "arquitectura.sysml": "157f038de2a26d0b113994550497ea9188006c7be4c22ab3e40eb15e59dd463d",
+    "requisitos.sysml": "37541b7ec4da486aa7af47d3aaca2da484ea984a64472706fbde666d75232733",
+    "tipos.sysml": "b8637ee38a4cbe481a651d3d6d4e64d49cad6afe640630165791e2137383864b",
+    "verificacion.sysml": "2bce1fce81c537eed7f5fdf5cb36046c2400ef50bbbd50dec473561401dd5825"
+  },
+  "politicas": {
+    "E03": {
+      "extremos_conexion": "PartUsage"
+    },
+    "P01": {
+      "Arquitectura::Dron": [
+        "masa"
+      ]
+    },
+    "P02": {
+      "Arquitectura::Dron": [
+        "motor",
+        "control",
+        "bateria"
+      ]
+    },
+    "T01": [
+      "Requisitos::autonomia",
+      "Requisitos::controlSeguro"
+    ],
+    "T03": [
+      "pruebaAutonomia",
+      "pruebaControl",
+      "pruebaHuerfana"
+    ]
+  }
+}

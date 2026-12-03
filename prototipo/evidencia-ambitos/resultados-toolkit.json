@@ -1,0 +1,344 @@
+{
+  "motor": "toolkit",
+  "casos": {
+    "colision": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 106,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "ambiguous reference `dron` resolves to multiple memberships"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "no_resuelta": "dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "a9a3769b4411f9553db45ef4da63a13d7421b376519c7b756093df9082cf9ea6",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "088533e8c0925b28e9b0aa23a84629d1d5da69750623b871ae76ecaacf0d86d1"
+      },
+      "archivos_faltantes": []
+    },
+    "colision_invertida": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 106,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "ambiguous reference `dron` resolves to multiple memberships"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "no_resuelta": "dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "a9a3769b4411f9553db45ef4da63a13d7421b376519c7b756093df9082cf9ea6",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "a32bc66c8b0017e00c3edf4bb388c800bb2466ba2561fb165a5b2bfcc5d2753d"
+      },
+      "archivos_faltantes": []
+    },
+    "colision_requisito": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 115,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "ambiguous reference `autonomia` resolves to multiple memberships"
+        },
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 175,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "ambiguous reference `autonomia` resolves to multiple memberships"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "no_resuelta": "autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "b1cc241ddd7de8b0b64992830e4752a62557f6757878a10e2c83a33df8c56369",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "828e4feb1a87c192409c8af6ea0312339ffbc2c35a1120af344f6fea1aa832b0",
+        "r2.sysml": "122a1eb0e935bea861809fcc3fe1c0cf4d0a191adcd08829b6088d459fe7617e"
+      },
+      "archivos_faltantes": []
+    },
+    "dependencia_ausente": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 58,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `B`"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "088533e8c0925b28e9b0aa23a84629d1d5da69750623b871ae76ecaacf0d86d1"
+      },
+      "archivos_faltantes": [
+        "b.sysml"
+      ]
+    },
+    "error_en_vinculo": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 106,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `inexistente`"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "no_resuelta": "inexistente"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "b1cc241ddd7de8b0b64992830e4752a62557f6757878a10e2c83a33df8c56369",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "dcd443dc198cbc87d075e004dd38e5422102b00d1365d0ed9a7ff9c2270d8651"
+      },
+      "archivos_faltantes": []
+    },
+    "error_verificacion": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 153,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `requisitoInexistente`"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "no_resuelta": "requisitoInexistente"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "b1cc241ddd7de8b0b64992830e4752a62557f6757878a10e2c83a33df8c56369",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "83fe419da415c930d8743943919f8e01f6670c6f1eef3460fa84d6da9ee1d2db"
+      },
+      "archivos_faltantes": []
+    },
+    "importacion_simple": {
+      "diagnosticos": [],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "2b472070f198106620dc5bdc8b9d242492a2a4f3f6201e3611d2242635ab22c2",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "c5a99554940ae23b26d548f4a5fb001dc85018deceeeaaa56cfa5eceb46af688"
+      },
+      "archivos_faltantes": []
+    },
+    "importaciones_disjuntas": {
+      "diagnosticos": [],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "2b472070f198106620dc5bdc8b9d242492a2a4f3f6201e3611d2242635ab22c2",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "088533e8c0925b28e9b0aa23a84629d1d5da69750623b871ae76ecaacf0d86d1"
+      },
+      "archivos_faltantes": []
+    },
+    "nombre_cualificado": {
+      "diagnosticos": [],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "a9a3769b4411f9553db45ef4da63a13d7421b376519c7b756093df9082cf9ea6",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "385a2042c0015ea8d540aa91a4d52509ab59815946b68644b64ede915685d622"
+      },
+      "archivos_faltantes": []
+    },
+    "privada_no_reexportada": {
+      "diagnosticos": [
+        {
+          "archivo": "validacion.sysml",
+          "linea": 1,
+          "columna": 94,
+          "fase": "referential",
+          "codigo": null,
+          "mensaje": "unresolved reference `dron`"
+        }
+      ],
+      "satisfacciones": [
+        {
+          "componente": {
+            "no_resuelta": "dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "b1cc241ddd7de8b0b64992830e4752a62557f6757878a10e2c83a33df8c56369",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "b49bd479a524c23fd968c6c51bedf835720df86469d0948d85e8f8f26a14a318",
+        "intermedio.sysml": "07ddff197e7d9efad02fe6e58b3e48d462e44260e8c7c66496950a68aced4ac4"
+      },
+      "archivos_faltantes": []
+    },
+    "publica_reexportada": {
+      "diagnosticos": [],
+      "satisfacciones": [
+        {
+          "componente": {
+            "nombre_cualificado": "A::dron"
+          }
+        }
+      ],
+      "verificaciones": [
+        {
+          "requisito": {
+            "nombre_cualificado": "R::autonomia"
+          }
+        }
+      ],
+      "sha256_archivos": {
+        "a.sysml": "3128241f36c7a64c12931c4de40e6cbd8f1e62e027898bea482b80eae3426467",
+        "b.sysml": "b1cc241ddd7de8b0b64992830e4752a62557f6757878a10e2c83a33df8c56369",
+        "requisitos.sysml": "14fccdb3ebba2d0252ce34d1ef7fe6707e32c5c5e50b2f27e11ea67812970c02",
+        "validacion.sysml": "b49bd479a524c23fd968c6c51bedf835720df86469d0948d85e8f8f26a14a318",
+        "intermedio.sysml": "6699ae127886685559f65c7837285f8299729dfed1c410ab2a23a91eae9c0edb"
+      },
+      "archivos_faltantes": []
+    }
+  }
+}

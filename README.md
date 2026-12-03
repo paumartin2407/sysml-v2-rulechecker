@@ -4,7 +4,7 @@ Propuesta de una herramienta para revisar modelos SysML v2 mediante reglas de es
 
 Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, centrado en la verificación y validación inteligente de modelos SysML v2.
 
-> **Estado:** propuesta y requisitos iniciales. El diseño, la implementación y la evaluación de la herramienta están pendientes.
+> **Prototipo cerrado (03/12/2026):** se ha seleccionado el piloto 2026-08 como analizador para la integración inicial, con el subconjunto y las carencias documentados. E01/T02 tienen evaluación experimental; las otras ocho reglas aún no están implementadas. La aplicación completa sigue pendiente. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
 
 ## Qué se pretende hacer
 
@@ -22,12 +22,15 @@ El motor de reglas determinará los resultados; la IA ayudará a interpretarlos.
 
 El objetivo general es desarrollar y evaluar una herramienta que detecte problemas de estructura y trazabilidad en modelos SysML v2 mediante reglas reproducibles y facilite su revisión con explicaciones basadas en evidencias.
 
-La hipótesis propone que, frente a la revisión manual, la herramienta permita localizar los defectos conocidos al menos un **30 % más rápido**, con una **sensibilidad mínima del 85 %** y un **máximo del 10 % de avisos falsos** entre los emitidos. Estos son objetivos de evaluación, no resultados obtenidos.
+La hipótesis técnica propone que, dentro del subconjunto SysML v2 declarado, la herramienta clasifique correctamente casos previamente etiquetados, aporte evidencia reproducible y declare `no_evaluable` cuando falten datos necesarios. La sensibilidad, los avisos falsos y el tiempo de ejecución se documentarán para los modelos ensayados, sin afirmar mejoras de productividad.
 
-Para ponerla a prueba se plantea un caso de estudio de un dron pequeño, con modelos que contienen defectos conocidos, y una comparación entre revisión manual y asistida. Las conclusiones se limitarán a los modelos y participantes estudiados.
+Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defectuosos e incompletos, incluidos casos reservados para la evaluación final. Los resultados se compararán con estados esperados fijados antes de esa ejecución. No se realizará un estudio cronometrado con participantes; las conclusiones se limitarán a los modelos y construcciones ensayados.
 
 ## Documentación
 
+- [02 · Criterios de aceptación](docs/02-criterios-aceptacion-analizador.md): datos que debe entregar cualquier analizador candidato.
+- [03 · Ensayos del prototipo](docs/03-ensayos-del-prototipo.md): once pruebas y sus observaciones principales.
+- [04 · Batería de datos y decisión](docs/04-bateria-aceptacion-datos.md): controles de las diez reglas, límites y analizador seleccionado.
 - [Planteamiento de la investigación](docs/00-planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
 - [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
 - [Página web de la entrega](https://paumartin2407.github.io/sysml-v2-rulechecker/).

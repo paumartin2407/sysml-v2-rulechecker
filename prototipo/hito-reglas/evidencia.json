@@ -1,0 +1,1303 @@
+{
+  "perfil": {
+    "perfil": "prototipo_dron_2026_08",
+    "sysml": "2.1 Beta 2",
+    "kerml": "1.1 Beta 2",
+    "distribucion_biblioteca": "SysML-v2-Pilot-Implementation 2026-08",
+    "biblioteca_sha256_conjunto": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "piloto": {
+      "distribucion": "2026-08",
+      "jar": "0.62.0"
+    },
+    "toolkit_contraste": {
+      "version": "0.11.3",
+      "base_declarada": "SysML 2.0 / KerML 1.0",
+      "compatibilidad_con_perfil": "no_demostrada"
+    },
+    "alcance": "Solo las construcciones y bibliotecas verificadas en los casos; no se declara conformidad general"
+  },
+  "controles": [
+    {
+      "regla": "E02",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "enlace con control y motor",
+      "dato_extraido": {
+        "piloto": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "PartUsage",
+              "Arquitectura::Dron::motor"
+            ]
+          ]
+        },
+        "toolkit": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "PartUsage",
+              "Arquitectura::Dron::motor"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "E02",
+      "estado_control": "incumple",
+      "caso": "conexion_sin_extremos",
+      "dato_y_politica": "enlace con cero extremos",
+      "dato_extraido": {
+        "piloto": {
+          "extremos_enlace": []
+        },
+        "toolkit": {
+          "extremos_enlace": []
+        }
+      },
+      "razon_ambito": "La conexion existe con cero extremos; el error local del piloto no impide contar los extremos.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateConnectorRelatedFeatures",
+            "mensaje": "Must have at least two related elements",
+            "linea": 9,
+            "columna": 9
+          }
+        ],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "E02",
+      "estado_control": "no_evaluable",
+      "caso": "arquitectura_sintaxis",
+      "dato_y_politica": "error sintactico en el archivo de la conexion",
+      "dato_extraido": {
+        "piloto": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "PartUsage",
+              "Arquitectura::Dron::motor"
+            ]
+          ]
+        },
+        "toolkit": {
+          "extraccion_semantica": "no_disponible_por_error_de_parseo"
+        }
+      },
+      "razon_ambito": "Un error sintactico en arquitectura.sysml impide acreditar exhaustividad estructural.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+            "mensaje": "no viable alternative at input ';'",
+            "linea": 6,
+            "columna": 20
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "parse",
+            "mensaje": "expected a name, found `;`",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Arquitectura`",
+            "linea": 2,
+            "columna": 20
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `dron`",
+            "linea": 4,
+            "columna": 26
+          }
+        ]
+      }
+    },
+    {
+      "regla": "E03",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "dos extremos PartUsage",
+      "dato_extraido": {
+        "piloto": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "PartUsage",
+              "Arquitectura::Dron::motor"
+            ]
+          ]
+        },
+        "toolkit": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "PartUsage",
+              "Arquitectura::Dron::motor"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "E03",
+      "estado_control": "incumple",
+      "caso": "conexion_categoria",
+      "dato_y_politica": "masa es AttributeUsage, fuera de la politica de extremos",
+      "dato_extraido": {
+        "piloto": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "AttributeUsage",
+              "Arquitectura::Dron::masa"
+            ]
+          ]
+        },
+        "toolkit": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "AttributeUsage",
+              "Arquitectura::Dron::masa"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "E03",
+      "estado_control": "no_evaluable",
+      "caso": "arquitectura_sintaxis",
+      "dato_y_politica": "conexion en archivo con parseo fallido",
+      "dato_extraido": {
+        "piloto": {
+          "extremos_enlace": [
+            [
+              "PartUsage",
+              "Arquitectura::Dron::control"
+            ],
+            [
+              "PartUsage",
+              "Arquitectura::Dron::motor"
+            ]
+          ]
+        },
+        "toolkit": {
+          "extraccion_semantica": "no_disponible_por_error_de_parseo"
+        }
+      },
+      "razon_ambito": "Un error sintactico en arquitectura.sysml impide acreditar exhaustividad estructural.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+            "mensaje": "no viable alternative at input ';'",
+            "linea": 6,
+            "columna": 20
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "parse",
+            "mensaje": "expected a name, found `;`",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Arquitectura`",
+            "linea": 2,
+            "columna": 20
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `dron`",
+            "linea": 4,
+            "columna": 26
+          }
+        ]
+      }
+    },
+    {
+      "regla": "E04",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "un motor en Dron",
+      "dato_extraido": {
+        "piloto": {
+          "motores_en_Dron": 1,
+          "nombres_cualificados": [
+            "Arquitectura::Dron::motor"
+          ]
+        },
+        "toolkit": {
+          "motores_en_Dron": 1,
+          "identidades": [
+            "5403ad48-5cab-57a9-9813-7c544ce276da"
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "E04",
+      "estado_control": "incumple",
+      "caso": "duplicado",
+      "dato_y_politica": "dos motor en el mismo propietario Dron",
+      "dato_extraido": {
+        "piloto": {
+          "motores_en_Dron": 2,
+          "nombres_cualificados": [
+            "Arquitectura::Dron::motor",
+            null
+          ]
+        },
+        "toolkit": {
+          "motores_en_Dron": 2,
+          "identidades": [
+            "5403ad48-5cab-57a9-9813-7c544ce276da",
+            "ebf2287a-b2a9-5ed3-846b-40d122243ca0"
+          ]
+        }
+      },
+      "razon_ambito": "Dos declaraciones conservan propietario Dron e identidad diferenciada.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "WARNING",
+            "codigo": "validateNamespaceDistinguishablity",
+            "mensaje": "Duplicate of other owned member name",
+            "linea": 6,
+            "columna": 14
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "WARNING",
+            "codigo": "validateNamespaceDistinguishablity",
+            "mensaje": "Duplicate of other owned member name",
+            "linea": 7,
+            "columna": 14
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "WARNING",
+            "codigo": "validateNamespaceDistinguishablity",
+            "mensaje": "Duplicate of inherited member name 'motor' from Dron, Dron",
+            "linea": 12,
+            "columna": 5
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "WARNING",
+            "codigo": "validateNamespaceDistinguishablity",
+            "mensaje": "Duplicate of inherited member name 'motor' from Dron, Dron",
+            "linea": 4,
+            "columna": 26
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "context",
+            "mensaje": "the name `motor` is already used by an earlier member of the same namespace whose metaclass is not distinguishable from this member",
+            "linea": 7,
+            "columna": 14
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "referential",
+            "mensaje": "ambiguous reference `motor` resolves to multiple memberships",
+            "linea": 10,
+            "columna": 46
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "warn",
+            "fase": "semantic",
+            "mensaje": "`motor` is inherited from both `Arquitectura::Dron` and `Arquitectura::Dron` — the two member names are indistinguishable [validateNamespaceDistinguishibility]",
+            "linea": 12,
+            "columna": 10
+          }
+        ]
+      }
+    },
+    {
+      "regla": "E04",
+      "estado_control": "no_evaluable",
+      "caso": "arquitectura_sintaxis",
+      "dato_y_politica": "declaraciones en archivo con parseo fallido",
+      "dato_extraido": {
+        "piloto": {
+          "motores_en_Dron": 1,
+          "nombres_cualificados": [
+            "Arquitectura::Dron::motor"
+          ]
+        },
+        "toolkit": {
+          "extraccion_semantica": "no_disponible_por_error_de_parseo"
+        }
+      },
+      "razon_ambito": "Un error sintactico en arquitectura.sysml impide acreditar exhaustividad estructural.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+            "mensaje": "no viable alternative at input ';'",
+            "linea": 6,
+            "columna": 20
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "parse",
+            "mensaje": "expected a name, found `;`",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Arquitectura`",
+            "linea": 2,
+            "columna": 20
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `dron`",
+            "linea": 4,
+            "columna": 26
+          }
+        ]
+      }
+    },
+    {
+      "regla": "E05",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "motor escrito : Motor y resuelto en tipos.sysml",
+      "dato_extraido": {
+        "piloto": {
+          "tipo_semantico_motor": [
+            "TiposDron::Motor"
+          ],
+          "tipo_escrito": "Motor"
+        },
+        "toolkit": {
+          "tipo_semantico_motor": [
+            "TiposDron::Motor"
+          ],
+          "tipo_escrito": "Motor"
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "E05",
+      "estado_control": "incumple",
+      "caso": "tipo_invalido",
+      "dato_y_politica": "MotorInexistente escrito, diagnostico de enlace",
+      "dato_extraido": {
+        "piloto": {
+          "tipo_semantico_motor": [
+            "Parts::Part"
+          ],
+          "tipo_escrito": "MotorInexistente"
+        },
+        "toolkit": {
+          "tipo_semantico_motor": [
+            "ID_SIN_ELEMENTO"
+          ],
+          "tipo_escrito": "MotorInexistente"
+        }
+      },
+      "razon_ambito": "El tipo escrito y el diagnostico local prueban el fallo; el tipo implicito del piloto no sustituye al explicito.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Type 'MotorInexistente'.",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateOccurrenceUsageType_",
+            "mensaje": "An occurrence, item or part must be typed by occurrence definitions.",
+            "linea": 6,
+            "columna": 9
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateUsageType_",
+            "mensaje": "A usage must be typed by definitions.",
+            "linea": 9,
+            "columna": 46
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `MotorInexistente`",
+            "linea": 6,
+            "columna": 22
+          }
+        ]
+      }
+    },
+    {
+      "regla": "E05",
+      "estado_control": "no_evaluable",
+      "caso": "tipo_dependencia_ausente",
+      "dato_y_politica": "tipos.sysml declarado y ausente",
+      "dato_extraido": {
+        "piloto": {
+          "tipo_semantico_motor": [
+            "Parts::Part"
+          ],
+          "tipo_escrito": "Motor"
+        },
+        "toolkit": {
+          "tipo_semantico_motor": [
+            "ID_SIN_ELEMENTO"
+          ],
+          "tipo_escrito": "Motor"
+        }
+      },
+      "razon_ambito": "tipos.sysml esta declarado pero no se entrego a ninguno de los analizadores.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [
+        "tipos.sysml"
+      ],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Namespace 'TiposDron'.",
+            "linea": 3,
+            "columna": 20
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Type 'Motor'.",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Type 'Control'.",
+            "linea": 7,
+            "columna": 24
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateOccurrenceUsageType_",
+            "mensaje": "An occurrence, item or part must be typed by occurrence definitions.",
+            "linea": 6,
+            "columna": 9
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateOccurrenceUsageType_",
+            "mensaje": "An occurrence, item or part must be typed by occurrence definitions.",
+            "linea": 7,
+            "columna": 9
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateUsageType_",
+            "mensaje": "A usage must be typed by definitions.",
+            "linea": 9,
+            "columna": 35
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "validateUsageType_",
+            "mensaje": "A usage must be typed by definitions.",
+            "linea": 9,
+            "columna": 46
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `TiposDron`",
+            "linea": 3,
+            "columna": 20
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Motor`",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Control`",
+            "linea": 7,
+            "columna": 24
+          }
+        ]
+      }
+    },
+    {
+      "regla": "T01",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "autonomia satisfecha por dron",
+      "dato_extraido": {
+        "piloto": {
+          "satisfacciones": [
+            [
+              "Requisitos::autonomia",
+              "Arquitectura::dron"
+            ]
+          ]
+        },
+        "toolkit": {
+          "satisfacciones": [
+            [
+              "Requisitos::autonomia",
+              "Arquitectura::dron"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "T01",
+      "estado_control": "incumple",
+      "caso": "base",
+      "dato_y_politica": "controlSeguro sin satisfaccion explicita",
+      "dato_extraido": {
+        "piloto": {
+          "satisfacciones": [
+            [
+              "Requisitos::autonomia",
+              "Arquitectura::dron"
+            ]
+          ]
+        },
+        "toolkit": {
+          "satisfacciones": [
+            [
+              "Requisitos::autonomia",
+              "Arquitectura::dron"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "T01",
+      "estado_control": "no_evaluable",
+      "caso": "verificacion_dependencia_ausente",
+      "dato_y_politica": "verificacion.sysml declarado y ausente",
+      "dato_extraido": {
+        "piloto": {
+          "satisfacciones": []
+        },
+        "toolkit": {
+          "satisfacciones": []
+        }
+      },
+      "razon_ambito": "verificacion.sysml esta declarado pero no se entrego; su ausencia de vinculos no prueba incumplimiento.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [
+        "verificacion.sysml"
+      ],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "T03",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "pruebaAutonomia verifica autonomia",
+      "dato_extraido": {
+        "piloto": {
+          "verificaciones": [
+            [
+              "Validacion::pruebaAutonomia",
+              "Requisitos::autonomia"
+            ],
+            [
+              "Validacion::pruebaControl",
+              "Requisitos::controlSeguro"
+            ]
+          ]
+        },
+        "toolkit": {
+          "verificaciones": [
+            [
+              "Validacion::pruebaAutonomia",
+              "Requisitos::autonomia"
+            ],
+            [
+              "Validacion::pruebaControl",
+              "Requisitos::controlSeguro"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "T03",
+      "estado_control": "incumple",
+      "caso": "base",
+      "dato_y_politica": "pruebaHuerfana sin objetivo verify",
+      "dato_extraido": {
+        "piloto": {
+          "verificaciones": [
+            [
+              "Validacion::pruebaAutonomia",
+              "Requisitos::autonomia"
+            ],
+            [
+              "Validacion::pruebaControl",
+              "Requisitos::controlSeguro"
+            ]
+          ]
+        },
+        "toolkit": {
+          "verificaciones": [
+            [
+              "Validacion::pruebaAutonomia",
+              "Requisitos::autonomia"
+            ],
+            [
+              "Validacion::pruebaControl",
+              "Requisitos::controlSeguro"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "T03",
+      "estado_control": "no_evaluable",
+      "caso": "verificacion_enlace_erroneo",
+      "dato_y_politica": "objetivo de pruebaAutonomia no resuelto",
+      "dato_extraido": {
+        "piloto": {
+          "verificaciones": [
+            [
+              "Validacion::pruebaAutonomia",
+              null
+            ],
+            [
+              "Validacion::pruebaControl",
+              "Requisitos::controlSeguro"
+            ]
+          ]
+        },
+        "toolkit": {
+          "verificaciones": [
+            [
+              "Validacion::pruebaControl",
+              "Requisitos::controlSeguro"
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "El objetivo verify no se resuelve; el caso no acredita un requisito verificable.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+            "mensaje": "Couldn't resolve reference to Feature 'requisitoInexistente'.",
+            "linea": 5,
+            "columna": 55
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `requisitoInexistente`",
+            "linea": 5,
+            "columna": 55
+          }
+        ]
+      }
+    },
+    {
+      "regla": "P01",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "masa propia de Dron presente",
+      "dato_extraido": {
+        "piloto": {
+          "atributos_propios_Dron": [
+            [
+              "masa",
+              [
+                "ScalarValues::Real"
+              ]
+            ]
+          ]
+        },
+        "toolkit": {
+          "atributos_propios_Dron": [
+            [
+              "masa",
+              [
+                "ID_BIBLIOTECA_O_NO_REPRESENTADO"
+              ]
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "P01",
+      "estado_control": "incumple",
+      "caso": "masa_ausente",
+      "dato_y_politica": "masa obligatoria omitida de Dron",
+      "dato_extraido": {
+        "piloto": {
+          "atributos_propios_Dron": []
+        },
+        "toolkit": {
+          "atributos_propios_Dron": []
+        }
+      },
+      "razon_ambito": "El aviso de importacion ScalarValues no usada de toolkit no altera la lista de atributos propios.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unused private import",
+            "linea": 2,
+            "columna": 5
+          }
+        ]
+      }
+    },
+    {
+      "regla": "P01",
+      "estado_control": "no_evaluable",
+      "caso": "arquitectura_sintaxis",
+      "dato_y_politica": "definicion Dron en archivo con parseo fallido",
+      "dato_extraido": {
+        "piloto": {
+          "atributos_propios_Dron": [
+            [
+              "masa",
+              [
+                "ScalarValues::Real"
+              ]
+            ]
+          ]
+        },
+        "toolkit": {
+          "extraccion_semantica": "no_disponible_por_error_de_parseo"
+        }
+      },
+      "razon_ambito": "Un error sintactico en arquitectura.sysml impide acreditar exhaustividad estructural.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+            "mensaje": "no viable alternative at input ';'",
+            "linea": 6,
+            "columna": 20
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "parse",
+            "mensaje": "expected a name, found `;`",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Arquitectura`",
+            "linea": 2,
+            "columna": 20
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `dron`",
+            "linea": 4,
+            "columna": 26
+          }
+        ]
+      }
+    },
+    {
+      "regla": "P02",
+      "estado_control": "cumple",
+      "caso": "base",
+      "dato_y_politica": "motor conectado por enlace",
+      "dato_extraido": {
+        "piloto": {
+          "componentes_Dron": [
+            "motor",
+            "control",
+            "bateria"
+          ],
+          "conexiones": [
+            [
+              "enlace",
+              [
+                "Arquitectura::Dron::control"
+              ],
+              [
+                "Arquitectura::Dron::motor"
+              ]
+            ]
+          ]
+        },
+        "toolkit": {
+          "componentes_Dron": [
+            "motor",
+            "control",
+            "bateria"
+          ],
+          "conexiones": [
+            [
+              "enlace",
+              [
+                "control"
+              ],
+              [
+                "motor"
+              ]
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "P02",
+      "estado_control": "incumple",
+      "caso": "base",
+      "dato_y_politica": "bateria aislada segun politica declarada",
+      "dato_extraido": {
+        "piloto": {
+          "componentes_Dron": [
+            "motor",
+            "control",
+            "bateria"
+          ],
+          "conexiones": [
+            [
+              "enlace",
+              [
+                "Arquitectura::Dron::control"
+              ],
+              [
+                "Arquitectura::Dron::motor"
+              ]
+            ]
+          ]
+        },
+        "toolkit": {
+          "componentes_Dron": [
+            "motor",
+            "control",
+            "bateria"
+          ],
+          "conexiones": [
+            [
+              "enlace",
+              [
+                "control"
+              ],
+              [
+                "motor"
+              ]
+            ]
+          ]
+        }
+      },
+      "razon_ambito": "Todos los archivos declarados estan presentes; el dato pertinente se extrae sin error que cambie este control.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [],
+        "toolkit": []
+      }
+    },
+    {
+      "regla": "P02",
+      "estado_control": "no_evaluable",
+      "caso": "arquitectura_sintaxis",
+      "dato_y_politica": "componentes y conexion en archivo con parseo fallido",
+      "dato_extraido": {
+        "piloto": {
+          "componentes_Dron": [
+            "motor",
+            "control",
+            "bateria"
+          ],
+          "conexiones": [
+            [
+              "enlace",
+              [
+                "Arquitectura::Dron::control"
+              ],
+              [
+                "Arquitectura::Dron::motor"
+              ]
+            ]
+          ]
+        },
+        "toolkit": {
+          "extraccion_semantica": "no_disponible_por_error_de_parseo"
+        }
+      },
+      "razon_ambito": "Un error sintactico en arquitectura.sysml impide acreditar exhaustividad estructural.",
+      "archivos_declarados": [
+        "arquitectura.sysml",
+        "requisitos.sysml",
+        "tipos.sysml",
+        "verificacion.sysml"
+      ],
+      "archivos_ausentes": [],
+      "diagnosticos": {
+        "piloto": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "ERROR",
+            "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+            "mensaje": "no viable alternative at input ';'",
+            "linea": 6,
+            "columna": 20
+          }
+        ],
+        "toolkit": [
+          {
+            "archivo": "arquitectura.sysml",
+            "severidad": "error",
+            "fase": "parse",
+            "mensaje": "expected a name, found `;`",
+            "linea": 6,
+            "columna": 22
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `Arquitectura`",
+            "linea": 2,
+            "columna": 20
+          },
+          {
+            "archivo": "verificacion.sysml",
+            "severidad": "warn",
+            "fase": "referential",
+            "mensaje": "unresolved reference `dron`",
+            "linea": 4,
+            "columna": 26
+          }
+        ]
+      }
+    }
+  ],
+  "nota": "Estados de controles concretos; no implementacion general de ocho reglas"
+}

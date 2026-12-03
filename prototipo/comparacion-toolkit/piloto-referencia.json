@@ -1,0 +1,1061 @@
+{
+  "diagnosticos": [
+    {
+      "archivo": "verificacion.sysml",
+      "severidad": "ERROR",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "mensaje": "Couldn't resolve reference to Element 'dronInexistente'.",
+      "linea": 4,
+      "columna": 26
+    },
+    {
+      "archivo": "verificacion.sysml",
+      "severidad": "WARNING",
+      "codigo": "validateBindingConnectorTypeConformance",
+      "mensaje": "Bound features should have conforming types",
+      "linea": 4,
+      "columna": 26
+    }
+  ],
+  "elementos": [
+    {
+      "tipo": "Package",
+      "nombre": "Arquitectura",
+      "cualificado": "Arquitectura",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "offset": 0
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "Namespace",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "ownedMember": [
+        {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "PartDefinition",
+      "nombre": "Dron",
+      "cualificado": "Arquitectura::Dron",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "offset": 96
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Arquitectura",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "AttributeUsage",
+          "nombre": "Arquitectura::Dron::masa",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::motor",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::control",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::bateria",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "ConnectionUsage",
+          "nombre": "Arquitectura::Dron::enlace",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedFeature": [
+        {
+          "tipo": "AttributeUsage",
+          "nombre": "Arquitectura::Dron::masa",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::motor",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::control",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::bateria",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "ConnectionUsage",
+          "nombre": "Arquitectura::Dron::enlace",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "AttributeUsage",
+      "nombre": "masa",
+      "cualificado": "Arquitectura::Dron::masa",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 9,
+        "offset": 120
+      },
+      "contenedor": {
+        "tipo": "FeatureMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "PartDefinition",
+        "nombre": "Arquitectura::Dron",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "type": [
+        {
+          "tipo": "DataType",
+          "nombre": "ScalarValues::Real",
+          "proxy": false,
+          "archivo": "ScalarValues.kerml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "Multiplicity",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "PartUsage",
+      "nombre": "motor",
+      "cualificado": "Arquitectura::Dron::motor",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "offset": 151
+      },
+      "contenedor": {
+        "tipo": "FeatureMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "PartDefinition",
+        "nombre": "Arquitectura::Dron",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "type": [
+        {
+          "tipo": "PartDefinition",
+          "nombre": "TiposDron::Motor",
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "Multiplicity",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "PartUsage",
+      "nombre": "control",
+      "cualificado": "Arquitectura::Dron::control",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "offset": 179
+      },
+      "contenedor": {
+        "tipo": "FeatureMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "PartDefinition",
+        "nombre": "Arquitectura::Dron",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "type": [
+        {
+          "tipo": "PartDefinition",
+          "nombre": "TiposDron::Control",
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "Multiplicity",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "PartUsage",
+      "nombre": "bateria",
+      "cualificado": "Arquitectura::Dron::bateria",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "offset": 211
+      },
+      "contenedor": {
+        "tipo": "FeatureMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "PartDefinition",
+        "nombre": "Arquitectura::Dron",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "type": [
+        {
+          "tipo": "PartDefinition",
+          "nombre": "Parts::Part",
+          "proxy": false,
+          "archivo": "Parts.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "Multiplicity",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "ConnectionUsage",
+      "nombre": "enlace",
+      "cualificado": "Arquitectura::Dron::enlace",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 9,
+        "offset": 233
+      },
+      "contenedor": {
+        "tipo": "FeatureMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "PartDefinition",
+        "nombre": "Arquitectura::Dron",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "type": [
+        {
+          "tipo": "ConnectionDefinition",
+          "nombre": "Connections::Connection",
+          "proxy": false,
+          "archivo": "Connections.sysml"
+        },
+        {
+          "tipo": "AssociationStructure",
+          "nombre": "Objects::BinaryLinkObject",
+          "proxy": false,
+          "archivo": "Objects.kerml"
+        }
+      ],
+      "source": [
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::control",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "target": [
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::motor",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "endFeature": [
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": "Arquitectura::Dron::enlace::source",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": "Arquitectura::Dron::enlace::target",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "relatedElement": [
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::control",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "PartUsage",
+          "nombre": "Arquitectura::Dron::motor",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedMember": [
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": "Arquitectura::Dron::enlace::source",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": "Arquitectura::Dron::enlace::target",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "ownedFeature": [
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": "Arquitectura::Dron::enlace::source",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        },
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": "Arquitectura::Dron::enlace::target",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "PartUsage",
+      "nombre": "dron",
+      "cualificado": "Arquitectura::dron",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 5,
+        "offset": 287
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Arquitectura",
+        "proxy": false,
+        "archivo": "arquitectura.sysml"
+      },
+      "type": [
+        {
+          "tipo": "PartDefinition",
+          "nombre": "Arquitectura::Dron",
+          "proxy": false,
+          "archivo": "arquitectura.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "Package",
+      "nombre": "Requisitos",
+      "cualificado": "Requisitos",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "offset": 0
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "owner": {
+        "tipo": "Namespace",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "ownedMember": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Requisitos::autonomia",
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Requisitos::controlSeguro",
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        },
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Requisitos::pendienteVerificacion",
+          "proxy": false,
+          "archivo": "requisitos.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "cualificado": "Requisitos::autonomia",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "offset": 25
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Requisitos",
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "type": [
+        {
+          "tipo": "RequirementDefinition",
+          "nombre": "Requirements::RequirementCheck",
+          "proxy": false,
+          "archivo": "Requirements.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "RequirementUsage",
+      "nombre": "controlSeguro",
+      "cualificado": "Requisitos::controlSeguro",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "offset": 52
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Requisitos",
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "type": [
+        {
+          "tipo": "RequirementDefinition",
+          "nombre": "Requirements::RequirementCheck",
+          "proxy": false,
+          "archivo": "Requirements.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "cualificado": "Requisitos::pendienteVerificacion",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "offset": 83
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Requisitos",
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "type": [
+        {
+          "tipo": "RequirementDefinition",
+          "nombre": "Requirements::RequirementCheck",
+          "proxy": false,
+          "archivo": "Requirements.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "Package",
+      "nombre": "TiposDron",
+      "cualificado": "TiposDron",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "offset": 0
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "tipos.sysml"
+      },
+      "owner": {
+        "tipo": "Namespace",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "tipos.sysml"
+      },
+      "ownedMember": [
+        {
+          "tipo": "PartDefinition",
+          "nombre": "TiposDron::Motor",
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        },
+        {
+          "tipo": "PartDefinition",
+          "nombre": "TiposDron::Control",
+          "proxy": false,
+          "archivo": "tipos.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "PartDefinition",
+      "nombre": "Motor",
+      "cualificado": "TiposDron::Motor",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "offset": 24
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "tipos.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "TiposDron",
+        "proxy": false,
+        "archivo": "tipos.sysml"
+      },
+      "endFeature": [],
+      "ownedMember": [],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "PartDefinition",
+      "nombre": "Control",
+      "cualificado": "TiposDron::Control",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "offset": 44
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "tipos.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "TiposDron",
+        "proxy": false,
+        "archivo": "tipos.sysml"
+      },
+      "endFeature": [],
+      "ownedMember": [],
+      "ownedFeature": []
+    },
+    {
+      "tipo": "Package",
+      "nombre": "Validacion",
+      "cualificado": "Validacion",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "offset": 0
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": {
+        "tipo": "Namespace",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "ownedMember": [
+        {
+          "tipo": "SatisfyRequirementUsage",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        },
+        {
+          "tipo": "VerificationCaseUsage",
+          "nombre": "Validacion::pruebaAutonomia",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        },
+        {
+          "tipo": "VerificationCaseUsage",
+          "nombre": "Validacion::pruebaControl",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        },
+        {
+          "tipo": "VerificationCaseUsage",
+          "nombre": "Validacion::pruebaHuerfana",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "SatisfyRequirementUsage",
+      "nombre": null,
+      "cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "offset": 98
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Validacion",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "type": [
+        {
+          "tipo": "RequirementDefinition",
+          "nombre": "Requirements::RequirementCheck",
+          "proxy": false,
+          "archivo": "Requirements.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "ownedFeature": [
+        {
+          "tipo": "ReferenceUsage",
+          "nombre": null,
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "requisito_satisfecho": {
+        "tipo": "RequirementUsage",
+        "nombre": "Requisitos::autonomia",
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "satisfactor": {
+        "tipo": "AcceptActionUsage",
+        "nombre": null,
+        "proxy": true,
+        "archivo": null
+      }
+    },
+    {
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaAutonomia",
+      "cualificado": "Validacion::pruebaAutonomia",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "offset": 141
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Validacion",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "type": [
+        {
+          "tipo": "VerificationCaseDefinition",
+          "nombre": "VerificationCases::VerificationCase",
+          "proxy": false,
+          "archivo": "VerificationCases.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaAutonomia::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "ownedFeature": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaAutonomia::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 48,
+        "offset": 184
+      },
+      "contenedor": {
+        "tipo": "RequirementUsage",
+        "nombre": "Validacion::pruebaAutonomia::obj",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": null,
+      "source": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaAutonomia::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "target": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaAutonomia::obj::autonomia",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "relatedElement": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaAutonomia::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        },
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaAutonomia::obj::autonomia",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "requisito_verificado": {
+        "tipo": "RequirementUsage",
+        "nombre": "Requisitos::autonomia",
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "caso_verificacion": {
+        "tipo": "VerificationCaseUsage",
+        "nombre": "Validacion::pruebaAutonomia",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      }
+    },
+    {
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaControl",
+      "cualificado": "Validacion::pruebaControl",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "offset": 211
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Validacion",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "type": [
+        {
+          "tipo": "VerificationCaseDefinition",
+          "nombre": "VerificationCases::VerificationCase",
+          "proxy": false,
+          "archivo": "VerificationCases.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaControl::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "ownedFeature": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaControl::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ]
+    },
+    {
+      "tipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 46,
+        "offset": 252
+      },
+      "contenedor": {
+        "tipo": "RequirementUsage",
+        "nombre": "Validacion::pruebaControl::obj",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": null,
+      "source": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaControl::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "target": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaControl::obj::controlSeguro",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "relatedElement": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaControl::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        },
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaControl::obj::controlSeguro",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "requisito_verificado": {
+        "tipo": "RequirementUsage",
+        "nombre": "Requisitos::controlSeguro",
+        "proxy": false,
+        "archivo": "requisitos.sysml"
+      },
+      "caso_verificacion": {
+        "tipo": "VerificationCaseUsage",
+        "nombre": "Validacion::pruebaControl",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      }
+    },
+    {
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaHuerfana",
+      "cualificado": "Validacion::pruebaHuerfana",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "offset": 283
+      },
+      "contenedor": {
+        "tipo": "OwningMembership",
+        "nombre": null,
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "owner": {
+        "tipo": "Package",
+        "nombre": "Validacion",
+        "proxy": false,
+        "archivo": "verificacion.sysml"
+      },
+      "type": [
+        {
+          "tipo": "VerificationCaseDefinition",
+          "nombre": "VerificationCases::VerificationCase",
+          "proxy": false,
+          "archivo": "VerificationCases.sysml"
+        }
+      ],
+      "endFeature": [],
+      "ownedMember": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaHuerfana::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ],
+      "ownedFeature": [
+        {
+          "tipo": "RequirementUsage",
+          "nombre": "Validacion::pruebaHuerfana::obj",
+          "proxy": false,
+          "archivo": "verificacion.sysml"
+        }
+      ]
+    }
+  ]
+}
