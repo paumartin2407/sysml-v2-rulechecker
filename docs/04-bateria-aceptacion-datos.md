@@ -1,6 +1,6 @@
 # Batería de datos para las diez reglas
 
-> Para la decisión y las limitaciones actuales, véase el [estado del prototipo](estado-prototipo.md). Esta página conserva la evidencia detallada de la fase de datos.
+Esta página reúne la evidencia de datos, las carencias y la decisión de selección del analizador.
 
 **Cierre:** 03/12/2026. Se selecciona el piloto 2026-08 (JAR 0.62.0) para integrar el subconjunto declarado. La selección del analizador no equivale a dar por implementadas las diez reglas ni a afirmar conformidad general con SysML.
 

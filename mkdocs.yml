@@ -5,7 +5,6 @@ theme:
   name: mkdocs
 nav:
   - Inicio: index.md
-  - Estado del prototipo: estado-prototipo.md
   - Requisitos: 01-requisitos.md
   - Criterios de aceptación: 02-criterios-aceptacion-analizador.md
   - Resumen de ensayos: 03-ensayos-del-prototipo.md
