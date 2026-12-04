@@ -1,0 +1,1265 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "ejecucion",
+  "ejecucion": {
+    "id": "run:b41e380cd4e3",
+    "inicio_utc": "2026-12-03T20:18:19Z",
+    "fin_utc": "2026-12-03T20:18:19Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:b41e380cd4e38e9a73b6747ced1001787fdeededbf603b379904de208d513ba3",
+    "manifiesto_sha256": "54d5bd6a3dd0ce6aaa5d58ba34d2e036373b93334705e48a132df36e762cfc50",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "0.3.0",
+      "motor": "0.3.0",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "controles-e01",
+    "reglas_activas": {
+      "E01": true,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": false,
+      "T03": false,
+      "P01": false,
+      "P02": false
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "P01": [],
+      "P02": []
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 13,
+        "desplazamiento": 106,
+        "longitud": 9
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 26,
+        "desplazamiento": 119,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 55,
+        "desplazamiento": 180,
+        "longitud": 9
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 53,
+        "desplazamiento": 248,
+        "longitud": 13
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 26,
+        "desplazamiento": 141,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 22,
+        "desplazamiento": 169,
+        "longitud": 5
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 24,
+        "desplazamiento": 200,
+        "longitud": 7
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 17,
+        "desplazamiento": 309,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:E01:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:requisitos.sysml#RequirementUsage@26"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#SatisfyRequirementUsage@98:componente"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "dron"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:arquitectura.sysml#PartUsage@297"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@173:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:requisitos.sysml#RequirementUsage@26"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@241:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "controlSeguro"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:requisitos.sysml#RequirementUsage@54"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "dependencia_ausente",
+        "descripcion": "Falta una dependencia que puede aportar el destino"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#AttributeUsage@124:0"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@124:0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "fuera_representacion",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@124:0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "dependencia_ausente",
+        "descripcion": "Falta una dependencia que puede aportar el destino"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@156:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@156:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Motor"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@156:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "dependencia_ausente",
+        "descripcion": "Falta una dependencia que puede aportar el destino"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@185:2"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@185:2"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:2"
+        ],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Control"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@185:2"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:2"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "dependencia_ausente",
+        "descripcion": "Falta una dependencia que puede aportar el destino"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@297:3"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@297:3"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Dron"
+        },
+        "valores": {
+          "estado": "fuera_representacion",
+          "candidatos_visibles": [
+            "e:arquitectura.sysml#PartDefinition@99"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@297:3"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T02",
+    "T03",
+    "P01",
+    "P02"
+  ],
+  "hallazgos": [
+    {
+      "id": "hallazgo:res:E01:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "resultado_id": "res:E01:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+      "severidad": "informacion",
+      "mensaje": "Falta una dependencia que puede aportar el destino",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#AttributeUsage@124:0"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@124:0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "fuera_representacion",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 26,
+        "desplazamiento": 141,
+        "longitud": 4
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:E01:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "resultado_id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+      "severidad": "informacion",
+      "mensaje": "Falta una dependencia que puede aportar el destino",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@156:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@156:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Motor"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 22,
+        "desplazamiento": 169,
+        "longitud": 5
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:E01:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "resultado_id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+      "severidad": "informacion",
+      "mensaje": "Falta una dependencia que puede aportar el destino",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@185:2"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@185:2"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:2"
+        ],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Control"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 24,
+        "desplazamiento": 200,
+        "longitud": 7
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:E01:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "resultado_id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+      "severidad": "informacion",
+      "mensaje": "Falta una dependencia que puede aportar el destino",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@297:3"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@297:3"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Dron"
+        },
+        "valores": {
+          "estado": "fuera_representacion",
+          "candidatos_visibles": [
+            "e:arquitectura.sysml#PartDefinition@99"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 17,
+        "desplazamiento": 309,
+        "longitud": 4
+      },
+      "defecto_origen_id": null
+    }
+  ],
+  "diagnosticos_entrada": [
+    {
+      "id": "diag:missing:2",
+      "origen": "entrada",
+      "codigo": "ARCHIVO_AUSENTE",
+      "clase": "dependencia",
+      "severidad": "error",
+      "mensaje": "tipos.sysml está declarado pero no se entregó",
+      "archivo": "tipos.sysml",
+      "posicion": null,
+      "afectaciones_ids": [
+        "a:archivo:tipos.sysml"
+      ]
+    },
+    {
+      "id": "diag:pilot:0",
+      "origen": "analizador",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "clase": "enlace",
+      "severidad": "error",
+      "mensaje": "Couldn't resolve reference to Namespace 'TiposDron'.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 20,
+        "desplazamiento": 80,
+        "longitud": 9
+      },
+      "afectaciones_ids": [
+        "a:archivo:arquitectura.sysml"
+      ]
+    },
+    {
+      "id": "diag:pilot:1",
+      "origen": "analizador",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "clase": "enlace",
+      "severidad": "error",
+      "mensaje": "Couldn't resolve reference to Type 'Motor'.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 22,
+        "desplazamiento": 169,
+        "longitud": 5
+      },
+      "afectaciones_ids": [
+        "ref:tipo:arquitectura.sysml#PartUsage@156:1"
+      ]
+    },
+    {
+      "id": "diag:pilot:2",
+      "origen": "analizador",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "clase": "enlace",
+      "severidad": "error",
+      "mensaje": "Couldn't resolve reference to Type 'Control'.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 24,
+        "desplazamiento": 200,
+        "longitud": 7
+      },
+      "afectaciones_ids": [
+        "ref:tipo:arquitectura.sysml#PartUsage@185:2"
+      ]
+    },
+    {
+      "id": "diag:pilot:3",
+      "origen": "analizador",
+      "codigo": "validateOccurrenceUsageType_",
+      "clase": "otro",
+      "severidad": "error",
+      "mensaje": "An occurrence, item or part must be typed by occurrence definitions.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 156,
+        "longitud": 19
+      },
+      "afectaciones_ids": [
+        "a:archivo:arquitectura.sysml"
+      ]
+    },
+    {
+      "id": "diag:pilot:4",
+      "origen": "analizador",
+      "codigo": "validateOccurrenceUsageType_",
+      "clase": "otro",
+      "severidad": "error",
+      "mensaje": "An occurrence, item or part must be typed by occurrence definitions.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 185,
+        "longitud": 23
+      },
+      "afectaciones_ids": [
+        "a:archivo:arquitectura.sysml"
+      ]
+    },
+    {
+      "id": "diag:pilot:5",
+      "origen": "analizador",
+      "codigo": "validateUsageType_",
+      "clase": "otro",
+      "severidad": "error",
+      "mensaje": "A usage must be typed by definitions.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 35,
+        "desplazamiento": 267,
+        "longitud": 7
+      },
+      "afectaciones_ids": [
+        "a:archivo:arquitectura.sysml"
+      ]
+    },
+    {
+      "id": "diag:pilot:6",
+      "origen": "analizador",
+      "codigo": "validateUsageType_",
+      "clase": "otro",
+      "severidad": "error",
+      "mensaje": "A usage must be typed by definitions.",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 46,
+        "desplazamiento": 278,
+        "longitud": 5
+      },
+      "afectaciones_ids": [
+        "a:archivo:arquitectura.sysml"
+      ]
+    }
+  ],
+  "fallos": [],
+  "cobertura": {
+    "estado": "parcial",
+    "archivos": [
+      {
+        "ruta": "arquitectura.sysml",
+        "estado": "presente",
+        "sha256": "9914bb0076fcbcfc9218714191c9c6ad0716490bf955ec702ee79518ce7d85e6"
+      },
+      {
+        "ruta": "requisitos.sysml",
+        "estado": "presente",
+        "sha256": "646a2b1d76fcd5ea0105c1e5c0d9db651835124831d99a3408c6bbb271e0f70c"
+      },
+      {
+        "ruta": "tipos.sysml",
+        "estado": "ausente",
+        "sha256": null
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "eeadf9832950bb022ac158b8135e3ddc657bf7c1417659358df8f08d2183136a"
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "incompleta",
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@156:1",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "incompleta",
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@185:2",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "incompleta",
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@297:3",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "incompleta",
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      },
+      {
+        "id": "b:attrs:e:arquitectura.sysml#PartDefinition@99",
+        "forma": "atributos_propios",
+        "ambito_id": "a:arquitectura.sysml#PartDefinition@99",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:1",
+            "detalle": "Error dentro de la definición"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:2",
+            "detalle": "Error dentro de la definición"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:3",
+            "detalle": "Error dentro de la definición"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:4",
+            "detalle": "Error dentro de la definición"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:5",
+            "detalle": "Error dentro de la definición"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:6",
+            "detalle": "Error dentro de la definición"
+          }
+        ]
+      },
+      {
+        "id": "b:verify:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "incompleta",
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:tipos.sysml",
+            "detalle": "Puede contener vínculos explícitos"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:import:1",
+            "detalle": "Dependencia sin destino resuelto"
+          },
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "Construcción fuera del subconjunto certificado"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:1",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:2",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:3",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:4",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:5",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:6",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#AttributeUsage@124:0",
+            "detalle": "Referencia sin destino semántico acreditado"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@156:1",
+            "detalle": "Referencia sin destino semántico acreditado"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@185:2",
+            "detalle": "Referencia sin destino semántico acreditado"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@297:3",
+            "detalle": "Referencia sin destino semántico acreditado"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:import:1",
+            "detalle": "Referencia sin destino semántico acreditado"
+          }
+        ]
+      }
+    ],
+    "fragmentos": [],
+    "limites": [
+      "Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 4,
+      "incumple": 0,
+      "no_evaluable": 4,
+      "no_aplicable": 0
+    },
+    "hallazgos": 4,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 9,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 4,
+          "incumple": 0,
+          "no_evaluable": 4,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      }
+    ]
+  }
+}
