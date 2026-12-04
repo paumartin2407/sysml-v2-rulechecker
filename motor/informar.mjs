@@ -1,3 +1,4 @@
+import { informarP01P02 } from './informar-p01-p02.mjs';
 import { informarT01T03 } from './informar-t01-t03.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -9,7 +10,6 @@ const stopped=model.importacion.estado==='sin_contenido';
 const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
 const supported=['E01','T01','T02','T03','P01','P02'];
 for(const rule of rules) if(!stopped && profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
-if(!stopped && profile.politicas.P02.length) throw new Error('P02 con política aún no implementada');
 const contexts=[], results=[], findings=[];
 const elements=new Map(model.elementos.map(e=>[e.id,e]));
 const relations=new Map(model.relaciones.map(r=>[r.id,r]));
@@ -106,24 +106,7 @@ if(!stopped && profile.reglas_activas.T02){
       evidence([req.id],[],[],[],[],{requisitos_sujetos:profile.politicas.T02},{}));
   }
 }
-if(!stopped && profile.reglas_activas.P01) for(const policy of profile.politicas.P01){
-  const matches=model.elementos.filter(e=>e.metatipo==='PartDefinition'&&e.nombre_cualificado===policy.definicion);
-  if(matches.length!==1) throw new Error(`Política P01 sin definición única: ${policy.definicion}`);
-  const owner=matches[0], search=attrSearch.get(`a:${owner.id.slice(2)}`);
-  if(!search) throw new Error(`Sin búsqueda de atributos para ${owner.id}`);
-  const observed=search.candidatos.map(id=>elements.get(id)).filter(Boolean);
-  const missing=policy.atributos.filter(name=>!observed.some(e=>e.nombre===name));
-  const state=search.estado!=='exhaustiva'?'no_evaluable':missing.length?'incumple':'cumple';
-  const why=state==='cumple'?null:state==='incumple'?['atributo_ausente',`Faltan atributos propios: ${missing.join(', ')}`]:
-    ['atributos_indeterminados','No se puede cerrar la búsqueda de atributos propios'];
-  add('P01',owner,'elemento',state,why,evidence([owner.id,...observed.map(e=>e.id)],[],[],[search.id],search.diagnosticos_relevantes,
-    {atributos_requeridos:policy.atributos},{atributos_observados:observed.map(e=>e.nombre)}),[search.id],search.diagnosticos_relevantes,
-    state==='no_evaluable'?search.bloqueos:[]);
-}
-if(!stopped && profile.reglas_activas.P02) for(const owner of model.elementos.filter(e=>e.metatipo==='PartDefinition')){
-  add('P02',owner,'elemento','no_aplicable',['sin_politica','La definición no está sujeta a P02'],
-    evidence([owner.id],[],[],[],[],{componentes_sujetos:[]},{}));
-}
+for(const rule of ['P01','P02']) if(!stopped && profile.reglas_activas[rule]) informarP01P02({rule,model,profile,add,evidence});
 const states=['cumple','incumple','no_evaluable','no_aplicable'];
 const count=arr=>Object.fromEntries(states.map(s=>[s,arr.filter(r=>r.estado===s).length]));
 const now=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');

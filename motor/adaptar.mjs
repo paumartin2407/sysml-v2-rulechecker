@@ -8,6 +8,7 @@ import { certificarE01 } from './certificar-e01.mjs';
 import { certificarT02 } from './certificar-t02.mjs';
 import { certificarT01 } from './certificar-t01.mjs';
 import { certificarT03 } from './certificar-t03.mjs';
+import { certificarP01P02 } from './certificar-p01-p02.mjs';
 import { normalizarReferencias } from './normalizar-referencias.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -134,13 +135,7 @@ const mkSearch=(id,forma,scope,files,dependencyIds,candidates,relevant,blocks,wa
   estado:blocks.length ? blocks.some(b=>b.causa==='archivo_ausente')?'incompleta':'indeterminada':'exhaustiva',
   metodo:'emf_identidad_y_manifest_0.1.0',archivos_consultados:files,dependencias_consultadas:dependencyIds,candidatos:candidates,
   diagnosticos_relevantes:relevant,pruebas:{archivos_verificados:files,dependencias_resueltas:dependencyIds.filter(id=>deps.find(d=>d.id===id)?.estado==='resuelta'),ambitos_recorridos:walked},bloqueos:blocks});
-for (const owner of elements.filter(e=>e.metatipo==='PartDefinition')) {
-  const localErrors=errors.filter(d=>d.archivo===owner.archivo && d.posicion && inRange(owner.posicion,d.posicion));
-  const blocks=localErrors.map(d=>({causa:'diagnostico',id:d.id,detalle:'Error dentro de la definición'}));
-  if (!owner.posicion || !rootsOk) blocks.push({causa:'forma_no_certificada',id:null,detalle:'Contención local no certificada'});
-  searches.push(mkSearch(`b:attrs:${owner.id}`,'atributos_propios',sid(owner.id.slice(2)),[owner.archivo],[],
-    elements.filter(e=>e.propietario_id===owner.id && e.metatipo==='AttributeUsage').map(e=>e.id),localErrors.map(d=>d.id),blocks,[sid(owner.id.slice(2))]));
-}
+searches.push(...certificarP01P02({elements,relations,refs,diags,verifiedFiles,scopes,caseDir,createSearch:mkSearch}));
 const globalBlocks=[];
 for (const f of manifest.archivos.filter(f=>f.estado==='ausente')) globalBlocks.push({causa:'archivo_ausente',id:fid(f.ruta),detalle:'Puede contener vínculos explícitos'});
 if (!manifest.ambito_declarado_completo || !rootsOk) globalBlocks.push({causa:'forma_no_certificada',id:null,detalle:'Revisión o paquetes raíz sin cierre certificado'});

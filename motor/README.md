@@ -72,3 +72,15 @@ node motor/comprobar-t01-t03.mjs <jar-piloto> <sysml.library>
 ```
 
 En el control de sintaxis el piloto puede dejar de extraer declaraciones posteriores al error. Un nombre de política que deja de aparecer se informa como `no_evaluable`, con los diagnósticos de error de la importación y un bloqueo de identificación; no se presupone que el elemento falte en el texto.
+
+## P01 y P02: trabajo de integración
+
+P01 busca atributos directos por identidad del propietario. La presencia se demuestra con los objetos observados; para ausencia se cotejan las declaraciones escritas y los objetos extraídos dentro de la definición. Un error sintáctico local o de atribución impide concluir ausencia; los errores de tipo atribuidos directamente no prueban ausencia de un atributo. Los nombres de política ausentes o ambiguos producen un contexto `no_evaluable`.
+
+P02 usa los certificados locales de `certificar-p01-p02.mjs` y el evaluador `informar-p01-p02.mjs`. La versión actual de este worktree todavía no extrae conexiones: si el texto contiene una conexión, la discrepancia con el inventario impide declarar ausencia. El positivo y el cierre en modelos con conexiones requieren integrar primero la extracción y normalización de E02/E03. No se declaran aceptadas las reglas P01/P02 hasta completar la batería con esa extracción.
+
+```powershell
+node motor/comprobar-p01-p02.mjs <jar-piloto> <sysml.library>
+```
+
+La batería ejecuta el lanzador real y valida modelo e informe. Sus comprobaciones P02 actuales esperan el bloqueo por extracción pendiente; deberán cambiarse a los resultados esperados de motor, control y batería después de integrar dicha extracción.
