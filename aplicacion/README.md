@@ -1,0 +1,21 @@
+# Primera integración de la aplicación local
+
+La aplicación abre un formulario en el navegador para cargar archivos `.sysml`, declarar archivos esperados ausentes y dependencias, e introducir el perfil JSON. El servidor calcula las huellas SHA-256, crea `revision.json`, conserva el perfil y genera `solicitud.json`. Después invoca una sola vez [`motor/ejecutar.mjs`](../motor/ejecutar.mjs), valida la respuesta y los artefactos, y muestra resultados, cobertura y diagnósticos. Un rechazo de entrada y un fallo interno tienen páginas distintas y nunca se convierten en veredictos del modelo.
+
+Requiere Node.js y la instalación del piloto con JDK 21 descrita en [`motor/README.md`](../motor/README.md). Desde la raíz del repositorio:
+
+```powershell
+node aplicacion/servidor.mjs --jar <jar-piloto> --biblioteca <sysml.library>
+```
+
+El proceso imprime la URL local, por defecto `http://127.0.0.1:8765`. Escucha solo en el equipo. Las ejecuciones se guardan en `~/.sysml-v2-rulechecker/ejecuciones`; `--datos <directorio>` permite elegir otra ubicación y `--puerto 0` solicita un puerto libre. Cada ejecución conserva los archivos aportados, el manifiesto generado, el perfil, la solicitud, la respuesta y, cuando existen, los JSON del modelo y del informe.
+
+El selector admite archivos sueltos o una carpeta. Las rutas que escriba en “archivos esperados ausentes” deben ser relativas y acabar en `.sysml`. Las dependencias se introducen como el arreglo JSON definido en [`contratos/revision.schema.json`](../contratos/revision.schema.json). El perfil se edita conforme a [`contratos/perfil.schema.json`](../contratos/perfil.schema.json). El ejemplo inicial activa E01; las demás reglas todavía requieren su implementación funcional.
+
+La prueba de extremo a extremo usa el dron de cuatro archivos completo y parcial, además de un perfil inválido y un fallo controlado del motor:
+
+```powershell
+node aplicacion/comprobar-integracion.mjs <jar-piloto> <sysml.library>
+```
+
+La prueba inicia el servidor en un puerto libre, envía los archivos por HTTP, verifica la solicitud y las copias guardadas, consulta las páginas y los artefactos JSON, y elimina sus datos temporales al terminar.
