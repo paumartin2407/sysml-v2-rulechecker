@@ -1,0 +1,1281 @@
+{
+  "elementos": [
+    {
+      "id": "arquitectura.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "Arquitectura",
+      "nombre_cualificado": "Arquitectura",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 317
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "arquitectura.sysml#PartDefinition@99",
+      "tipo": "PartDefinition",
+      "nombre": "Dron",
+      "nombre_cualificado": "Arquitectura::Dron",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 99,
+        "longitud": 192
+      },
+      "dueno_id": "arquitectura.sysml#Package@0"
+    },
+    {
+      "id": "arquitectura.sysml#AttributeUsage@124",
+      "tipo": "AttributeUsage",
+      "nombre": "masa",
+      "nombre_cualificado": "Arquitectura::Dron::masa",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 9,
+        "desplazamiento": 124,
+        "longitud": 22
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@156",
+      "tipo": "PartUsage",
+      "nombre": "motor",
+      "nombre_cualificado": "Arquitectura::Dron::motor",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 156,
+        "longitud": 19
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@185",
+      "tipo": "PartUsage",
+      "nombre": "control",
+      "nombre_cualificado": "Arquitectura::Dron::control",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 185,
+        "longitud": 23
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@218",
+      "tipo": "PartUsage",
+      "nombre": "bateria",
+      "nombre_cualificado": "Arquitectura::Dron::bateria",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "desplazamiento": 218,
+        "longitud": 13
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#ConnectionUsage@241",
+      "tipo": "ConnectionUsage",
+      "nombre": "enlace",
+      "nombre_cualificado": "Arquitectura::Dron::enlace",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 9,
+        "desplazamiento": 241,
+        "longitud": 43
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@297",
+      "tipo": "PartUsage",
+      "nombre": "dron",
+      "nombre_cualificado": "Arquitectura::dron",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 5,
+        "desplazamiento": 297,
+        "longitud": 17
+      },
+      "dueno_id": "arquitectura.sysml#Package@0"
+    },
+    {
+      "id": "requisitos.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "Requisitos",
+      "nombre_cualificado": "Requisitos",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 123
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@26",
+      "tipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Requisitos::autonomia",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 26,
+        "longitud": 22
+      },
+      "dueno_id": "requisitos.sysml#Package@0"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@54",
+      "tipo": "RequirementUsage",
+      "nombre": "controlSeguro",
+      "nombre_cualificado": "Requisitos::controlSeguro",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 54,
+        "longitud": 26
+      },
+      "dueno_id": "requisitos.sysml#Package@0"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@86",
+      "tipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Requisitos::pendienteVerificacion",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 86,
+        "longitud": 34
+      },
+      "dueno_id": "requisitos.sysml#Package@0"
+    },
+    {
+      "id": "tipos.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "TiposDron",
+      "nombre_cualificado": "TiposDron",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 66
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "tipos.sysml#PartDefinition@25",
+      "tipo": "PartDefinition",
+      "nombre": "Motor",
+      "nombre_cualificado": "TiposDron::Motor",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 25,
+        "longitud": 15
+      },
+      "dueno_id": "tipos.sysml#Package@0"
+    },
+    {
+      "id": "tipos.sysml#PartDefinition@46",
+      "tipo": "PartDefinition",
+      "nombre": "Control",
+      "nombre_cualificado": "TiposDron::Control",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 46,
+        "longitud": 17
+      },
+      "dueno_id": "tipos.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 355
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@165",
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaAutonomia",
+      "nombre_cualificado": "Validacion::pruebaAutonomia",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 165,
+        "longitud": 64
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@235",
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaControl",
+      "nombre_cualificado": "Validacion::pruebaControl",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "desplazamiento": 235,
+        "longitud": 66
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@307",
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaHuerfana",
+      "nombre_cualificado": "Validacion::pruebaHuerfana",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 5,
+        "desplazamiento": 307,
+        "longitud": 45
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "requisitos2.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "Requisitos2",
+      "nombre_cualificado": "Requisitos2",
+      "archivo": "requisitos2.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 46
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "requisitos2.sysml#RequirementUsage@22",
+      "tipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Requisitos2::autonomia",
+      "archivo": "requisitos2.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 23,
+        "desplazamiento": 22,
+        "longitud": 22
+      },
+      "dueno_id": "requisitos2.sysml#Package@0"
+    }
+  ],
+  "relaciones": [
+    {
+      "id": "verificacion.sysml#SatisfyRequirementUsage@133",
+      "tipo": "satisfaccion",
+      "metatipo": "SatisfyRequirementUsage",
+      "nombre": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 133,
+        "longitud": 26
+      },
+      "requisito": "requisitos.sysml#RequirementUsage@26",
+      "componente": "arquitectura.sysml#PartUsage@297",
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#RequirementVerificationMembership@208",
+      "tipo": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 48,
+        "desplazamiento": 208,
+        "longitud": 17
+      },
+      "requisito": "requisitos.sysml#RequirementUsage@26",
+      "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@165",
+      "dueno_id": "verificacion.sysml#VerificationCaseUsage@165"
+    },
+    {
+      "id": "verificacion.sysml#RequirementVerificationMembership@276",
+      "tipo": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 46,
+        "desplazamiento": 276,
+        "longitud": 21
+      },
+      "requisito": "requisitos.sysml#RequirementUsage@54",
+      "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@235",
+      "dueno_id": "verificacion.sysml#VerificationCaseUsage@235"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "verificacion.sysml#SatisfyRequirementUsage@133/requisito",
+      "relacion": "verificacion.sysml#SatisfyRequirementUsage@133",
+      "rol": "requisito",
+      "destino": "requisitos.sysml#RequirementUsage@26",
+      "estado": "resuelta",
+      "destino_observado": "Requisitos::autonomia",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 133,
+        "longitud": 26
+      },
+      "texto_fuente": "\r\n    satisfy autonomia by dron;"
+    },
+    {
+      "id": "verificacion.sysml#SatisfyRequirementUsage@133/componente",
+      "relacion": "verificacion.sysml#SatisfyRequirementUsage@133",
+      "rol": "componente",
+      "destino": "arquitectura.sysml#PartUsage@297",
+      "estado": "resuelta",
+      "destino_observado": "Arquitectura::dron",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 133,
+        "longitud": 26
+      },
+      "texto_fuente": "\r\n    satisfy autonomia by dron;"
+    },
+    {
+      "id": "verificacion.sysml#RequirementVerificationMembership@208/requisito_verificado",
+      "relacion": "verificacion.sysml#RequirementVerificationMembership@208",
+      "rol": "requisito_verificado",
+      "destino": "requisitos.sysml#RequirementUsage@26",
+      "estado": "resuelta",
+      "destino_observado": "Requisitos::autonomia",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 48,
+        "desplazamiento": 208,
+        "longitud": 17
+      },
+      "texto_fuente": " verify autonomia;"
+    },
+    {
+      "id": "verificacion.sysml#RequirementVerificationMembership@276/requisito_verificado",
+      "relacion": "verificacion.sysml#RequirementVerificationMembership@276",
+      "rol": "requisito_verificado",
+      "destino": "requisitos.sysml#RequirementUsage@54",
+      "estado": "resuelta",
+      "destino_observado": "Requisitos::controlSeguro",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 46,
+        "desplazamiento": 276,
+        "longitud": 21
+      },
+      "texto_fuente": " verify controlSeguro;"
+    }
+  ],
+  "diagnosticos": [],
+  "ambitos": [
+    {
+      "id": "arquitectura.sysml#Package@0",
+      "nombre": "Arquitectura",
+      "tipo": "Package",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 317
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "arquitectura.sysml#PartDefinition@99",
+      "nombre": "Arquitectura::Dron",
+      "tipo": "PartDefinition",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 99,
+        "longitud": 192
+      },
+      "dueno_id": "arquitectura.sysml#Package@0"
+    },
+    {
+      "id": "arquitectura.sysml#AttributeUsage@124",
+      "nombre": "Arquitectura::Dron::masa",
+      "tipo": "AttributeUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 9,
+        "desplazamiento": 124,
+        "longitud": 22
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@156",
+      "nombre": "Arquitectura::Dron::motor",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 156,
+        "longitud": 19
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@185",
+      "nombre": "Arquitectura::Dron::control",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 185,
+        "longitud": 23
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@218",
+      "nombre": "Arquitectura::Dron::bateria",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "desplazamiento": 218,
+        "longitud": 13
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#ConnectionUsage@241",
+      "nombre": "Arquitectura::Dron::enlace",
+      "tipo": "ConnectionUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 9,
+        "desplazamiento": 241,
+        "longitud": 43
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@297",
+      "nombre": "Arquitectura::dron",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 5,
+        "desplazamiento": 297,
+        "longitud": 17
+      },
+      "dueno_id": "arquitectura.sysml#Package@0"
+    },
+    {
+      "id": "requisitos.sysml#Package@0",
+      "nombre": "Requisitos",
+      "tipo": "Package",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 123
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@26",
+      "nombre": "Requisitos::autonomia",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 26,
+        "longitud": 22
+      },
+      "dueno_id": "requisitos.sysml#Package@0"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@54",
+      "nombre": "Requisitos::controlSeguro",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 54,
+        "longitud": 26
+      },
+      "dueno_id": "requisitos.sysml#Package@0"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@86",
+      "nombre": "Requisitos::pendienteVerificacion",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 86,
+        "longitud": 34
+      },
+      "dueno_id": "requisitos.sysml#Package@0"
+    },
+    {
+      "id": "tipos.sysml#Package@0",
+      "nombre": "TiposDron",
+      "tipo": "Package",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 66
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "tipos.sysml#PartDefinition@25",
+      "nombre": "TiposDron::Motor",
+      "tipo": "PartDefinition",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 25,
+        "longitud": 15
+      },
+      "dueno_id": "tipos.sysml#Package@0"
+    },
+    {
+      "id": "tipos.sysml#PartDefinition@46",
+      "nombre": "TiposDron::Control",
+      "tipo": "PartDefinition",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 46,
+        "longitud": 17
+      },
+      "dueno_id": "tipos.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#Package@0",
+      "nombre": "Validacion",
+      "tipo": "Package",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 355
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@165",
+      "nombre": "Validacion::pruebaAutonomia",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 165,
+        "longitud": 64
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@235",
+      "nombre": "Validacion::pruebaControl",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "desplazamiento": 235,
+        "longitud": 66
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@307",
+      "nombre": "Validacion::pruebaHuerfana",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 5,
+        "desplazamiento": 307,
+        "longitud": 45
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    },
+    {
+      "id": "requisitos2.sysml#Package@0",
+      "nombre": "Requisitos2",
+      "tipo": "Package",
+      "archivo": "requisitos2.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 46
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "requisitos2.sysml#RequirementUsage@22",
+      "nombre": "Requisitos2::autonomia",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos2.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 23,
+        "desplazamiento": 22,
+        "longitud": 22
+      },
+      "dueno_id": "requisitos2.sysml#Package@0"
+    }
+  ],
+  "importaciones": [
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 28,
+        "longitud": 31
+      },
+      "dueno_id": "arquitectura.sysml#Package@0",
+      "destino_id": null,
+      "destino": "ScalarValues",
+      "destino_archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    },
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 65,
+        "longitud": 28
+      },
+      "dueno_id": "arquitectura.sysml#Package@0",
+      "destino_id": null,
+      "destino": "TiposDron",
+      "destino_archivo": "tipos.sysml",
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    },
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 26,
+        "longitud": 31
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "destino_id": "arquitectura.sysml#Package@0",
+      "destino": "Arquitectura",
+      "destino_archivo": "arquitectura.sysml",
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    },
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 63,
+        "longitud": 29
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "destino_id": "requisitos.sysml#Package@0",
+      "destino": "Requisitos",
+      "destino_archivo": "requisitos.sysml",
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    },
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 97,
+        "longitud": 30
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "destino_id": null,
+      "destino": "Requisitos2",
+      "destino_archivo": "requisitos2.sysml",
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    }
+  ],
+  "miembros": [
+    {
+      "id": "arquitectura.sysml#Package@0",
+      "nombre": "Arquitectura",
+      "nombre_cualificado": "Arquitectura",
+      "tipo": "Package",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 317
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#PartDefinition@99",
+      "nombre": "Dron",
+      "nombre_cualificado": "Arquitectura::Dron",
+      "tipo": "PartDefinition",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 99,
+        "longitud": 192
+      },
+      "dueno_id": "arquitectura.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#AttributeUsage@124",
+      "nombre": "masa",
+      "nombre_cualificado": "Arquitectura::Dron::masa",
+      "tipo": "AttributeUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 9,
+        "desplazamiento": 124,
+        "longitud": 22
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99",
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@156",
+      "nombre": "motor",
+      "nombre_cualificado": "Arquitectura::Dron::motor",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 156,
+        "longitud": 19
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99",
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@185",
+      "nombre": "control",
+      "nombre_cualificado": "Arquitectura::Dron::control",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 185,
+        "longitud": 23
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99",
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@218",
+      "nombre": "bateria",
+      "nombre_cualificado": "Arquitectura::Dron::bateria",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "desplazamiento": 218,
+        "longitud": 13
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99",
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#ConnectionUsage@241",
+      "nombre": "enlace",
+      "nombre_cualificado": "Arquitectura::Dron::enlace",
+      "tipo": "ConnectionUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 9,
+        "desplazamiento": 241,
+        "longitud": 43
+      },
+      "dueno_id": "arquitectura.sysml#PartDefinition@99",
+      "visibilidad": "public"
+    },
+    {
+      "id": "arquitectura.sysml#PartUsage@297",
+      "nombre": "dron",
+      "nombre_cualificado": "Arquitectura::dron",
+      "tipo": "PartUsage",
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 5,
+        "desplazamiento": 297,
+        "longitud": 17
+      },
+      "dueno_id": "arquitectura.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "requisitos.sysml#Package@0",
+      "nombre": "Requisitos",
+      "nombre_cualificado": "Requisitos",
+      "tipo": "Package",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 123
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@26",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Requisitos::autonomia",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 26,
+        "longitud": 22
+      },
+      "dueno_id": "requisitos.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@54",
+      "nombre": "controlSeguro",
+      "nombre_cualificado": "Requisitos::controlSeguro",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 54,
+        "longitud": 26
+      },
+      "dueno_id": "requisitos.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "requisitos.sysml#RequirementUsage@86",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Requisitos::pendienteVerificacion",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 86,
+        "longitud": 34
+      },
+      "dueno_id": "requisitos.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "tipos.sysml#Package@0",
+      "nombre": "TiposDron",
+      "nombre_cualificado": "TiposDron",
+      "tipo": "Package",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 66
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "tipos.sysml#PartDefinition@25",
+      "nombre": "Motor",
+      "nombre_cualificado": "TiposDron::Motor",
+      "tipo": "PartDefinition",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 25,
+        "longitud": 15
+      },
+      "dueno_id": "tipos.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "tipos.sysml#PartDefinition@46",
+      "nombre": "Control",
+      "nombre_cualificado": "TiposDron::Control",
+      "tipo": "PartDefinition",
+      "archivo": "tipos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 46,
+        "longitud": 17
+      },
+      "dueno_id": "tipos.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "verificacion.sysml#Package@0",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "tipo": "Package",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 355
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@165",
+      "nombre": "pruebaAutonomia",
+      "nombre_cualificado": "Validacion::pruebaAutonomia",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 165,
+        "longitud": 64
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@235",
+      "nombre": "pruebaControl",
+      "nombre_cualificado": "Validacion::pruebaControl",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "desplazamiento": 235,
+        "longitud": 66
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@307",
+      "nombre": "pruebaHuerfana",
+      "nombre_cualificado": "Validacion::pruebaHuerfana",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 5,
+        "desplazamiento": 307,
+        "longitud": 45
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "requisitos2.sysml#Package@0",
+      "nombre": "Requisitos2",
+      "nombre_cualificado": "Requisitos2",
+      "tipo": "Package",
+      "archivo": "requisitos2.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 46
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "requisitos2.sysml#RequirementUsage@22",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Requisitos2::autonomia",
+      "tipo": "RequirementUsage",
+      "archivo": "requisitos2.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 23,
+        "desplazamiento": 22,
+        "longitud": 22
+      },
+      "dueno_id": "requisitos2.sysml#Package@0",
+      "visibilidad": "public"
+    }
+  ],
+  "tipados": [
+    {
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 26,
+        "desplazamiento": 141,
+        "longitud": 4
+      },
+      "texto_fuente": " Real",
+      "feature_id": "arquitectura.sysml#AttributeUsage@124",
+      "feature_tipo": "AttributeUsage",
+      "feature_nombre": "Arquitectura::Dron::masa",
+      "tipo_id": null,
+      "tipo_nombre": "ScalarValues::Real",
+      "tipo_proxy": false,
+      "tipo_metatipo": "DataType",
+      "tipo_archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml"
+    },
+    {
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 22,
+        "desplazamiento": 169,
+        "longitud": 5
+      },
+      "texto_fuente": " Motor",
+      "feature_id": "arquitectura.sysml#PartUsage@156",
+      "feature_tipo": "PartUsage",
+      "feature_nombre": "Arquitectura::Dron::motor",
+      "tipo_id": null,
+      "tipo_nombre": "TiposDron::Motor",
+      "tipo_proxy": false,
+      "tipo_metatipo": "PartDefinition",
+      "tipo_archivo": "tipos.sysml"
+    },
+    {
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 24,
+        "desplazamiento": 200,
+        "longitud": 7
+      },
+      "texto_fuente": " Control",
+      "feature_id": "arquitectura.sysml#PartUsage@185",
+      "feature_tipo": "PartUsage",
+      "feature_nombre": "Arquitectura::Dron::control",
+      "tipo_id": null,
+      "tipo_nombre": "TiposDron::Control",
+      "tipo_proxy": false,
+      "tipo_metatipo": "PartDefinition",
+      "tipo_archivo": "tipos.sysml"
+    },
+    {
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 11,
+        "columna": 17,
+        "desplazamiento": 309,
+        "longitud": 4
+      },
+      "texto_fuente": " Dron",
+      "feature_id": "arquitectura.sysml#PartUsage@297",
+      "feature_tipo": "PartUsage",
+      "feature_nombre": "Arquitectura::dron",
+      "tipo_id": "arquitectura.sysml#PartDefinition@99",
+      "tipo_nombre": "Arquitectura::Dron",
+      "tipo_proxy": false,
+      "tipo_metatipo": "PartDefinition",
+      "tipo_archivo": "arquitectura.sysml"
+    }
+  ],
+  "miembros_biblioteca": [
+    {
+      "nombre": "ScalarValue",
+      "nombre_cualificado": "ScalarValues::ScalarValue",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Boolean",
+      "nombre_cualificado": "ScalarValues::Boolean",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "String",
+      "nombre_cualificado": "ScalarValues::String",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "NumericalValue",
+      "nombre_cualificado": "ScalarValues::NumericalValue",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Number",
+      "nombre_cualificado": "ScalarValues::Number",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Complex",
+      "nombre_cualificado": "ScalarValues::Complex",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Real",
+      "nombre_cualificado": "ScalarValues::Real",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Rational",
+      "nombre_cualificado": "ScalarValues::Rational",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Integer",
+      "nombre_cualificado": "ScalarValues::Integer",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Natural",
+      "nombre_cualificado": "ScalarValues::Natural",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    },
+    {
+      "nombre": "Positive",
+      "nombre_cualificado": "ScalarValues::Positive",
+      "metatipo": "DataType",
+      "dueno": "ScalarValues",
+      "archivo": "../../../pilot-package/sysml/sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+      "visibilidad": "public"
+    }
+  ],
+  "archivos_fuente": [
+    {
+      "archivo": "arquitectura.sysml",
+      "sha256": "9914bb0076fcbcfc9218714191c9c6ad0716490bf955ec702ee79518ce7d85e6"
+    },
+    {
+      "archivo": "requisitos.sysml",
+      "sha256": "646a2b1d76fcd5ea0105c1e5c0d9db651835124831d99a3408c6bbb271e0f70c"
+    },
+    {
+      "archivo": "tipos.sysml",
+      "sha256": "880c82e647d7ab765f03cf308ee70015d92638c09275a685b6f1113e5b48f7b8"
+    },
+    {
+      "archivo": "verificacion.sysml",
+      "sha256": "44d507e0d0d223f0b138d5d149ce9ddc5c87fd3931807ffc2440214aef69d919"
+    },
+    {
+      "archivo": "requisitos2.sysml",
+      "sha256": "a689d8980a3b62a0309bd91f6999dfc5d12c7c108cface8659bf0e0a51eb6af0"
+    }
+  ],
+  "bibliotecas_cargadas": 94
+}

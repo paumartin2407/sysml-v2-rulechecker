@@ -1,0 +1,419 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "extraccion",
+  "revision": {
+    "id": "sha256:7638a5c71c526d227f12ddb124f7ba0feee0eb1c86daa8dfa7abf25a2d70f37e",
+    "manifiesto_sha256": "2229c8a3123f752d385e351fa01705da19d8875d4f5dd70507c57c2286222c33",
+    "perfil_lenguaje": "prototipo_dron_2026_08",
+    "ambito_declarado_completo": true,
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "e2b2bd59f9164760898dac249586dc30f1f5538cd90e3454a7d35d36d162b50b"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "29e937d1e6ca69b6b200c07fe3718c2b48cb217887c8132ddd62fd38652a14a2"
+      }
+    ]
+  },
+  "herramientas": {
+    "analizador": "piloto-sysml-v2",
+    "version_analizador": "2026-08/0.62.0",
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "version_adaptador": "0.3.0"
+  },
+  "importacion": {
+    "estado": "utilizable",
+    "biblioteca_cargada": true,
+    "elementos_utilizables": [
+      "e:modelo.sysml#Package@0",
+      "e:modelo.sysml#PartDefinition@19",
+      "e:modelo.sysml#AttributeUsage@47",
+      "e:modelo.sysml#RequirementUsage@73",
+      "e:modelo.sysml#RequirementUsage@100",
+      "e:verificacion.sysml#Package@0",
+      "e:verificacion.sysml#VerificationCaseUsage@53"
+    ]
+  },
+  "ambitos": [
+    {
+      "id": "a:revision",
+      "clase": "revision",
+      "padre_id": null,
+      "objeto_id": null,
+      "archivo": null
+    },
+    {
+      "id": "a:archivo:modelo.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:archivo:verificacion.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:modelo.sysml",
+      "objeto_id": "e:modelo.sysml#Package@0",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#PartDefinition@19",
+      "clase": "propietario",
+      "padre_id": "a:modelo.sysml#Package@0",
+      "objeto_id": "e:modelo.sysml#PartDefinition@19",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#AttributeUsage@47",
+      "clase": "propietario",
+      "padre_id": "a:modelo.sysml#PartDefinition@19",
+      "objeto_id": "e:modelo.sysml#AttributeUsage@47",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#RequirementUsage@73",
+      "clase": "propietario",
+      "padre_id": "a:modelo.sysml#Package@0",
+      "objeto_id": "e:modelo.sysml#RequirementUsage@73",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#RequirementUsage@100",
+      "clase": "propietario",
+      "padre_id": "a:modelo.sysml#Package@0",
+      "objeto_id": "e:modelo.sysml#RequirementUsage@100",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:verificacion.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:verificacion.sysml",
+      "objeto_id": "e:verificacion.sysml#Package@0",
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:verificacion.sysml#VerificationCaseUsage@53",
+      "clase": "propietario",
+      "padre_id": "a:verificacion.sysml#Package@0",
+      "objeto_id": "e:verificacion.sysml#VerificationCaseUsage@53",
+      "archivo": "verificacion.sysml"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "e:modelo.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Dron",
+      "nombre_cualificado": "Dron",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:modelo.sysml",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 136
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modelo.sysml#PartDefinition@19",
+      "metatipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Dron::Vehiculo",
+      "propietario_id": "e:modelo.sysml#Package@0",
+      "ambito_id": "a:modelo.sysml#Package@0",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 19,
+        "longitud": 49
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modelo.sysml#AttributeUsage@47",
+      "metatipo": "AttributeUsage",
+      "nombre": "masa",
+      "nombre_cualificado": "Dron::Vehiculo::masa",
+      "propietario_id": "e:modelo.sysml#PartDefinition@19",
+      "ambito_id": "a:modelo.sysml#PartDefinition@19",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 9,
+        "desplazamiento": 47,
+        "longitud": 15
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modelo.sysml#RequirementUsage@73",
+      "metatipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "propietario_id": "e:modelo.sysml#Package@0",
+      "ambito_id": "a:modelo.sysml#Package@0",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 73,
+        "longitud": 22
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modelo.sysml#RequirementUsage@100",
+      "metatipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Dron::pendienteVerificacion",
+      "propietario_id": "e:modelo.sysml#Package@0",
+      "ambito_id": "a:modelo.sysml#Package@0",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 100,
+        "longitud": 34
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:verificacion.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:verificacion.sysml",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 119
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:verificacion.sysml#VerificationCaseUsage@53",
+      "metatipo": "VerificationCaseUsage",
+      "nombre": "pruebaAutonomia",
+      "nombre_cualificado": "Validacion::pruebaAutonomia",
+      "propietario_id": "e:verificacion.sysml#Package@0",
+      "ambito_id": "a:verificacion.sysml#Package@0",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 53,
+        "longitud": 64
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    }
+  ],
+  "relaciones": [
+    {
+      "id": "r:verificacion.sysml#RequirementVerificationMembership@96",
+      "clase": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "propietario_id": "e:verificacion.sysml#VerificationCaseUsage@53",
+      "ambito_id": "a:verificacion.sysml#VerificationCaseUsage@53",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 48,
+        "desplazamiento": 96,
+        "longitud": 17
+      },
+      "integridad": "completa",
+      "extremos": [
+        {
+          "rol": "caso_verificacion",
+          "referencia_id": null,
+          "destino_id": "e:verificacion.sysml#VerificationCaseUsage@53"
+        },
+        {
+          "rol": "requisito",
+          "referencia_id": "ref:verificacion.sysml#RequirementVerificationMembership@96:requisito",
+          "destino_id": "e:modelo.sysml#RequirementUsage@73"
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "ref:verificacion.sysml#RequirementVerificationMembership@96:requisito",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:verificacion.sysml#RequirementVerificationMembership@96",
+      "rol": "requisito",
+      "texto_escrito": "autonomia",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modelo.sysml#RequirementUsage@73",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 55,
+        "desplazamiento": 103,
+        "longitud": 9
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:0",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:verificacion.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "Dron::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modelo.sysml#Package@0",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 25,
+        "longitud": 23
+      },
+      "diagnosticos_ids": []
+    }
+  ],
+  "dependencias": [
+    {
+      "id": "dep:import:0",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:verificacion.sysml#Package@0",
+      "destino_ambito_id": "a:modelo.sysml#Package@0",
+      "archivo_esperado": "modelo.sysml",
+      "estado": "resuelta",
+      "visibilidad": "privada",
+      "referencia_id": "ref:import:0"
+    }
+  ],
+  "diagnosticos": [],
+  "busquedas": [
+    {
+      "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@96:requisito",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:verificacion.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "modelo.sysml",
+        "verificacion.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0"
+      ],
+      "candidatos": [
+        "e:modelo.sysml#RequirementUsage@73"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml",
+          "verificacion.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0"
+        ],
+        "ambitos_recorridos": [
+          "a:modelo.sysml#Package@0",
+          "a:verificacion.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:attrs:e:modelo.sysml#PartDefinition@19",
+      "forma": "atributos_propios",
+      "ambito_id": "a:modelo.sysml#PartDefinition@19",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "modelo.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:modelo.sysml#AttributeUsage@47"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modelo.sysml#PartDefinition@19"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:revision",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "modelo.sysml",
+        "verificacion.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0"
+      ],
+      "candidatos": [
+        "r:verificacion.sysml#RequirementVerificationMembership@96"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml",
+          "verificacion.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:modelo.sysml#Package@0",
+          "a:modelo.sysml#PartDefinition@19",
+          "a:modelo.sysml#AttributeUsage@47",
+          "a:modelo.sysml#RequirementUsage@73",
+          "a:modelo.sysml#RequirementUsage@100",
+          "a:verificacion.sysml#Package@0",
+          "a:verificacion.sysml#VerificationCaseUsage@53"
+        ]
+      },
+      "bloqueos": []
+    }
+  ],
+  "fragmentos": []
+}

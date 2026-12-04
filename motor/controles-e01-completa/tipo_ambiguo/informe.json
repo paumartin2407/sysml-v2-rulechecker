@@ -1,0 +1,807 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "ejecucion",
+  "ejecucion": {
+    "id": "run:a62de8eed604",
+    "inicio_utc": "2026-12-03T20:20:09Z",
+    "fin_utc": "2026-12-03T20:20:09Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:a62de8eed60441954c545e57c9375166eb219ef9c3080feb7699ae5df4b6e693",
+    "manifiesto_sha256": "437d3d94f781483cf16a60819bef9cc0a8119e17663bb30cd7bf54524c98b260",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "0.3.0",
+      "motor": "0.3.0",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "controles-e01",
+    "reglas_activas": {
+      "E01": true,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": false,
+      "T03": false,
+      "P01": false,
+      "P02": false
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "P01": [],
+      "P02": []
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 13,
+        "desplazamiento": 106,
+        "longitud": 9
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 26,
+        "desplazamiento": 119,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 55,
+        "desplazamiento": 180,
+        "longitud": 9
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 53,
+        "desplazamiento": 248,
+        "longitud": 13
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#AttributeUsage@158:0",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#AttributeUsage@158:0",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 26,
+        "desplazamiento": 175,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 22,
+        "desplazamiento": 203,
+        "longitud": 5
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#PartUsage@219:2",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#PartUsage@219:2",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 24,
+        "desplazamiento": 234,
+        "longitud": 7
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:arquitectura.sysml#PartUsage@331:3",
+      "clase": "referencia",
+      "id_local": "ref:tipo:arquitectura.sysml#PartUsage@331:3",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 12,
+        "columna": 17,
+        "desplazamiento": 343,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:E01:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:requisitos.sysml#RequirementUsage@26"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#SatisfyRequirementUsage@98:componente"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "dron"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:arquitectura.sysml#PartUsage@331"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@173:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:requisitos.sysml#RequirementUsage@26"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@241:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "controlSeguro"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:requisitos.sysml#RequirementUsage@54"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#AttributeUsage@158:0",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#AttributeUsage@158:0",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#AttributeUsage@158:0"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@158:0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "resuelta_biblioteca",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@158:0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "enlace_indeterminado",
+        "descripcion": "No hay un destino único acreditado"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@190:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@190:1"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Motor"
+        },
+        "valores": {
+          "estado": "ambigua",
+          "candidatos_visibles": [
+            "e:tipos.sysml#PartDefinition@25",
+            "e:tipos_extra.sysml#PartDefinition@21"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@190:1"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": [
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@190:1",
+            "detalle": "Hay varios candidatos visibles con el mismo nombre"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@190:1",
+            "detalle": "El destino del piloto no coincide con un candidato visible único"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@219:2",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@219:2",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@219:2"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@219:2"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Control"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:tipos.sysml#PartDefinition@46"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@219:2"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@331:3",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@331:3",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@331:3"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@331:3"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Dron"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:arquitectura.sysml#PartDefinition@133"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@331:3"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T02",
+    "T03",
+    "P01",
+    "P02"
+  ],
+  "hallazgos": [
+    {
+      "id": "hallazgo:res:E01:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "resultado_id": "res:E01:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+      "severidad": "informacion",
+      "mensaje": "No hay un destino único acreditado",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:arquitectura.sysml#PartUsage@190:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@190:1"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Motor"
+        },
+        "valores": {
+          "estado": "ambigua",
+          "candidatos_visibles": [
+            "e:tipos.sysml#PartDefinition@25",
+            "e:tipos_extra.sysml#PartDefinition@21"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "archivo": "arquitectura.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 22,
+        "desplazamiento": 203,
+        "longitud": 5
+      },
+      "defecto_origen_id": null
+    }
+  ],
+  "diagnosticos_entrada": [],
+  "fallos": [],
+  "cobertura": {
+    "estado": "parcial",
+    "archivos": [
+      {
+        "ruta": "arquitectura.sysml",
+        "estado": "presente",
+        "sha256": "512b45133a0c3a7024875307ad176bf467092d9a26cb898deacd130b781b6f84"
+      },
+      {
+        "ruta": "requisitos.sysml",
+        "estado": "presente",
+        "sha256": "646a2b1d76fcd5ea0105c1e5c0d9db651835124831d99a3408c6bbb271e0f70c"
+      },
+      {
+        "ruta": "tipos.sysml",
+        "estado": "presente",
+        "sha256": "880c82e647d7ab765f03cf308ee70015d92638c09275a685b6f1113e5b48f7b8"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "eeadf9832950bb022ac158b8135e3ddc657bf7c1417659358df8f08d2183136a"
+      },
+      {
+        "ruta": "tipos_extra.sysml",
+        "estado": "presente",
+        "sha256": "b8765bd962a0696ba6bec7c85f3e1ca6b4627e2d71fbc203824b286e34a49d5f"
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:verificacion.sysml#SatisfyRequirementUsage@98:componente",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@173:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@241:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#AttributeUsage@158:0",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@190:1",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@190:1",
+            "detalle": "Hay varios candidatos visibles con el mismo nombre"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@190:1",
+            "detalle": "El destino del piloto no coincide con un candidato visible único"
+          }
+        ]
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@219:2",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:arquitectura.sysml#PartUsage@331:3",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:arquitectura.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:attrs:e:arquitectura.sysml#PartDefinition@133",
+        "forma": "atributos_propios",
+        "ambito_id": "a:arquitectura.sysml#PartDefinition@133",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:attrs:e:tipos.sysml#PartDefinition@25",
+        "forma": "atributos_propios",
+        "ambito_id": "a:tipos.sysml#PartDefinition@25",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:attrs:e:tipos.sysml#PartDefinition@46",
+        "forma": "atributos_propios",
+        "ambito_id": "a:tipos.sysml#PartDefinition@46",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:attrs:e:tipos_extra.sysml#PartDefinition@21",
+        "forma": "atributos_propios",
+        "ambito_id": "a:tipos_extra.sysml#PartDefinition@21",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:tipo:arquitectura.sysml#PartUsage@190:1",
+            "detalle": "Referencia sin destino semántico acreditado"
+          }
+        ]
+      }
+    ],
+    "fragmentos": [],
+    "limites": [
+      "Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 7,
+      "incumple": 0,
+      "no_evaluable": 1,
+      "no_aplicable": 0
+    },
+    "hallazgos": 1,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 9,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 7,
+          "incumple": 0,
+          "no_evaluable": 1,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      }
+    ]
+  }
+}

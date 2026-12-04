@@ -1,0 +1,516 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "ejecucion",
+  "ejecucion": {
+    "id": "run:e7b09e7ca48f",
+    "inicio_utc": "2026-12-03T23:47:44Z",
+    "fin_utc": "2026-12-03T23:47:44Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:e7b09e7ca48f2f3ce42a29d5ac1746ccca0e0508f2ccb7229feee17aaf256d84",
+    "manifiesto_sha256": "7dfb99a2c9cdda21e913d4f732d8d6a7cd398ff1a71b03946e7db21be4f4c9ac",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "0.3.0",
+      "motor": "0.3.0",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "contraste-real",
+    "reglas_activas": {
+      "E01": true,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": true,
+      "T03": false,
+      "P01": true,
+      "P02": true
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [
+        "Dron::autonomia",
+        "Dron::pendienteVerificacion"
+      ],
+      "T03": [],
+      "P01": [
+        {
+          "definicion": "Dron::Vehiculo",
+          "atributos": [
+            "masa"
+          ]
+        }
+      ],
+      "P02": []
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:e:modelo.sysml#RequirementUsage@73",
+      "clase": "elemento",
+      "id_local": "e:modelo.sysml#RequirementUsage@73",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 73,
+        "longitud": 22
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:modelo.sysml#RequirementUsage@100",
+      "clase": "elemento",
+      "id_local": "e:modelo.sysml#RequirementUsage@100",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Dron::pendienteVerificacion",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 100,
+        "longitud": 34
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:modelo.sysml#PartDefinition@19",
+      "clase": "elemento",
+      "id_local": "e:modelo.sysml#PartDefinition@19",
+      "id_persistente": null,
+      "tipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Dron::Vehiculo",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 19,
+        "longitud": 49
+      },
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:T02:e:modelo.sysml#RequirementUsage@73",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modelo.sysml#RequirementUsage@73",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "archivo_esperado_ausente",
+        "descripcion": "Falta un archivo que podría contener el vínculo"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:modelo.sysml#RequirementUsage@73"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:revision"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Dron::autonomia"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:revision"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:verificacion.sysml",
+            "detalle": "Puede contener vínculos explícitos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:T02:e:modelo.sysml#RequirementUsage@100",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modelo.sysml#RequirementUsage@100",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "archivo_esperado_ausente",
+        "descripcion": "Falta un archivo que podría contener el vínculo"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:modelo.sysml#RequirementUsage@100"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:revision"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Dron::pendienteVerificacion"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:revision"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:verificacion.sysml",
+            "detalle": "Puede contener vínculos explícitos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:P01:e:modelo.sysml#PartDefinition@19",
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modelo.sysml#PartDefinition@19",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:modelo.sysml#PartDefinition@19",
+          "e:modelo.sysml#AttributeUsage@47"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:attrs:e:modelo.sysml#PartDefinition@19"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "atributos_requeridos": [
+            "masa"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "masa"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:attrs:e:modelo.sysml#PartDefinition@19"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:P02:e:modelo.sysml#PartDefinition@19",
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modelo.sysml#PartDefinition@19",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "sin_politica",
+        "descripcion": "La definición no está sujeta a P02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:modelo.sysml#PartDefinition@19"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "componentes_sujetos": []
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T03"
+  ],
+  "hallazgos": [
+    {
+      "id": "hallazgo:res:T02:e:modelo.sysml#RequirementUsage@73",
+      "resultado_id": "res:T02:e:modelo.sysml#RequirementUsage@73",
+      "diagnostico_id": null,
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:modelo.sysml#RequirementUsage@73",
+      "severidad": "informacion",
+      "mensaje": "Falta un archivo que podría contener el vínculo",
+      "condiciones_aplicacion": "Regla T02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:modelo.sysml#RequirementUsage@73"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:revision"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Dron::autonomia"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0
+        }
+      },
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 73,
+        "longitud": 22
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:T02:e:modelo.sysml#RequirementUsage@100",
+      "resultado_id": "res:T02:e:modelo.sysml#RequirementUsage@100",
+      "diagnostico_id": null,
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:modelo.sysml#RequirementUsage@100",
+      "severidad": "informacion",
+      "mensaje": "Falta un archivo que podría contener el vínculo",
+      "condiciones_aplicacion": "Regla T02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:modelo.sysml#RequirementUsage@100"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:revision"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Dron::pendienteVerificacion"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0
+        }
+      },
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 100,
+        "longitud": 34
+      },
+      "defecto_origen_id": null
+    }
+  ],
+  "diagnosticos_entrada": [
+    {
+      "id": "diag:missing:1",
+      "origen": "entrada",
+      "codigo": "ARCHIVO_AUSENTE",
+      "clase": "dependencia",
+      "severidad": "error",
+      "mensaje": "verificacion.sysml está declarado pero no se entregó",
+      "archivo": "verificacion.sysml",
+      "posicion": null,
+      "afectaciones_ids": [
+        "a:archivo:verificacion.sysml"
+      ]
+    }
+  ],
+  "fallos": [],
+  "cobertura": {
+    "estado": "parcial",
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "e2b2bd59f9164760898dac249586dc30f1f5538cd90e3454a7d35d36d162b50b"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "ausente",
+        "sha256": null
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:attrs:e:modelo.sysml#PartDefinition@19",
+        "forma": "atributos_propios",
+        "ambito_id": "a:modelo.sysml#PartDefinition@19",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "incompleta",
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:verificacion.sysml",
+            "detalle": "Puede contener vínculos explícitos"
+          }
+        ]
+      }
+    ],
+    "fragmentos": [],
+    "limites": [
+      "Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 1,
+      "incumple": 0,
+      "no_evaluable": 2,
+      "no_aplicable": 1
+    },
+    "hallazgos": 2,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 6,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 2,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 1,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+contratos/**/*.sysml -text whitespace=cr-at-eol
+contratos/**/*.json -text whitespace=cr-at-eol
+motor/**/*.sysml -text whitespace=cr-at-eol
+motor/**/*.json -text whitespace=cr-at-eol

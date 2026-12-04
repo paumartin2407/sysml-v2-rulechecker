@@ -1,0 +1,259 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "ejecucion",
+  "ejecucion": {
+    "id": "run:0af8f352117f",
+    "inicio_utc": "2026-12-03T23:46:36Z",
+    "fin_utc": "2026-12-03T23:46:36Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:0af8f352117f0e2f54d3ad4d547585153ce060ce7615fb4c24e9e8cef8094f4a",
+    "manifiesto_sha256": "fb3b6685ff85ae5f41cedb0b3c47c7212bdb14dc468e04331bb1b955299b8655",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "0.3.0",
+      "motor": "0.3.0",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "controles-e01",
+    "reglas_activas": {
+      "E01": true,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": false,
+      "T03": false,
+      "P01": false,
+      "P02": false
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "P01": [],
+      "P02": []
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 89,
+        "desplazamiento": 88,
+        "longitud": 9
+      },
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:modelo.sysml#RequirementUsage@15"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T02",
+    "T03",
+    "P01",
+    "P02"
+  ],
+  "hallazgos": [],
+  "diagnosticos_entrada": [],
+  "fallos": [],
+  "cobertura": {
+    "estado": "completa",
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "af90add44537de6f85d2cd310a8f4213523dcec6e4932f92bcbb6393aaeed880"
+      },
+      {
+        "ruta": "puente.sysml",
+        "estado": "presente",
+        "sha256": "1e1c80403e277a4d5bbcdc276f1f5d801fd07960f2fbb8d7b0b6621964196432"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "0d199eb4ee9f5808281e974913d1e7a8a91c3cfa12f40cf31f010eae53c9548e"
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      }
+    ],
+    "fragmentos": [],
+    "limites": [
+      "Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 1,
+      "incumple": 0,
+      "no_evaluable": 0,
+      "no_aplicable": 0
+    },
+    "hallazgos": 0,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 9,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 1,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version_esquema": "1.0.0",
+  "id_solicitud": "ejemplo-dron-04",
+  "estado": "fallida",
+  "ejecucion_estado": null,
+  "artefactos": null,
+  "error": { "codigo": "ANALISIS_FALLIDO", "etapa": "adaptador", "mensaje": "El proceso terminó sin un modelo adaptado válido" }
+}

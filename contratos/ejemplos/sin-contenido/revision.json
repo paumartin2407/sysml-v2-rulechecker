@@ -1,0 +1,13 @@
+{
+  "version_esquema": "1.0.0",
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "ambito_declarado_completo": true,
+  "archivos": [
+    {
+      "ruta": "modelo.sysml",
+      "estado": "presente",
+      "sha256": "1fce08c3e1a5e2761b1f75f350d1f2fb2618662b39ff29ac3e34740fff61bd0a"
+    }
+  ],
+  "dependencias": []
+}

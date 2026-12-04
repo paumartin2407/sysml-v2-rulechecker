@@ -1,0 +1,23 @@
+import {readFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+const root=resolve(process.argv[2]??'');
+const load=name=>({model:JSON.parse(readFileSync(join(root,name,'modelo-adaptado.json'))),
+  report:JSON.parse(readFileSync(join(root,name,'informe.json')))});
+const complete=load('completo'),partial=load('parcial'),broken=load('enlace-roto');
+const requireThat=(value,message)=>{if(!value)throw new Error(message);};
+const states=(data,rule)=>data.report.resultados.filter(x=>x.regla===rule).map(x=>x.estado);
+requireThat(JSON.stringify(states(complete,'T02'))===JSON.stringify(['cumple','incumple']),'T02 completo');
+requireThat(JSON.stringify(states(partial,'T02'))===JSON.stringify(['no_evaluable','no_evaluable']),'T02 parcial');
+requireThat(JSON.stringify(states(broken,'T02'))===JSON.stringify(['no_evaluable','no_evaluable']),'T02 enlace roto');
+for(const data of [complete,partial,broken]) requireThat(states(data,'P01')[0]==='cumple','Atributo local independiente');
+requireThat(states(broken,'E01').includes('incumple'),'E01 roto');
+const issue=broken.model.diagnosticos.find(d=>d.codigo?.endsWith('.Linking'));
+requireThat(issue?.afectaciones.length===1 && issue.afectaciones[0].clase==='referencia' && issue.afectaciones[0].certeza==='directa','Atribución directa del enlace');
+const ref=broken.model.referencias.find(r=>r.id===issue.afectaciones[0].id);
+requireThat(ref?.texto_escrito==='inexistente' && ref.diagnosticos_ids.includes(issue.id) && ref.causa==='destino_invalido_demostrado','Referencia rota demostrada');
+const closure=broken.model.busquedas.find(b=>b.forma==='resolucion_referencia' && b.id===`b:resolver:${ref.id}`);
+requireThat(closure?.estado==='exhaustiva' && closure.candidatos.length===0 && closure.archivos_consultados.length===2 && closure.dependencias_consultadas.length===1,'Cierre de referencia roto');
+requireThat(complete.model.elementos.find(e=>e.nombre==='masa')?.propietario_id===complete.model.elementos.find(e=>e.nombre==='Vehiculo')?.id,'Propiedad por identidad EMF');
+requireThat(partial.model.busquedas.find(b=>b.forma==='verificaciones')?.estado==='incompleta','Cobertura parcial');
+requireThat(broken.model.busquedas.find(b=>b.forma==='verificaciones')?.estado==='indeterminada','Cobertura rota');
+console.log('Tres ejecuciones reales: atribución, cobertura y resultados esperados comprobados');

@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Modelo normalizado y cobertura entregados por el adaptador",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_esquema", "procedencia", "revision", "herramientas", "importacion", "ambitos", "elementos", "relaciones", "referencias", "dependencias", "diagnosticos", "busquedas", "fragmentos"],
+  "properties": {
+    "version_esquema": { "const": "1.0.0" },
+    "procedencia": { "enum": ["extraccion", "fixture"] },
+    "revision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "manifiesto_sha256", "perfil_lenguaje", "ambito_declarado_completo", "archivos"],
+      "properties": {
+        "id": { "$ref": "#/$defs/sha_id" },
+        "manifiesto_sha256": { "$ref": "#/$defs/sha256" },
+        "perfil_lenguaje": { "const": "prototipo_dron_2026_08" },
+        "ambito_declarado_completo": { "type": "boolean" },
+        "archivos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/archivo" } }
+      }
+    },
+    "herramientas": {
+      "type": "object", "additionalProperties": false,
+      "required": ["analizador", "version_analizador", "jar_sha256", "biblioteca_sha256", "version_adaptador"],
+      "properties": {
+        "analizador": { "const": "piloto-sysml-v2" },
+        "version_analizador": { "const": "2026-08/0.62.0" },
+        "jar_sha256": { "$ref": "#/$defs/sha256" },
+        "biblioteca_sha256": { "$ref": "#/$defs/sha256" },
+        "version_adaptador": { "type": "string", "minLength": 1 }
+      }
+    },
+    "importacion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["estado", "biblioteca_cargada", "elementos_utilizables"],
+      "properties": {
+        "estado": { "enum": ["utilizable", "parcial", "sin_contenido"] },
+        "biblioteca_cargada": { "type": "boolean" },
+        "elementos_utilizables": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "ambitos": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "clase", "padre_id", "objeto_id", "archivo"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "clase": { "enum": ["revision", "archivo", "paquete", "propietario"] },
+          "padre_id": { "$ref": "#/$defs/id_o_null" },
+          "objeto_id": { "$ref": "#/$defs/id_o_null" },
+          "archivo": { "$ref": "#/$defs/ruta_o_null" }
+        }
+      }
+    },
+    "elementos": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "metatipo", "nombre", "nombre_cualificado", "propietario_id", "ambito_id", "archivo", "posicion", "integridad", "tipo_escrito_referencia_id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "metatipo": { "$ref": "#/$defs/id" },
+          "nombre": { "$ref": "#/$defs/texto_o_null" },
+          "nombre_cualificado": { "$ref": "#/$defs/texto_o_null" },
+          "propietario_id": { "$ref": "#/$defs/id_o_null" },
+          "ambito_id": { "$ref": "#/$defs/id" },
+          "archivo": { "$ref": "#/$defs/ruta" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "integridad": { "enum": ["completa", "parcial"] },
+          "tipo_escrito_referencia_id": { "$ref": "#/$defs/id_o_null" }
+        }
+      }
+    },
+    "relaciones": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "clase", "metatipo", "nombre", "propietario_id", "ambito_id", "archivo", "posicion", "integridad", "extremos"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "clase": { "enum": ["conexion", "satisfaccion", "verificacion"] },
+          "metatipo": { "$ref": "#/$defs/id" },
+          "nombre": { "$ref": "#/$defs/texto_o_null" },
+          "propietario_id": { "$ref": "#/$defs/id_o_null" },
+          "ambito_id": { "$ref": "#/$defs/id" },
+          "archivo": { "$ref": "#/$defs/ruta" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "integridad": { "enum": ["completa", "parcial"] },
+          "extremos": {
+            "type": "array", "uniqueItems": true,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["rol", "referencia_id", "destino_id"],
+              "properties": {
+                "rol": { "$ref": "#/$defs/id" },
+                "referencia_id": { "$ref": "#/$defs/id_o_null" },
+                "destino_id": { "$ref": "#/$defs/id_o_null" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "referencias": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "clase", "origen_clase", "origen_id", "rol", "texto_escrito", "estado", "destino_id", "destino_biblioteca", "causa", "archivo", "posicion", "diagnosticos_ids"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "clase": { "enum": ["extremo", "tipo_escrito", "importacion"] },
+          "origen_clase": { "enum": ["elemento", "relacion", "ambito"] },
+          "origen_id": { "$ref": "#/$defs/id" },
+          "rol": { "$ref": "#/$defs/id" },
+          "texto_escrito": { "$ref": "#/$defs/texto_o_null" },
+          "estado": { "enum": ["resuelta_modelo", "resuelta_biblioteca", "no_resuelta", "ambigua", "fuera_representacion"] },
+          "destino_id": { "$ref": "#/$defs/id_o_null" },
+          "destino_biblioteca": { "$ref": "#/$defs/texto_o_null" },
+          "causa": { "oneOf": [{ "enum": ["destino_invalido_demostrado", "dependencia_ausente", "indeterminada"] }, { "type": "null" }] },
+          "archivo": { "$ref": "#/$defs/ruta" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "diagnosticos_ids": { "$ref": "#/$defs/ids" }
+        }
+      }
+    },
+    "dependencias": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "tipo", "origen_ambito_id", "destino_ambito_id", "archivo_esperado", "estado", "visibilidad", "referencia_id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "tipo": { "enum": ["importacion_paquete", "declarada"] },
+          "origen_ambito_id": { "$ref": "#/$defs/id" },
+          "destino_ambito_id": { "$ref": "#/$defs/id_o_null" },
+          "archivo_esperado": { "$ref": "#/$defs/ruta_o_null" },
+          "estado": { "enum": ["resuelta", "ausente", "indeterminada"] },
+          "visibilidad": { "oneOf": [{ "enum": ["publica", "privada"] }, { "type": "null" }] },
+          "referencia_id": { "$ref": "#/$defs/id_o_null" }
+        }
+      }
+    },
+    "diagnosticos": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "origen", "codigo", "clase", "severidad", "mensaje", "archivo", "posicion", "afectaciones"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "origen": { "enum": ["analizador", "adaptador", "entrada"] },
+          "codigo": { "$ref": "#/$defs/texto_o_null" },
+          "clase": { "enum": ["sintaxis", "enlace", "ambiguedad", "dependencia", "interpretacion", "otro"] },
+          "severidad": { "enum": ["error", "advertencia", "informacion"] },
+          "mensaje": { "$ref": "#/$defs/id" },
+          "archivo": { "$ref": "#/$defs/ruta_o_null" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "afectaciones": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["clase", "id", "certeza", "metodo"],
+              "properties": {
+                "clase": { "enum": ["elemento", "relacion", "referencia", "ambito"] },
+                "id": { "$ref": "#/$defs/id" },
+                "certeza": { "enum": ["directa", "posible"] },
+                "metodo": { "enum": ["rango_fuente", "objeto_emf", "dependencia", "indeterminada"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "busquedas": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "forma", "ambito_id", "estado", "metodo", "archivos_consultados", "dependencias_consultadas", "candidatos", "diagnosticos_relevantes", "pruebas", "bloqueos"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "forma": { "enum": ["resolucion_referencia", "declaraciones_directas", "atributos_propios", "conexiones", "satisfacciones", "verificaciones"] },
+          "ambito_id": { "$ref": "#/$defs/id" },
+          "estado": { "enum": ["exhaustiva", "incompleta", "indeterminada"] },
+          "metodo": { "$ref": "#/$defs/id" },
+          "archivos_consultados": { "$ref": "#/$defs/rutas" },
+          "dependencias_consultadas": { "$ref": "#/$defs/ids" },
+          "candidatos": { "$ref": "#/$defs/ids" },
+          "candidatos_biblioteca": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+          "diagnosticos_relevantes": { "$ref": "#/$defs/ids" },
+          "pruebas": {
+            "type": "object", "additionalProperties": false,
+            "required": ["archivos_verificados", "dependencias_resueltas", "ambitos_recorridos"],
+            "properties": {
+              "archivos_verificados": { "$ref": "#/$defs/rutas" },
+              "dependencias_resueltas": { "$ref": "#/$defs/ids" },
+              "ambitos_recorridos": { "$ref": "#/$defs/ids" }
+            }
+          },
+          "bloqueos": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["causa", "id", "detalle"],
+              "properties": {
+                "causa": { "enum": ["archivo_ausente", "importacion_pendiente", "diagnostico", "forma_no_certificada", "atribucion_indeterminada", "biblioteca_incompleta"] },
+                "id": { "$ref": "#/$defs/id_o_null" },
+                "detalle": { "$ref": "#/$defs/id" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fragmentos": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["archivo", "posicion", "clase", "descripcion", "diagnostico_id"],
+        "properties": {
+          "archivo": { "$ref": "#/$defs/ruta" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "clase": { "enum": ["fuera_alcance", "no_interpretable"] },
+          "descripcion": { "$ref": "#/$defs/id" },
+          "diagnostico_id": { "$ref": "#/$defs/id_o_null" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "id_o_null": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "texto_o_null": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+    "ruta": { "type": "string", "pattern": "\\.sysml$" },
+    "ruta_o_null": { "oneOf": [{ "$ref": "#/$defs/ruta" }, { "type": "null" }] },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sha_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "rutas": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/ruta" } },
+    "archivo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ruta", "estado", "sha256"],
+      "properties": {
+        "ruta": { "$ref": "#/$defs/ruta" },
+        "estado": { "enum": ["presente", "ausente"] },
+        "sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    },
+    "posicion_o_null": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["linea", "columna", "desplazamiento", "longitud"],
+          "properties": {
+            "linea": { "type": "integer", "minimum": 1 },
+            "columna": { "type": "integer", "minimum": 1 },
+            "desplazamiento": { "type": "integer", "minimum": 0 },
+            "longitud": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    }
+  }
+}

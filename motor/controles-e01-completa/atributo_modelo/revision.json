@@ -1,0 +1,47 @@
+{
+  "version_esquema": "1.0.0",
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "ambito_declarado_completo": true,
+  "archivos": [
+    {
+      "ruta": "arquitectura.sysml",
+      "estado": "presente",
+      "sha256": "c9a00d095fabb428d5c75e7ef37ef6ec314079e84bf09bd4494135aa926fd20a"
+    },
+    {
+      "ruta": "requisitos.sysml",
+      "estado": "presente",
+      "sha256": "646a2b1d76fcd5ea0105c1e5c0d9db651835124831d99a3408c6bbb271e0f70c"
+    },
+    {
+      "ruta": "tipos.sysml",
+      "estado": "presente",
+      "sha256": "b4c9f592237cc04738b1884ca7dcbce8f097388dc016c5d210fb42ae82e8ecbd"
+    },
+    {
+      "ruta": "verificacion.sysml",
+      "estado": "presente",
+      "sha256": "eeadf9832950bb022ac158b8135e3ddc657bf7c1417659358df8f08d2183136a"
+    }
+  ],
+  "dependencias": [
+    {
+      "origen": "arquitectura.sysml",
+      "destino": "tipos.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "TiposDron"
+    },
+    {
+      "origen": "verificacion.sysml",
+      "destino": "arquitectura.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Arquitectura"
+    },
+    {
+      "origen": "verificacion.sysml",
+      "destino": "requisitos.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Requisitos"
+    }
+  ]
+}

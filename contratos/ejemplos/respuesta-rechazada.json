@@ -1,0 +1,8 @@
+{
+  "version_esquema": "1.0.0",
+  "id_solicitud": "ejemplo-dron-03",
+  "estado": "rechazada",
+  "ejecucion_estado": null,
+  "artefactos": null,
+  "error": { "codigo": "PERFIL_INVALIDO", "etapa": "entrada", "mensaje": "El perfil no satisface su esquema" }
+}

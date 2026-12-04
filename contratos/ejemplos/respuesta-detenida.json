@@ -1,0 +1,8 @@
+{
+  "version_esquema": "1.0.0",
+  "id_solicitud": "ejemplo-dron-02",
+  "estado": "informe",
+  "ejecucion_estado": "detenida",
+  "artefactos": { "modelo": "modelo-adaptado.json", "informe": "informe.json" },
+  "error": null
+}

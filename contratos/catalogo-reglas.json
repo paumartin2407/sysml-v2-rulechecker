@@ -1,0 +1,186 @@
+{
+  "version_esquema": "1.0.0",
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "reglas": [
+    {
+      "id": "E01", "version": "1.0.0", "nombre": "Resolución de referencias escritas", "categoria": "estructura",
+      "origen_obligacion": "Política de calidad del proyecto para referencias explícitas del subconjunto admitido.",
+      "tipos_admitidos": ["SatisfyRequirementUsage", "VerifyRequirementUsage", "PartUsage", "AttributeUsage"],
+      "construcciones_admitidas": ["Ambos extremos escritos de satisfy requisito by componente", "Requisito escrito de objective { verify requisito; }", "Tipo escrito : Tipo de part y attribute, incluido destino entre archivos o en biblioteca fijada"],
+      "ambito": "Cada referencia escrita y su cierre visible: un paquete raíz por archivo, miembros directos e importaciones simples de paquetes; nombres simples o Paquete::miembro.",
+      "precondiciones": ["La referencia tiene origen y texto escrito atribuibles", "La revisión y las bibliotecas coinciden con sus huellas declaradas", "La búsqueda de resolución tiene certificado para este ámbito"],
+      "condicion": "Cumple si el destino semántico coincide con un candidato visible único; incumple si un diagnóstico directo y una búsqueda exhaustiva sin candidatos demuestran destino inválido.",
+      "parametros": [], "severidad_incumple": "error",
+      "evidencia": ["ID, rol, texto y posición disponible de la referencia", "Destino y candidatos visibles del modelo o biblioteca", "Diagnóstico directo y certificado de resolución con archivos, dependencias y bloqueos"],
+      "no_evaluable": ["Dependencia o importación capaz de aportar el destino ausente", "Candidatos ambiguos, diagnóstico no atribuible o cierre no certificado", "Tipado escrito múltiple u otra forma fuera del subconjunto certificado"],
+      "no_aplicable": "El contexto no es una referencia escrita de las construcciones admitidas; un tipo implícito no crea contexto E01.",
+      "pruebas_datos": [
+        {"caso": "motor/controles-e01-completa/base", "dato_observado": "Ocho referencias escritas: extremos de satisfacción y verificación, tipos del modelo y Real de biblioteca.", "fuente": "motor"},
+        {"caso": "motor/controles-e01-completa/requisito_invalido", "dato_observado": "Diagnóstico de enlace atribuible al requisito escrito de satisfy.", "fuente": "motor"},
+        {"caso": "motor/controles-e01-completa/tipos_ausentes", "dato_observado": "El archivo de tipos ausente bloquea solo las referencias que dependen de él.", "fuente": "motor"}
+      ]
+    },
+    {
+      "id": "E02", "version": "1.0.0", "nombre": "Extremos obligatorios", "categoria": "estructura",
+      "origen_obligacion": "Tabla de cardinalidad de relaciones definida por el proyecto; no afirma una restricción general del lenguaje.",
+      "tipos_admitidos": ["ConnectionUsage", "SatisfyRequirementUsage", "VerifyRequirementUsage"],
+      "construcciones_admitidas": ["connection binaria connect A to B: origen y destino", "satisfy requisito by componente: requisito y satisfactor", "objective { verify requisito; } dentro de VerificationCaseUsage: caso contenedor y requisito"],
+      "ambito": "Cada relación semántica interpretada y sus roles obligatorios; el caso de verify procede de la contención.",
+      "precondiciones": ["La relación tiene identidad y categoría fiables", "La recuperación sintáctica no puede haber perdido un extremo", "Se distinguen extremo ausente y extremo escrito pero sin resolver"],
+      "condicion": "Cumple con los dos roles obligatorios presentes; incumple si una relación íntegra carece de un rol obligatorio según la tabla.",
+      "parametros": [], "severidad_incumple": "error",
+      "evidencia": ["ID, metatipo, integridad y fuente de la relación", "Roles observados y referencias de extremos", "Diagnósticos que afecten a la relación"],
+      "no_evaluable": ["Relación recuperada parcialmente o extremo no identificable con fiabilidad", "Error de sintaxis que pudo ocultar un rol"],
+      "no_aplicable": "No existe relación interpretada de una de las tres categorías admitidas; el fragmento rechazado se informa como entrada no interpretable.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/base", "dato_observado": "La conexión tiene origen y destino; satisfacción y verificación conservan sus dos roles.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/conexion_sin_extremos", "dato_observado": "Conexión representable sin extremos observados.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/arquitectura_sintaxis", "dato_observado": "El diagnóstico sintáctico impide cerrar la comprobación estructural de extremos.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "E03", "version": "1.0.0", "nombre": "Categorías de extremos", "categoria": "estructura",
+      "origen_obligacion": "Tabla fija de categorías permitidas por la política del proyecto.",
+      "tipos_admitidos": ["ConnectionUsage", "SatisfyRequirementUsage", "VerifyRequirementUsage"],
+      "construcciones_admitidas": ["Conexión binaria: origen PartUsage y destino PartUsage", "Satisfacción: requisito RequirementUsage y satisfactor PartUsage", "Verificación: caso VerificationCaseUsage y requisito RequirementUsage"],
+      "ambito": "Cada extremo de una relación admitida con destino semántico identificable.",
+      "precondiciones": ["La categoría de la relación y el rol del extremo son fiables", "El destino está resuelto y su metatipo procede del modelo adaptado"],
+      "condicion": "Cumple cuando el metatipo semántico del destino coincide con la categoría permitida para el rol; incumple cuando se observa otra categoría.",
+      "parametros": [], "severidad_incumple": "error",
+      "evidencia": ["Relación, rol y destino resuelto", "Metatipo observado y metatipo permitido", "Referencia y diagnóstico si existen"],
+      "no_evaluable": ["Destino proxy, huérfano, no resuelto o categoría desconocida", "Relación o rol parcial que impide atribuir el extremo"],
+      "no_aplicable": "Extremo fuera de las tres relaciones y roles de la tabla.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/base", "dato_observado": "Conexión PartUsage/PartUsage; satisfacción RequirementUsage/PartUsage y verificación VerificationCaseUsage/RequirementUsage.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/conexion_categoria", "dato_observado": "El destino de la conexión es AttributeUsage y contradice la categoría permitida.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/arquitectura_sintaxis", "dato_observado": "El error sintáctico impide atribuir una categoría fiable al extremo afectado.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "E04", "version": "1.0.0", "nombre": "Unicidad de nombres por propietario", "categoria": "estructura",
+      "origen_obligacion": "Política de unicidad local por categoría del proyecto.",
+      "tipos_admitidos": ["Package", "PartDefinition", "PartUsage", "AttributeUsage", "ConnectionUsage", "RequirementUsage", "VerificationCaseUsage"],
+      "construcciones_admitidas": ["En Package: part def, part, requirement y verification con nombre", "En PartDefinition: part, attribute y connection con nombre", "Solo miembros directos de igual categoría y propietario"],
+      "ambito": "Miembros directos de cada Package o PartDefinition por identidad de propietario, incluso cuando este no tenga nombre.",
+      "precondiciones": ["Nombre, categoría e identidad de propietario son fiables", "Para afirmar unicidad se certificó la enumeración de declaraciones directas"],
+      "condicion": "Cumple si cada par categoría/nombre aparece una sola vez; incumple si dos declaraciones observadas comparten categoría, nombre y propietario.",
+      "parametros": [], "severidad_incumple": "error",
+      "evidencia": ["IDs y posiciones disponibles de las declaraciones", "ID del propietario y categoría comparada", "Certificado de declaraciones directas para un resultado de unicidad"],
+      "no_evaluable": ["Propietario o nombre de una declaración pertinente indeterminados", "Error que puede ocultar otra declaración en la búsqueda de unicidad"],
+      "no_aplicable": "Declaración anónima o categoría/propietario fuera de la tabla; nombres iguales en propietarios o categorías diferentes se permiten.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/duplicado", "dato_observado": "Dos part motor con el mismo propietario y categoría.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/arquitectura_sintaxis", "dato_observado": "El error sintáctico impide cerrar la enumeración de declaraciones directas.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "E05", "version": "1.0.0", "nombre": "Resolución de tipos escritos", "categoria": "estructura",
+      "origen_obligacion": "Política especializada de tipos escritos del proyecto; comparte identidad del defecto con E01 si examinan la misma referencia.",
+      "tipos_admitidos": ["PartUsage", "AttributeUsage"],
+      "construcciones_admitidas": ["Tipo expresado mediante : Tipo en part o attribute", "Destino en archivo de revisión o biblioteca fijada"],
+      "ambito": "Referencia de tipo escrita y cierre de visibilidad del paquete que contiene el uso.",
+      "precondiciones": ["El tipo escrito está identificado por FeatureTyping y texto fuente", "El destino no es un tipo implícito, proxy o ID sin elemento", "La búsqueda de resolución pertenece al mismo tipo escrito"],
+      "condicion": "Cumple si el tipo escrito resuelve a un destino único; incumple si el tipo inexistente se demuestra con diagnóstico directo y cierre exhaustivo.",
+      "parametros": [], "severidad_incumple": "error",
+      "evidencia": ["Elemento y referencia de tipo escrita", "Texto, destino, metatipo y posición disponible", "Diagnóstico y certificado de resolución; defecto_origen_id compartido con E01"],
+      "no_evaluable": ["Dependencia de tipo ausente o importación pendiente", "Resolución ambigua, diagnóstico no atribuible o forma fuera del certificado", "El piloto entrega solo un tipo implícito tras fallar el enlace escrito"],
+      "no_aplicable": "El part o attribute no contiene tipo escrito admitido.",
+      "pruebas_datos": [
+        {"caso": "motor/controles-e01-completa/base", "dato_observado": "Motor entre archivos y Real de biblioteca aparecen como tipos escritos distintos del tipado implícito.", "fuente": "motor"},
+        {"caso": "prototipo/hito-reglas/casos/tipo_invalido", "dato_observado": "MotorInexistente se diagnostica aunque el piloto entregue un tipo implícito.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/tipo_dependencia_ausente", "dato_observado": "Omitir tipos.sysml impide cerrar la resolución escrita.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "T01", "version": "1.0.0", "nombre": "Satisfacción explícita de requisitos", "categoria": "trazabilidad",
+      "origen_obligacion": "Política configurable del proyecto para los requisitos enumerados en T01.",
+      "tipos_admitidos": ["RequirementUsage", "SatisfyRequirementUsage", "PartUsage"],
+      "construcciones_admitidas": ["satisfy requisito by componente explícito con ambos extremos resueltos"],
+      "ambito": "Cada RequirementUsage nombrado en la política; la ausencia se busca en toda la revisión admitida.",
+      "precondiciones": ["El nombre de política identifica un único RequirementUsage", "El vínculo positivo tiene requisito y satisfactor PartUsage resueltos", "La afirmación de ausencia dispone de búsqueda exhaustiva de satisfacciones"],
+      "condicion": "Cumple con al menos un vínculo admitido; incumple con recuento cero y búsqueda global exhaustiva.",
+      "parametros": [{"campo": "politicas.T01[]", "dominio": "Nombres cualificados únicos de RequirementUsage; lista vacía sin obligaciones."}],
+      "severidad_incumple": "advertencia",
+      "evidencia": ["Requisito sujeto a política y vínculo observado, si existe", "Extremos y metatipos resueltos", "Recuento y certificado global de satisfacciones para cero vínculos"],
+      "no_evaluable": ["Nombre de política ausente o ambiguo", "Archivo, importación, relación o diagnóstico capaz de ocultar satisfacción", "Forma de satisfacción fuera del subconjunto certificado"],
+      "no_aplicable": "RequirementUsage no incluido en politicas.T01.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/base", "dato_observado": "autonomia satisfecha por dron y controlSeguro sin satisfacción explícita observada.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/verificacion_dependencia_ausente", "dato_observado": "El archivo ausente puede contener una satisfacción; aún falta el certificado funcional general.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "T02", "version": "1.0.0", "nombre": "Verificación explícita de requisitos", "categoria": "trazabilidad",
+      "origen_obligacion": "Política configurable del proyecto para los requisitos enumerados en T02.",
+      "tipos_admitidos": ["RequirementUsage", "VerificationCaseUsage", "VerifyRequirementUsage"],
+      "construcciones_admitidas": ["objective { verify requisito; } explícito dentro de VerificationCaseUsage"],
+      "ambito": "Cada RequirementUsage nombrado en la política; la ausencia se busca en toda la revisión admitida.",
+      "precondiciones": ["El nombre de política identifica un único RequirementUsage", "El vínculo positivo identifica caso y requisito resueltos", "La afirmación de ausencia dispone de búsqueda exhaustiva de verificaciones"],
+      "condicion": "Cumple con al menos un caso de verificación admitido; incumple con recuento cero y búsqueda global exhaustiva.",
+      "parametros": [{"campo": "politicas.T02[]", "dominio": "Nombres cualificados únicos de RequirementUsage; lista vacía sin obligaciones."}],
+      "severidad_incumple": "advertencia",
+      "evidencia": ["Requisito sujeto a política y caso contenedor", "Relación verify, extremo escrito y destino resuelto", "Recuento y certificado global de verificaciones para cero vínculos"],
+      "no_evaluable": ["Nombre de política ausente o ambiguo", "Dependencia o diagnóstico capaz de ocultar un vínculo", "Objetivo o referencia sin resolución acreditada"],
+      "no_aplicable": "RequirementUsage no incluido en politicas.T02.",
+      "pruebas_datos": [
+        {"caso": "motor/ejemplos/completo", "dato_observado": "autonomia tiene vínculo; pendienteVerificacion carece de él con búsqueda exhaustiva.", "fuente": "motor"},
+        {"caso": "motor/ejemplos/parcial", "dato_observado": "El archivo de verificación ausente vuelve no evaluable la ausencia.", "fuente": "motor"},
+        {"caso": "motor/ejemplos/enlace-roto", "dato_observado": "El objetivo roto impide cerrar la ausencia global.", "fuente": "motor"}
+      ]
+    },
+    {
+      "id": "T03", "version": "1.0.0", "nombre": "Objetivo explícito de cada caso", "categoria": "trazabilidad",
+      "origen_obligacion": "Política configurable del proyecto para los casos enumerados en T03.",
+      "tipos_admitidos": ["VerificationCaseUsage", "VerifyRequirementUsage", "RequirementUsage"],
+      "construcciones_admitidas": ["objective { verify requisito; } dentro del caso sujeto a política"],
+      "ambito": "Cada VerificationCaseUsage nombrado en la política y todos sus objetivos verify pertinentes.",
+      "precondiciones": ["El nombre de política identifica un único VerificationCaseUsage", "Un objetivo positivo resuelve RequirementUsage", "Para afirmar ausencia se certificó la enumeración de objetivos del caso"],
+      "condicion": "Cumple si el caso contiene al menos un objetivo admitido y resuelto; incumple sin objetivos tras búsqueda local exhaustiva.",
+      "parametros": [{"campo": "politicas.T03[]", "dominio": "Nombres cualificados únicos de VerificationCaseUsage; lista vacía sin obligaciones."}],
+      "severidad_incumple": "advertencia",
+      "evidencia": ["Caso sujeto a política y objetivos observados", "Referencias y requisitos resueltos", "Certificado local de verificaciones para afirmar cero objetivos"],
+      "no_evaluable": ["Nombre de política ausente o ambiguo", "Objetivo con referencia pendiente o diagnóstico que afecta al caso", "No se puede certificar que se recorrieron todos los objetivos pertinentes"],
+      "no_aplicable": "VerificationCaseUsage no incluido en politicas.T03.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/base", "dato_observado": "pruebaAutonomia tiene objetivo y pruebaHuerfana no tiene objetivo observado.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/verificacion_enlace_erroneo", "dato_observado": "El objetivo no resuelve el requisito, dato que impide decidir positivamente.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "P01", "version": "1.0.0", "nombre": "Atributos propios requeridos", "categoria": "propiedades",
+      "origen_obligacion": "Política configurable del proyecto de presencia de atributos propios por definición.",
+      "tipos_admitidos": ["PartDefinition", "AttributeUsage"],
+      "construcciones_admitidas": ["attribute propio directo de part def identificado", "Presencia por nombre; no exige valor ni tipo válido del atributo"],
+      "ambito": "Miembros directos AttributeUsage de cada PartDefinition nombrada en politicas.P01.",
+      "precondiciones": ["La definición de política identifica un único PartDefinition", "Se identifica el propietario por identidad EMF", "La ausencia requiere búsqueda exhaustiva de atributos propios"],
+      "condicion": "Cumple si todos los nombres requeridos aparecen como atributos propios; incumple si falta alguno tras búsqueda local exhaustiva.",
+      "parametros": [{"campo": "politicas.P01[]", "dominio": "Definición cualificada única y conjunto no vacío de nombres simples de atributos; sin herencia ni atributos de instancia."}],
+      "severidad_incumple": "advertencia",
+      "evidencia": ["Definición y política aplicada", "IDs y nombres de atributos propios observados", "Lista de faltantes y certificado de atributos propios"],
+      "no_evaluable": ["Definición de política ausente o ambigua", "Propietario indeterminado o error que puede ocultar un atributo propio", "Dependencia capaz de cambiar la definición identificada"],
+      "no_aplicable": "PartDefinition sin entrada en politicas.P01.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/base", "dato_observado": "masa aparece como atributo propio de Dron.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/masa_ausente", "dato_observado": "No se observa masa entre los miembros directos; falta aún un caso funcional de no evaluación para esta política.", "fuente": "prototipo"}
+      ]
+    },
+    {
+      "id": "P02", "version": "1.0.0", "nombre": "Conexión explícita de componentes", "categoria": "propiedades",
+      "origen_obligacion": "Política configurable del proyecto de conexión de componentes directos por definición.",
+      "tipos_admitidos": ["PartDefinition", "PartUsage", "ConnectionUsage"],
+      "construcciones_admitidas": ["connection binaria connect A to B explícita dentro de la misma part def", "Solo PartUsage directos nombrados en politicas.P02"],
+      "ambito": "Cada PartDefinition de la política, sus PartUsage directos y sus conexiones propias.",
+      "precondiciones": ["La definición y el componente de política tienen identidad única", "El extremo de conexión positivo resuelve ese PartUsage", "La afirmación de aislamiento requiere búsqueda exhaustiva de conexiones de la definición"],
+      "condicion": "Cumple si el componente participa en al menos una conexión admitida; incumple con recuento cero tras búsqueda local exhaustiva.",
+      "parametros": [{"campo": "politicas.P02[]", "dominio": "Definición cualificada única y conjunto no vacío de nombres simples de PartUsage directos; sin instancias ni conexiones heredadas."}],
+      "severidad_incumple": "advertencia",
+      "evidencia": ["Definición, componente y política aplicada", "Conexiones, roles y extremos resueltos", "Recuento y certificado local de conexiones para afirmar aislamiento"],
+      "no_evaluable": ["Definición o componente de política ausente o ambiguo", "Conexión parcial o extremo pendiente que puede referirse al componente", "Propietario incierto o error que puede ocultar otra conexión"],
+      "no_aplicable": "PartUsage fuera de politicas.P02 o definición sin política.",
+      "pruebas_datos": [
+        {"caso": "prototipo/hito-reglas/casos/base", "dato_observado": "motor y control conectados; bateria sin conexión explícita observada.", "fuente": "prototipo"},
+        {"caso": "prototipo/hito-reglas/casos/arquitectura_sintaxis", "dato_observado": "El error en la definición impide cerrar la búsqueda de conexiones y concluir aislamiento.", "fuente": "prototipo"}
+      ]
+    }
+  ]
+}

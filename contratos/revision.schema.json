@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifiesto de revisión SysML v2",
+  "description": "Inventario declarado de una revisión; la completitud efectiva se certifica por comprobación.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_esquema", "perfil_lenguaje", "ambito_declarado_completo", "archivos", "dependencias"],
+  "properties": {
+    "version_esquema": { "const": "1.0.0" },
+    "perfil_lenguaje": { "const": "prototipo_dron_2026_08" },
+    "ambito_declarado_completo": { "type": "boolean" },
+    "archivos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruta", "estado", "sha256"],
+        "properties": {
+          "ruta": { "$ref": "#/$defs/ruta_sysml" },
+          "estado": { "enum": ["presente", "ausente"] },
+          "sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+        },
+        "oneOf": [
+          { "properties": { "estado": { "const": "presente" }, "sha256": { "$ref": "#/$defs/sha256" } } },
+          { "properties": { "estado": { "const": "ausente" }, "sha256": { "type": "null" } } }
+        ]
+      }
+    },
+    "dependencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["origen", "destino", "tipo"],
+        "properties": {
+          "origen": { "$ref": "#/$defs/ruta_sysml" },
+          "destino": { "$ref": "#/$defs/ruta_sysml" },
+          "tipo": { "enum": ["importacion_paquete", "declarada"] },
+          "paquete": { "$ref": "#/$defs/nombre_simple" }
+        },
+        "oneOf": [
+          { "properties": { "tipo": { "const": "importacion_paquete" } }, "required": ["paquete"] },
+          { "properties": { "tipo": { "const": "declarada" } } }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "ruta_sysml": { "type": "string", "minLength": 7, "pattern": "\\.sysml$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nombre_simple": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+  }
+}

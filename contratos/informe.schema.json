@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Informe determinista de una ejecución",
+  "$comment": "Todas las propiedades de tipo array en este formato representan conjuntos; su orden no tiene significado semántico para C-REP.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_esquema", "procedencia", "ejecucion", "configuracion_efectiva", "contextos", "resultados", "reglas_no_seleccionadas", "hallazgos", "diagnosticos_entrada", "fallos", "cobertura", "resumen"],
+  "properties": {
+    "version_esquema": { "const": "1.0.0" },
+    "procedencia": { "enum": ["ejecucion", "fixture"] },
+    "ejecucion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "inicio_utc", "fin_utc", "estado", "revision_id", "manifiesto_sha256", "versiones"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "inicio_utc": { "$ref": "#/$defs/instante" },
+        "fin_utc": { "$ref": "#/$defs/instante" },
+        "estado": { "enum": ["finalizada", "detenida", "fallida"] },
+        "revision_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "manifiesto_sha256": { "$ref": "#/$defs/sha256" },
+        "versiones": {
+          "type": "object", "additionalProperties": false,
+          "required": ["analizador", "jar_sha256", "biblioteca_sha256", "adaptador", "motor", "catalogo"],
+          "properties": {
+            "analizador": { "$ref": "#/$defs/id" },
+            "jar_sha256": { "$ref": "#/$defs/sha256" },
+            "biblioteca_sha256": { "$ref": "#/$defs/sha256" },
+            "adaptador": { "$ref": "#/$defs/id" },
+            "motor": { "$ref": "#/$defs/id" },
+            "catalogo": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    },
+    "configuracion_efectiva": { "$ref": "perfil.schema.json" },
+    "contextos": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "clase", "id_local", "id_persistente", "tipo", "nombre", "nombre_cualificado", "archivo", "posicion", "relaciones_ids"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "clase": { "enum": ["elemento", "relacion", "referencia", "politica"] },
+          "id_local": { "$ref": "#/$defs/id_o_null" },
+          "id_persistente": { "$ref": "#/$defs/id_o_null" },
+          "tipo": { "$ref": "#/$defs/id" },
+          "nombre": { "$ref": "#/$defs/texto_o_null" },
+          "nombre_cualificado": { "$ref": "#/$defs/texto_o_null" },
+          "archivo": { "$ref": "#/$defs/ruta_o_null" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "relaciones_ids": { "$ref": "#/$defs/ids" }
+        }
+      }
+    },
+    "resultados": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "regla", "version_regla", "contexto_id", "estado", "motivo", "evidencia", "cobertura"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "regla": { "$ref": "#/$defs/regla" },
+          "version_regla": { "$ref": "#/$defs/id" },
+          "contexto_id": { "$ref": "#/$defs/id" },
+          "estado": { "enum": ["cumple", "incumple", "no_evaluable", "no_aplicable"] },
+          "motivo": { "$ref": "#/$defs/motivo_o_null" },
+          "evidencia": { "$ref": "#/$defs/evidencia" },
+          "cobertura": { "$ref": "#/$defs/cobertura_resultado" }
+        }
+      }
+    },
+    "reglas_no_seleccionadas": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/regla" } },
+    "hallazgos": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "resultado_id", "diagnostico_id", "regla", "version_regla", "categoria", "contexto_id", "severidad", "mensaje", "condiciones_aplicacion", "evidencia", "archivo", "posicion", "defecto_origen_id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "resultado_id": { "$ref": "#/$defs/id_o_null" },
+          "diagnostico_id": { "$ref": "#/$defs/id_o_null" },
+          "regla": { "oneOf": [{ "$ref": "#/$defs/regla" }, { "type": "null" }] },
+          "version_regla": { "$ref": "#/$defs/id_o_null" },
+          "categoria": { "enum": ["estructura", "trazabilidad", "propiedades", "entrada", "cobertura"] },
+          "contexto_id": { "$ref": "#/$defs/id_o_null" },
+          "severidad": { "enum": ["error", "advertencia", "informacion"] },
+          "mensaje": { "$ref": "#/$defs/id" },
+          "condiciones_aplicacion": { "$ref": "#/$defs/id" },
+          "evidencia": { "$ref": "#/$defs/evidencia" },
+          "archivo": { "$ref": "#/$defs/ruta_o_null" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "defecto_origen_id": { "$ref": "#/$defs/id_o_null" }
+        }
+      }
+    },
+    "diagnosticos_entrada": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "origen", "codigo", "clase", "severidad", "mensaje", "archivo", "posicion", "afectaciones_ids"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "origen": { "enum": ["analizador", "adaptador", "entrada"] },
+          "codigo": { "$ref": "#/$defs/texto_o_null" },
+          "clase": { "enum": ["sintaxis", "enlace", "ambiguedad", "dependencia", "interpretacion", "otro"] },
+          "severidad": { "enum": ["error", "advertencia", "informacion"] },
+          "mensaje": { "$ref": "#/$defs/id" },
+          "archivo": { "$ref": "#/$defs/ruta_o_null" },
+          "posicion": { "$ref": "#/$defs/posicion_o_null" },
+          "afectaciones_ids": { "$ref": "#/$defs/ids" }
+        }
+      }
+    },
+    "fallos": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "etapa", "regla", "contexto_id", "codigo", "mensaje"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "etapa": { "enum": ["entrada", "adaptador", "motor", "exportacion"] },
+          "regla": { "oneOf": [{ "$ref": "#/$defs/regla" }, { "type": "null" }] },
+          "contexto_id": { "$ref": "#/$defs/id_o_null" },
+          "codigo": { "$ref": "#/$defs/id" },
+          "mensaje": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "cobertura": {
+      "type": "object", "additionalProperties": false,
+      "required": ["estado", "archivos", "busquedas", "fragmentos", "limites"],
+      "properties": {
+        "estado": { "enum": ["completa", "parcial", "sin_contenido"] },
+        "archivos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/archivo" } },
+        "busquedas": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "forma", "ambito_id", "estado", "bloqueos"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "forma": { "enum": ["resolucion_referencia", "declaraciones_directas", "atributos_propios", "conexiones", "satisfacciones", "verificaciones"] },
+              "ambito_id": { "$ref": "#/$defs/id" },
+              "estado": { "enum": ["exhaustiva", "incompleta", "indeterminada"] },
+              "bloqueos": { "type": "array", "items": { "$ref": "#/$defs/bloqueo" } }
+            }
+          }
+        },
+        "fragmentos": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["archivo", "posicion", "clase", "descripcion"],
+            "properties": {
+              "archivo": { "$ref": "#/$defs/ruta" },
+              "posicion": { "$ref": "#/$defs/posicion_o_null" },
+              "clase": { "enum": ["fuera_alcance", "no_interpretable"] },
+              "descripcion": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        "limites": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "resumen": {
+      "type": "object", "additionalProperties": false,
+      "required": ["estados", "hallazgos", "fallos", "reglas_no_seleccionadas", "por_regla"],
+      "properties": {
+        "estados": { "$ref": "#/$defs/recuentos" },
+        "hallazgos": { "type": "integer", "minimum": 0 },
+        "fallos": { "type": "integer", "minimum": 0 },
+        "reglas_no_seleccionadas": { "type": "integer", "minimum": 0 },
+        "por_regla": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["regla", "estados"],
+            "properties": { "regla": { "$ref": "#/$defs/regla" }, "estados": { "$ref": "#/$defs/recuentos" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "id_o_null": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "texto_o_null": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+    "ruta": { "type": "string", "pattern": "\\.sysml$" },
+    "ruta_o_null": { "oneOf": [{ "$ref": "#/$defs/ruta" }, { "type": "null" }] },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "instante": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "regla": { "enum": ["E01", "E02", "E03", "E04", "E05", "T01", "T02", "T03", "P01", "P02"] },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "archivo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ruta", "estado", "sha256"],
+      "properties": {
+        "ruta": { "$ref": "#/$defs/ruta" },
+        "estado": { "enum": ["presente", "ausente"] },
+        "sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    },
+    "posicion_o_null": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false,
+          "required": ["linea", "columna", "desplazamiento", "longitud"],
+          "properties": {
+            "linea": { "type": "integer", "minimum": 1 },
+            "columna": { "type": "integer", "minimum": 1 },
+            "desplazamiento": { "type": "integer", "minimum": 0 },
+            "longitud": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "motivo_o_null": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false,
+          "required": ["codigo", "descripcion"],
+          "properties": { "codigo": { "$ref": "#/$defs/id" }, "descripcion": { "$ref": "#/$defs/id" } }
+        }
+      ]
+    },
+    "bloqueo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["causa", "id", "detalle"],
+      "properties": {
+        "causa": { "enum": ["archivo_ausente", "importacion_pendiente", "diagnostico", "forma_no_certificada", "atribucion_indeterminada", "biblioteca_incompleta"] },
+        "id": { "$ref": "#/$defs/id_o_null" },
+        "detalle": { "$ref": "#/$defs/id" }
+      }
+    },
+    "evidencia": {
+      "type": "object", "additionalProperties": false,
+      "required": ["elementos_ids", "relaciones_ids", "referencias_ids", "busquedas_ids", "diagnosticos_ids", "parametros", "valores"],
+      "properties": {
+        "elementos_ids": { "$ref": "#/$defs/ids" },
+        "relaciones_ids": { "$ref": "#/$defs/ids" },
+        "referencias_ids": { "$ref": "#/$defs/ids" },
+        "busquedas_ids": { "$ref": "#/$defs/ids" },
+        "diagnosticos_ids": { "$ref": "#/$defs/ids" },
+        "parametros": { "type": "object" },
+        "valores": { "type": "object" }
+      }
+    },
+    "cobertura_resultado": {
+      "type": "object", "additionalProperties": false,
+      "required": ["estado", "busquedas_ids", "diagnosticos_ids", "bloqueos"],
+      "properties": {
+        "estado": { "enum": ["suficiente", "insuficiente", "no_requerida"] },
+        "busquedas_ids": { "$ref": "#/$defs/ids" },
+        "diagnosticos_ids": { "$ref": "#/$defs/ids" },
+        "bloqueos": { "type": "array", "items": { "$ref": "#/$defs/bloqueo" } }
+      }
+    },
+    "recuentos": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cumple", "incumple", "no_evaluable", "no_aplicable"],
+      "properties": {
+        "cumple": { "type": "integer", "minimum": 0 },
+        "incumple": { "type": "integer", "minimum": 0 },
+        "no_evaluable": { "type": "integer", "minimum": 0 },
+        "no_aplicable": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

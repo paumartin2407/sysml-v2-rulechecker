@@ -1,0 +1,241 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "fixture",
+  "revision": {
+    "id": "sha256:e7b09e7ca48f2f3ce42a29d5ac1746ccca0e0508f2ccb7229feee17aaf256d84",
+    "manifiesto_sha256": "7dfb99a2c9cdda21e913d4f732d8d6a7cd398ff1a71b03946e7db21be4f4c9ac",
+    "perfil_lenguaje": "prototipo_dron_2026_08",
+    "ambito_declarado_completo": true,
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "e2b2bd59f9164760898dac249586dc30f1f5538cd90e3454a7d35d36d162b50b"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "ausente",
+        "sha256": null
+      }
+    ]
+  },
+  "herramientas": {
+    "analizador": "piloto-sysml-v2",
+    "version_analizador": "2026-08/0.62.0",
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "version_adaptador": "contrato-ilustrativo"
+  },
+  "importacion": {
+    "estado": "parcial",
+    "biblioteca_cargada": true,
+    "elementos_utilizables": [
+      "e:Dron",
+      "e:Vehiculo",
+      "e:masa",
+      "e:autonomia",
+      "e:pendiente"
+    ]
+  },
+  "ambitos": [
+    {
+      "id": "a:revision",
+      "clase": "revision",
+      "padre_id": null,
+      "objeto_id": null,
+      "archivo": null
+    },
+    {
+      "id": "a:archivo:modelo",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:archivo:verificacion",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:paquete:Dron",
+      "clase": "paquete",
+      "padre_id": "a:archivo:modelo",
+      "objeto_id": "e:Dron",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:propietario:Vehiculo",
+      "clase": "propietario",
+      "padre_id": "a:paquete:Dron",
+      "objeto_id": "e:Vehiculo",
+      "archivo": "modelo.sysml"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "e:Dron",
+      "metatipo": "Package",
+      "nombre": "Dron",
+      "nombre_cualificado": "Dron",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:modelo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:Vehiculo",
+      "metatipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Dron::Vehiculo",
+      "propietario_id": "e:Dron",
+      "ambito_id": "a:paquete:Dron",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:masa",
+      "metatipo": "AttributeUsage",
+      "nombre": "masa",
+      "nombre_cualificado": "Dron::Vehiculo::masa",
+      "propietario_id": "e:Vehiculo",
+      "ambito_id": "a:propietario:Vehiculo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:autonomia",
+      "metatipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "propietario_id": "e:Dron",
+      "ambito_id": "a:paquete:Dron",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:pendiente",
+      "metatipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Dron::pendienteVerificacion",
+      "propietario_id": "e:Dron",
+      "ambito_id": "a:paquete:Dron",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    }
+  ],
+  "relaciones": [],
+  "referencias": [],
+  "dependencias": [
+    {
+      "id": "dep:declarada",
+      "tipo": "declarada",
+      "origen_ambito_id": "a:archivo:verificacion",
+      "destino_ambito_id": "a:archivo:modelo",
+      "archivo_esperado": "modelo.sysml",
+      "estado": "indeterminada",
+      "visibilidad": null,
+      "referencia_id": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "id": "diag:archivo-ausente",
+      "origen": "entrada",
+      "codigo": "ARCHIVO_AUSENTE",
+      "clase": "dependencia",
+      "severidad": "error",
+      "mensaje": "verificacion.sysml está declarado pero no se entregó",
+      "archivo": "verificacion.sysml",
+      "posicion": null,
+      "afectaciones": [
+        {
+          "clase": "ambito",
+          "id": "a:archivo:verificacion",
+          "certeza": "directa",
+          "metodo": "dependencia"
+        }
+      ]
+    }
+  ],
+  "busquedas": [
+    {
+      "id": "b:atributos:Vehiculo",
+      "forma": "atributos_propios",
+      "ambito_id": "a:propietario:Vehiculo",
+      "estado": "exhaustiva",
+      "metodo": "paquete_raiz_importaciones_simples",
+      "archivos_consultados": [
+        "modelo.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:masa"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:propietario:Vehiculo"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verificaciones:revision",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "incompleta",
+      "metodo": "paquete_raiz_importaciones_simples",
+      "archivos_consultados": [
+        "modelo.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:declarada"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [
+        "diag:archivo-ausente"
+      ],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:archivo:modelo",
+          "a:archivo:verificacion"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "archivo_ausente",
+          "id": "a:archivo:verificacion",
+          "detalle": "Puede contener un vínculo verify"
+        },
+        {
+          "causa": "diagnostico",
+          "id": "diag:archivo-ausente",
+          "detalle": "Archivo esperado no disponible"
+        }
+      ]
+    }
+  ],
+  "fragmentos": []
+}

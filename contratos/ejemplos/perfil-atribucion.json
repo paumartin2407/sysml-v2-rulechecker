@@ -1,0 +1,15 @@
+{
+  "version_esquema": "1.0.0",
+  "nombre": "atribucion-dron",
+  "reglas_activas": {
+    "E01": true, "E02": true, "E03": true, "E04": true, "E05": true,
+    "T01": true, "T02": true, "T03": true, "P01": true, "P02": true
+  },
+  "politicas": {
+    "T01": [],
+    "T02": ["Dron::autonomia", "Dron::pendienteVerificacion"],
+    "T03": ["Validacion::pruebaAutonomia"],
+    "P01": [{ "definicion": "Dron::Vehiculo", "atributos": ["masa"] }],
+    "P02": []
+  }
+}
