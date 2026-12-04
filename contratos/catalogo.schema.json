@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fichas versionadas de las diez reglas",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_esquema", "perfil_lenguaje", "reglas"],
+  "properties": {
+    "version_esquema": { "const": "1.0.0" },
+    "perfil_lenguaje": { "const": "prototipo_dron_2026_08" },
+    "reglas": { "type": "array", "minItems": 10, "maxItems": 10, "items": { "$ref": "#/$defs/regla" } }
+  },
+  "$defs": {
+    "texto": { "type": "string", "minLength": 1 },
+    "textos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/texto" } },
+    "regla": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "version", "nombre", "categoria", "origen_obligacion", "tipos_admitidos", "construcciones_admitidas", "ambito", "precondiciones", "condicion", "parametros", "severidad_incumple", "evidencia", "no_evaluable", "no_aplicable", "pruebas_datos"],
+      "properties": {
+        "id": { "enum": ["E01", "E02", "E03", "E04", "E05", "T01", "T02", "T03", "P01", "P02"] },
+        "version": { "const": "1.0.0" },
+        "nombre": { "$ref": "#/$defs/texto" },
+        "categoria": { "enum": ["estructura", "trazabilidad", "propiedades"] },
+        "origen_obligacion": { "$ref": "#/$defs/texto" },
+        "tipos_admitidos": { "$ref": "#/$defs/textos" },
+        "construcciones_admitidas": { "$ref": "#/$defs/textos" },
+        "ambito": { "$ref": "#/$defs/texto" },
+        "precondiciones": { "$ref": "#/$defs/textos" },
+        "condicion": { "$ref": "#/$defs/texto" },
+        "parametros": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/parametro" } },
+        "severidad_incumple": { "enum": ["error", "advertencia"] },
+        "evidencia": { "$ref": "#/$defs/textos" },
+        "no_evaluable": { "$ref": "#/$defs/textos" },
+        "no_aplicable": { "$ref": "#/$defs/texto" },
+        "pruebas_datos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/prueba" } }
+      }
+    },
+    "parametro": {
+      "type": "object", "additionalProperties": false,
+      "required": ["campo", "dominio"],
+      "properties": { "campo": { "$ref": "#/$defs/texto" }, "dominio": { "$ref": "#/$defs/texto" } }
+    },
+    "prueba": {
+      "type": "object", "additionalProperties": false,
+      "required": ["caso", "dato_observado", "fuente"],
+      "properties": {
+        "caso": { "$ref": "#/$defs/texto" },
+        "dato_observado": { "$ref": "#/$defs/texto" },
+        "fuente": { "enum": ["prototipo", "motor"] }
+      }
+    }
+  }
+}
