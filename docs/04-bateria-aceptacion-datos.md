@@ -1,5 +1,7 @@
 # Batería de datos para las diez reglas
 
+> Documento histórico del cierre del prototipo (03/12/2026). Las referencias a reglas aún no implementadas describen aquel momento; el estado vigente del motor y sus pruebas está en [motor/README.md](../motor/README.md).
+
 Esta página reúne la evidencia de datos, las carencias y la decisión de selección del analizador.
 
 **Cierre:** 03/12/2026. Se selecciona el piloto 2026-08 (JAR 0.62.0) para integrar el subconjunto declarado. La selección del analizador no equivale a dar por implementadas las diez reglas ni a afirmar conformidad general con SysML.
@@ -87,7 +89,7 @@ La prueba se hizo en **otro directorio del mismo equipo**, no por otra persona n
 
 Windows bloqueó por su **política de control de aplicaciones** la ejecución de la **copia nueva** de `sysmlv2.exe`, aunque la copia tenía el mismo hash. Por ello no hay tiempo de instalación limpia de toolkit en este equipo. Como contraste, `medir_toolkit_original.mjs` ejecutó el binario desde su ubicación original contra las **bibliotecas y el dron copiados**: `check` sin diagnósticos en **1,79 s** y `convert full-json` con 121 elementos en **6,54 s**. Estas cifras miden operaciones distintas de la carga Java y una sola ejecución; no prueban una ventaja de rendimiento comparable. `instalacion-limpia.json` contiene versiones, hashes, tiempos y resultados. El bloqueo es un límite del entorno probado, no una incapacidad general de toolkit.
 
-El paquete piloto incluye un archivo `LICENSE` que empieza por **Eclipse Public License 2.0**; el paquete de toolkit incluye **Apache License 2.0**. El JAR del piloto también contiene `META-INF/LICENSE.txt` (Apache 2.0) y `META-INF/NOTICE.txt` (menciona Apache Commons Lang). **Falta inventariar todas las licencias de dependencias transitivas del JAR antes de redistribuir un paquete**. Esta selección autoriza el trabajo de integración local; no es una conclusión sobre obligaciones de distribución.
+El paquete piloto incluye un archivo `LICENSE` que empieza por **Eclipse Public License 2.0**; el paquete de toolkit incluye **Apache License 2.0**. El JAR del piloto también contiene `META-INF/LICENSE.txt` (Apache 2.0) y `META-INF/NOTICE.txt` (menciona Apache Commons Lang). El [inventario de licencias del JAR](inventario-licencias-jar.md) registra los metadatos transitivos observables y las lagunas que deben resolverse antes de redistribuirlo. Esta selección autoriza el trabajo de integración local; no es una conclusión sobre obligaciones de distribución.
 
 Los IDs del adaptador piloto basados en desplazamiento cambian al editar texto, como muestra `revision_desplazada` en el [ensayo 4](03-ensayos-del-prototipo.md). Son identidades **dentro de una revisión**; la comparación entre revisiones exigirá correspondencia propia y control de ambigüedad. Ninguna regla debe tomar la igualdad de esos IDs como identidad persistente.
 

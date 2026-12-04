@@ -4,9 +4,9 @@ Propuesta de una herramienta para revisar modelos SysML v2 mediante reglas de es
 
 Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, centrado en la verificación y validación inteligente de modelos SysML v2.
 
-> **Prototipo cerrado (03/12/2026):** se ha seleccionado el piloto 2026-08 como analizador para la integración inicial, con el subconjunto y las carencias documentados. E01/T02 tienen evaluación experimental; las otras ocho reglas aún no están implementadas. La aplicación completa sigue pendiente. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
+> **Analizador seleccionado:** el piloto 2026-08 se integra dentro del subconjunto certificado. El motor local implementa las diez reglas del catálogo con informes JSON y pruebas sobre el dron; la aplicación de navegador sigue en desarrollo. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
 
-**Implementación actual:** E01 y T02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. Las demás reglas y la aplicación completa siguen en desarrollo.
+**Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La aplicación completa sigue en desarrollo.
 
 ## Qué se pretende hacer
 
@@ -31,8 +31,9 @@ Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defe
 ## Documentación
 
 - [02 · Criterios de aceptación](docs/02-criterios-aceptacion-analizador.md): datos que debe entregar cualquier analizador candidato.
-- [03 · Ensayos del prototipo](docs/03-ensayos-del-prototipo.md): once pruebas y sus observaciones principales.
+- [03 · Ensayos del prototipo](docs/03-ensayos-del-prototipo.md): nueve pruebas y sus observaciones principales.
 - [04 · Batería de datos y decisión](docs/04-bateria-aceptacion-datos.md): controles de las diez reglas, límites y analizador seleccionado.
+- [Inventario de licencias del JAR](docs/inventario-licencias-jar.md): metadatos transitivos observados y verificaciones pendientes para redistribución.
 - [Planteamiento de la investigación](docs/00-planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
 - [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
 - [Página web de la entrega](https://paumartin2407.github.io/sysml-v2-rulechecker/).

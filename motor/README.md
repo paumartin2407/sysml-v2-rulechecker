@@ -118,3 +118,14 @@ El control conjunto ejecuta el perfil completo con el dron de cuatro archivos, u
 ```powershell
 node motor/comprobar-diez-reglas.mjs <jar-piloto> <sysml.library>
 ```
+
+## Calidad de la ejecución y entrega
+
+`comprobar-lanzador.mjs` incluye E02 entre las reglas operativas. `comprobar-calidad.mjs` repite dos veces el dron de cuatro archivos con las diez reglas, compara estados y evidencias conforme a C-REP y cambia un atributo obligatorio de P01 para comprobar que la configuración y el resultado se distinguen. También retira de una copia temporal del modelo adaptado un certificado de E01: el motor registra el fallo en `fallos`, no emite veredicto para esa comprobación y conserva los resultados independientes. El fallo de una comprobación produce un informe con `ejecucion.estado: fallida`; un fallo que impide producir un informe válido sigue dando la respuesta del lanzador `MOTOR_FALLIDO`.
+
+```powershell
+node motor/comprobar-calidad.mjs <jar-piloto> <sysml.library>
+powershell -NoProfile -File motor/inventariar-licencias.ps1 -Jar <jar-piloto> -Salida docs/inventario-licencias-jar.json
+```
+
+El [inventario de licencias](../docs/inventario-licencias-jar.md) debe completarse con las dependencias empaquetadas sin metadatos antes de redistribuir el JAR.

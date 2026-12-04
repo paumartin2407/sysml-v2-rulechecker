@@ -1,0 +1,242 @@
+{
+    "jar_sha256":  "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "metodo":  "Metadatos incrustados en el JAR; no equivalen a un SBOM completo ni acreditan la versiÃ³n de cada clase",
+    "licencias_y_avisos_incrustados":  [
+                                           "META-INF/LICENSE.txt",
+                                           "META-INF/NOTICE.txt"
+                                       ],
+    "componentes_con_pom":  [
+                                {
+                                    "grupo":  "org.apache.commons",
+                                    "artefacto":  "commons-lang3",
+                                    "version_metadatos":  "3.10",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/org.apache.commons/commons-lang3/pom.xml"
+                                },
+                                {
+                                    "grupo":  "io.swagger",
+                                    "artefacto":  "swagger-annotations",
+                                    "version_metadatos":  "1.5.24",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/io.swagger/swagger-annotations/pom.xml"
+                                },
+                                {
+                                    "grupo":  "io.gsonfire",
+                                    "artefacto":  "gson-fire",
+                                    "version_metadatos":  "1.8.4",
+                                    "licencias_pom":  [
+                                                          {
+                                                              "nombre":  "Apache-2.0",
+                                                              "url":  "https://www.apache.org/licenses/LICENSE-2.0.txt"
+                                                          }
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/io.gsonfire/gson-fire/pom.xml"
+                                },
+                                {
+                                    "grupo":  "eu.neilalexander",
+                                    "artefacto":  "jnacl",
+                                    "version_metadatos":  "1.0.0",
+                                    "licencias_pom":  [
+                                                          {
+                                                              "nombre":  "The BSD 2-Clause License",
+                                                              "url":  "http://opensource.org/licenses/bsd-license.php"
+                                                          }
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/eu.neilalexander/jnacl/pom.xml"
+                                },
+                                {
+                                    "grupo":  "org.zeromq",
+                                    "artefacto":  "jeromq",
+                                    "version_metadatos":  "0.5.1",
+                                    "licencias_pom":  [
+                                                          {
+                                                              "nombre":  "Mozilla Public License version 2.0",
+                                                              "url":  "https://www.mozilla.org/en-US/MPL/2.0"
+                                                          }
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/org.zeromq/jeromq/pom.xml"
+                                },
+                                {
+                                    "grupo":  "org.threeten",
+                                    "artefacto":  "threetenbp",
+                                    "version_metadatos":  "1.4.3",
+                                    "licencias_pom":  [
+                                                          {
+                                                              "nombre":  "BSD 3-clause",
+                                                              "url":  "https://raw.githubusercontent.com/ThreeTen/threetenbp/master/LICENSE.txt"
+                                                          }
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/org.threeten/threetenbp/pom.xml"
+                                },
+                                {
+                                    "grupo":  "com.google.code.gson",
+                                    "artefacto":  "gson",
+                                    "version_metadatos":  "2.8.6",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/com.google.code.gson/gson/pom.xml"
+                                },
+                                {
+                                    "grupo":  "com.google.code.findbugs",
+                                    "artefacto":  "jsr305",
+                                    "version_metadatos":  "3.0.2",
+                                    "licencias_pom":  [
+                                                          {
+                                                              "nombre":  "The Apache Software License, Version 2.0",
+                                                              "url":  "http://www.apache.org/licenses/LICENSE-2.0.txt"
+                                                          }
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/com.google.code.findbugs/jsr305/pom.xml"
+                                },
+                                {
+                                    "grupo":  "org.omg.sysml",
+                                    "artefacto":  "jupyter-sysml-kernel",
+                                    "version_metadatos":  "0.62.0",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/org.omg.sysml/jupyter-sysml-kernel/pom.xml"
+                                },
+                                {
+                                    "grupo":  "com.squareup.okio",
+                                    "artefacto":  "okio",
+                                    "version_metadatos":  "1.17.2",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/com.squareup.okio/okio/pom.xml"
+                                },
+                                {
+                                    "grupo":  "com.squareup.okhttp3",
+                                    "artefacto":  "okhttp",
+                                    "version_metadatos":  "3.14.7",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/com.squareup.okhttp3/okhttp/pom.xml"
+                                },
+                                {
+                                    "grupo":  "com.squareup.okhttp3",
+                                    "artefacto":  "logging-interceptor",
+                                    "version_metadatos":  "3.14.7",
+                                    "licencias_pom":  [
+
+                                                      ],
+                                    "ruta_pom":  "META-INF/maven/com.squareup.okhttp3/logging-interceptor/pom.xml"
+                                }
+                            ],
+    "dependencias_declaradas_pom_raiz":  [
+                                             {
+                                                 "grupo":  "org.omg.sysml",
+                                                 "artefacto":  "org.omg.sysml.interactive",
+                                                 "version_declarada":  "0.62.0"
+                                             },
+                                             {
+                                                 "grupo":  "io.github.spencerpark",
+                                                 "artefacto":  "jupyter-jvm-basekernel",
+                                                 "version_declarada":  "2.3.0"
+                                             },
+                                             {
+                                                 "grupo":  "com.google.code.gson",
+                                                 "artefacto":  "gson",
+                                                 "version_declarada":  "2.12.1"
+                                             },
+                                             {
+                                                 "grupo":  "org.eclipse.xtext",
+                                                 "artefacto":  "org.eclipse.xtext",
+                                                 "version_declarada":  "2.38.0"
+                                             },
+                                             {
+                                                 "grupo":  "org.apache.commons",
+                                                 "artefacto":  "commons-lang3",
+                                                 "version_declarada":  "3.18.0"
+                                             }
+                                         ],
+    "prefijos_clases_mas_frecuentes":  [
+                                           {
+                                               "prefijo":  "org/eclipse",
+                                               "clases":  13126
+                                           },
+                                           {
+                                               "prefijo":  "net/sourceforge",
+                                               "clases":  2884
+                                           },
+                                           {
+                                               "prefijo":  "com/google",
+                                               "clases":  2769
+                                           },
+                                           {
+                                               "prefijo":  "org/omg",
+                                               "clases":  2315
+                                           },
+                                           {
+                                               "prefijo":  "com/ibm",
+                                               "clases":  1670
+                                           },
+                                           {
+                                               "prefijo":  "com/sun",
+                                               "clases":  1412
+                                           },
+                                           {
+                                               "prefijo":  "org/apache",
+                                               "clases":  869
+                                           },
+                                           {
+                                               "prefijo":  "io/github",
+                                               "clases":  290
+                                           },
+                                           {
+                                               "prefijo":  "org/osgi",
+                                               "clases":  284
+                                           },
+                                           {
+                                               "prefijo":  "org/threeten",
+                                               "clases":  207
+                                           },
+                                           {
+                                               "prefijo":  "gen/lib",
+                                               "clases":  134
+                                           },
+                                           {
+                                               "prefijo":  "nonapi/io",
+                                               "clases":  132
+                                           },
+                                           {
+                                               "prefijo":  "okhttp3/internal",
+                                               "clases":  130
+                                           },
+                                           {
+                                               "prefijo":  "org/zeromq",
+                                               "clases":  118
+                                           },
+                                           {
+                                               "prefijo":  "org/antlr",
+                                               "clases":  109
+                                           },
+                                           {
+                                               "prefijo":  "zmq/io",
+                                               "clases":  100
+                                           },
+                                           {
+                                               "prefijo":  "io/gsonfire",
+                                               "clases":  73
+                                           },
+                                           {
+                                               "prefijo":  "lpg/runtime",
+                                               "clases":  57
+                                           },
+                                           {
+                                               "prefijo":  "zmq/socket",
+                                               "clases":  42
+                                           },
+                                           {
+                                               "prefijo":  "org/objectweb",
+                                               "clases":  38
+                                           }
+                                       ]
+}
