@@ -143,11 +143,14 @@ for (const ref of refs.filter(r=>!['resuelta_modelo','resuelta_biblioteca'].incl
 const globalSearch=mkSearch('b:verify:revision','verificaciones','a:revision',verifiedFiles,deps.map(d=>d.id),relations.filter(r=>r.clase==='verificacion').map(r=>r.id),
   errors.map(d=>d.id),globalBlocks,['a:revision',...scopes.filter(s=>s.clase==='paquete'||s.clase==='propietario').map(s=>s.id)]);
 searches.push(globalSearch);
+const usableElements=elements.filter(e=>e.metatipo!=='Package');
+const noContent=usableElements.length===0 && relations.length===0;
 const model={version_esquema:'1.0.0',procedencia:'extraccion',revision:{id:revisionId,manifiesto_sha256:hash(manifestBytes),
   perfil_lenguaje:manifest.perfil_lenguaje,ambito_declarado_completo:manifest.ambito_declarado_completo,archivos:manifest.archivos},
   herramientas:{analizador:'piloto-sysml-v2',version_analizador:'2026-08/0.62.0',jar_sha256:toolHash,
     biblioteca_sha256:libraryHash,version_adaptador:'0.3.0'},
-  importacion:{estado:globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,elementos_utilizables:elements.map(e=>e.id)},
+  importacion:{estado:noContent?'sin_contenido':globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,
+    elementos_utilizables:noContent?[]:elements.map(e=>e.id)},
   ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:[]};
 mkdirSync(output,{recursive:true});
 for (const f of present) writeFileSync(join(output,f.ruta),readFileSync(join(caseDir,f.ruta)));
