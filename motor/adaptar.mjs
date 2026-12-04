@@ -6,6 +6,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { certificarE01 } from './certificar-e01.mjs';
 import { certificarT02 } from './certificar-t02.mjs';
+import { certificarT01 } from './certificar-t01.mjs';
+import { certificarT03 } from './certificar-t03.mjs';
 import { normalizarReferencias } from './normalizar-referencias.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -150,12 +152,14 @@ const globalSearch=mkSearch('b:verify:revision','verificaciones','a:revision',ve
   errors.map(d=>d.id),globalBlocks,['a:revision',...scopes.filter(s=>s.clase==='paquete'||s.clase==='propietario').map(s=>s.id)]);
 searches.push(globalSearch);
 searches.push(...certificarT02({manifest,elements,relations,refs,deps,diags,verifiedFiles,rootsOk,supported,scopes,caseDir,createSearch:mkSearch}));
+searches.push(...certificarT01({manifest,elements,relations,refs,deps,diags,verifiedFiles,rootsOk,supported,scopes,caseDir,createSearch:mkSearch}));
+searches.push(...certificarT03({elements,relations,refs,diags,verifiedFiles,scopes,caseDir,createSearch:mkSearch}));
 const usableElements=elements.filter(e=>e.metatipo!=='Package');
 const noContent=usableElements.length===0 && relations.length===0;
 const model={version_esquema:'1.0.0',procedencia:'extraccion',revision:{id:revisionId,manifiesto_sha256:hash(manifestBytes),
   perfil_lenguaje:manifest.perfil_lenguaje,ambito_declarado_completo:manifest.ambito_declarado_completo,archivos:manifest.archivos},
   herramientas:{analizador:'piloto-sysml-v2',version_analizador:'2026-08/0.62.0',jar_sha256:toolHash,
-    biblioteca_sha256:libraryHash,version_adaptador:'0.4.0'},
+    biblioteca_sha256:libraryHash,version_adaptador:'0.5.0'},
   importacion:{estado:noContent?'sin_contenido':globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,
     elementos_utilizables:noContent?[]:elements.map(e=>e.id)},
   ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:[]};

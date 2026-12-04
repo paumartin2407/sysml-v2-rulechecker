@@ -55,4 +55,20 @@ La batería ejecuta el piloto real y valida cada informe JSON:
 node motor/comprobar-t02.mjs <jar-piloto> <sysml.library>
 ```
 
-Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las demás reglas todavía requieren su implementación y aceptación completas.
+Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las reglas restantes requieren su implementación y aceptación completas.
+
+## T01 y T03: satisfacciones y objetivos de caso
+
+T01 evalúa cada requisito de la política con una relación explícita `satisfy` cuyos dos extremos escritos resuelven al requisito y a un `PartUsage`. Para concluir ausencia, el adaptador registra una búsqueda de satisfacciones por requisito en toda la revisión: archivos y dependencias declarados, ámbitos recorridos, relaciones candidatas y bloqueos. Una relación parcial o una referencia pendiente capaz de vincular el requisito impide concluir ausencia. Los errores atribuidos de forma directa a otra relación o construcción se aíslan cuando no pueden ocultar ese vínculo.
+
+T03 evalúa cada caso de la política. Un objetivo `verify` propio con requisito resuelto prueba presencia. La búsqueda de ausencia recorre las relaciones con el caso como propietario EMF y coteja cada posición fuente con los `verify` escritos dentro del rango del caso. La búsqueda registra archivo, ámbito, candidatos, diagnósticos y bloqueos; errores fuera del caso no bloquean su ausencia local. Los nombres de política ausentes o ambiguos se informan como `no_evaluable`; los elementos fuera de política, como `no_aplicable`.
+
+Los certificados son conservadores: el recuento léxico de `satisfy` y `verify` también puede contar palabras en comentarios o cadenas, y en ese caso produce `no_evaluable` si no coincide con las relaciones extraídas. El certificado global de T01 se limita a la organización e importaciones admitidas por el adaptador; T03 requiere rango fuente y propietario inequívocos. Los vínculos modelados no demuestran satisfacción física ni ejecución de pruebas. Los cambios se identifican con adaptador y motor 0.5.0; no requieren cambios de esquema ni del extractor.
+
+La batería ejecuta el piloto y valida cada informe:
+
+```powershell
+node motor/comprobar-t01-t03.mjs <jar-piloto> <sysml.library>
+```
+
+En el control de sintaxis el piloto puede dejar de extraer declaraciones posteriores al error. Un nombre de política que deja de aparecer se informa como `no_evaluable`, con los diagnósticos de error de la importación y un bloqueo de identificación; no se presupone que el elemento falte en el texto.

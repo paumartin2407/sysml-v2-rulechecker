@@ -1,3 +1,4 @@
+import { informarT01T03 } from './informar-t01-t03.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 
@@ -6,7 +7,7 @@ const model=JSON.parse(readFileSync(join(dir,'modelo-adaptado.json')));
 const profile=JSON.parse(readFileSync(join(dir,'perfil.json')));
 const stopped=model.importacion.estado==='sin_contenido';
 const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
-const supported=['E01','T02','P01','P02'];
+const supported=['E01','T01','T02','T03','P01','P02'];
 for(const rule of rules) if(!stopped && profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
 if(!stopped && profile.politicas.P02.length) throw new Error('P02 con política aún no implementada');
 const contexts=[], results=[], findings=[];
@@ -53,6 +54,7 @@ if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.fi
     evidence([],[],[ref.id],[search.id],related,{clase:ref.clase,texto_escrito:ref.texto_escrito},
       {estado:ref.estado,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),[search.id],related,blocks);
 }
+for(const rule of ['T01','T03']) if(!stopped && profile.reglas_activas[rule]) informarT01T03({rule,model,profile,elements,refs,relations,add,evidence});
 if(!stopped && profile.reglas_activas.T02){
   const policyNames=new Set(profile.politicas.T02);
   for(const [index,name] of profile.politicas.T02.entries()){
@@ -129,7 +131,7 @@ const notSelected=rules.filter(r=>!profile.reglas_activas[r]);
 const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:stopped?'detenida':'finalizada',
   revision_id:model.revision.id,manifiesto_sha256:model.revision.manifiesto_sha256,versiones:{analizador:'piloto-sysml-v2/2026-08/0.62.0',
     jar_sha256:model.herramientas.jar_sha256,biblioteca_sha256:model.herramientas.biblioteca_sha256,adaptador:model.herramientas.version_adaptador,
-    motor:'0.4.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
+    motor:'0.5.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
   reglas_no_seleccionadas:notSelected,hallazgos:findings,
   diagnosticos_entrada:model.diagnosticos.map(d=>({id:d.id,origen:d.origen,codigo:d.codigo,clase:d.clase,severidad:d.severidad,mensaje:d.mensaje,
     archivo:d.archivo,posicion:d.posicion,afectaciones_ids:d.afectaciones.map(x=>x.id)})),fallos:[],
