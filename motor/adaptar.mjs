@@ -1,3 +1,4 @@
+import {certificarE04} from './e04.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep, isAbsolute } from 'node:path';
@@ -132,6 +133,7 @@ const mkSearch=(id,forma,scope,files,dependencyIds,candidates,relevant,blocks,wa
   estado:blocks.length ? blocks.some(b=>b.causa==='archivo_ausente')?'incompleta':'indeterminada':'exhaustiva',
   metodo:'emf_identidad_y_manifest_0.1.0',archivos_consultados:files,dependencias_consultadas:dependencyIds,candidatos:candidates,
   diagnosticos_relevantes:relevant,pruebas:{archivos_verificados:files,dependencias_resueltas:dependencyIds.filter(id=>deps.find(d=>d.id===id)?.estado==='resuelta'),ambitos_recorridos:walked},bloqueos:blocks});
+searches.push(...certificarE04({raw,elements,diags,rootsOk,createSearch:mkSearch}));
 for (const owner of elements.filter(e=>e.metatipo==='PartDefinition')) {
   const localErrors=errors.filter(d=>d.archivo===owner.archivo && d.posicion && inRange(owner.posicion,d.posicion));
   const blocks=localErrors.map(d=>({causa:'diagnostico',id:d.id,detalle:'Error dentro de la definición'}));
@@ -155,7 +157,7 @@ const noContent=usableElements.length===0 && relations.length===0;
 const model={version_esquema:'1.0.0',procedencia:'extraccion',revision:{id:revisionId,manifiesto_sha256:hash(manifestBytes),
   perfil_lenguaje:manifest.perfil_lenguaje,ambito_declarado_completo:manifest.ambito_declarado_completo,archivos:manifest.archivos},
   herramientas:{analizador:'piloto-sysml-v2',version_analizador:'2026-08/0.62.0',jar_sha256:toolHash,
-    biblioteca_sha256:libraryHash,version_adaptador:'0.4.0'},
+    biblioteca_sha256:libraryHash,version_adaptador:'0.5.0'},
   importacion:{estado:noContent?'sin_contenido':globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,
     elementos_utilizables:noContent?[]:elements.map(e=>e.id)},
   ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:[]};
