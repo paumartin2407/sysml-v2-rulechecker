@@ -1,6 +1,6 @@
 # Frontera de ejecución local
 
-Este contrato fija la llamada que utilizará la aplicación y la respuesta que recibirá. La implementación actual de [`motor/`](../motor/) ofrece comandos separados de extracción e informe; el lanzador único descrito aquí es la interfaz que se conectará durante la integración. Los [ejemplos de solicitud y respuesta](ejemplos/) permiten desarrollar esa conexión antes de disponer del lanzador. La aplicación no debe interpretar texto de `stderr` como resultado de regla.
+Este contrato fija la llamada que utilizará la aplicación y la respuesta que recibirá. El lanzador [`motor/ejecutar.mjs`](../motor/ejecutar.mjs) valida la entrada, ejecuta el piloto y entrega ambos JSON en una sola invocación. Los [ejemplos de solicitud y respuesta](ejemplos/) documentan la conexión. La aplicación no debe interpretar texto de `stderr` como resultado de regla.
 
 ## Llamada
 
