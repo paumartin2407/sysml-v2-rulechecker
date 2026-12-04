@@ -1,6 +1,20 @@
 # Adaptador piloto y resultados del subconjunto acordado
 
-La línea de comandos carga con el piloto SysML v2 2026-08/0.62.0 los archivos declarados en `revision.json`, verifica sus huellas y las de la distribución fijada, y entrega `modelo-adaptado.json`, `informe.json` y `extraccion-piloto.json`. Compila `ExtractScope.java` con JDK 21 en un directorio temporal. Requiere Node.js y la biblioteca de 94 archivos fijada en el prototipo.
+El lanzador carga con el piloto SysML v2 2026-08/0.62.0 los archivos declarados en `revision.json`, verifica sus huellas y las de la distribución fijada, y entrega `modelo-adaptado.json`, `informe.json` y `extraccion-piloto.json`. Compila `ExtractScope.java` con JDK 21 en un directorio temporal. Requiere Node.js, JDK 21 y la biblioteca de 94 archivos fijada en el prototipo. Su entrada y respuesta se describen en el [contrato de invocación](../contratos/invocacion-local.md).
+
+```powershell
+node motor/ejecutar.mjs --solicitud contratos/ejemplos/solicitud-analisis.json --jar <jar-piloto> --biblioteca <sysml.library>
+```
+
+`stdout` contiene una sola respuesta JSON; los registros técnicos van a `stderr`. La salida se escribe primero en un directorio temporal y solo se publica en `salida_dir` cuando el modelo y el informe validan. El directorio de salida debe ser nuevo.
+
+Para verificar la llamada completa, la revisión parcial y los errores de entrada y motor con el piloto real:
+
+```powershell
+node motor/comprobar-lanzador.mjs <jar-piloto> <sysml.library>
+```
+
+Los comandos siguientes son las etapas internas que también pueden invocarse por separado para depuración:
 
 ```powershell
 node motor/adaptar.mjs motor/controles-e01-completa/base motor/controles-e01-completa/base/perfil.json <jar-piloto> <sysml.library> motor/salidas/base

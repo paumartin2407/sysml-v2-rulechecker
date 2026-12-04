@@ -4,10 +4,11 @@ import {resolve,join} from 'node:path';
 const dir=resolve(process.argv[2] ?? '');
 const model=JSON.parse(readFileSync(join(dir,'modelo-adaptado.json')));
 const profile=JSON.parse(readFileSync(join(dir,'perfil.json')));
+const stopped=model.importacion.estado==='sin_contenido';
 const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
 const supported=['E01','T02','P01','P02'];
-for(const rule of rules) if(profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
-if(profile.politicas.P02.length) throw new Error('P02 con política aún no implementada');
+for(const rule of rules) if(!stopped && profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
+if(!stopped && profile.politicas.P02.length) throw new Error('P02 con política aún no implementada');
 const contexts=[], results=[], findings=[];
 const elements=new Map(model.elementos.map(e=>[e.id,e]));
 const relations=new Map(model.relaciones.map(r=>[r.id,r]));
@@ -37,7 +38,7 @@ const add=(rule,source,sourceClass,state,reason,ev,searches=[],diagIds=[],blocks
     condiciones_aplicacion:`Regla ${rule} seleccionada y contexto incluido en su política`,evidencia:ev,
     archivo:source.archivo,posicion:source.posicion,defecto_origen_id:rule==='E01'&&state==='incumple'?source.id:null});
 };
-if(profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase))){
+if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase))){
   const search=model.busquedas.find(b=>b.forma==='resolucion_referencia'&&b.id===`b:resolver:${ref.id}`);
   if(!search) throw new Error(`Sin certificado E01 para ${ref.id}`);
   const found=(ref.estado==='resuelta_modelo'||ref.estado==='resuelta_biblioteca')&&search.estado==='exhaustiva';
@@ -51,7 +52,7 @@ if(profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['ex
     evidence([],[],[ref.id],[search.id],related,{clase:ref.clase,texto_escrito:ref.texto_escrito},
       {estado:ref.estado,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),[search.id],related,blocks);
 }
-if(profile.reglas_activas.T02) for(const name of profile.politicas.T02){
+if(!stopped && profile.reglas_activas.T02) for(const name of profile.politicas.T02){
   const matches=model.elementos.filter(e=>e.metatipo==='RequirementUsage'&&e.nombre_cualificado===name);
   if(matches.length!==1) throw new Error(`Política T02 sin requisito único: ${name}`);
   const req=matches[0];
@@ -69,7 +70,7 @@ if(profile.reglas_activas.T02) for(const name of profile.politicas.T02){
     {requisito_sujeto:name},{vinculos_resueltos_observados:linked.length}),searchIds,diagIds,
     state==='no_evaluable'?verify.bloqueos:[]);
 }
-if(profile.reglas_activas.P01) for(const policy of profile.politicas.P01){
+if(!stopped && profile.reglas_activas.P01) for(const policy of profile.politicas.P01){
   const matches=model.elementos.filter(e=>e.metatipo==='PartDefinition'&&e.nombre_cualificado===policy.definicion);
   if(matches.length!==1) throw new Error(`Política P01 sin definición única: ${policy.definicion}`);
   const owner=matches[0], search=attrSearch.get(`a:${owner.id.slice(2)}`);
@@ -83,7 +84,7 @@ if(profile.reglas_activas.P01) for(const policy of profile.politicas.P01){
     {atributos_requeridos:policy.atributos},{atributos_observados:observed.map(e=>e.nombre)}),[search.id],search.diagnosticos_relevantes,
     state==='no_evaluable'?search.bloqueos:[]);
 }
-if(profile.reglas_activas.P02) for(const owner of model.elementos.filter(e=>e.metatipo==='PartDefinition')){
+if(!stopped && profile.reglas_activas.P02) for(const owner of model.elementos.filter(e=>e.metatipo==='PartDefinition')){
   add('P02',owner,'elemento','no_aplicable',['sin_politica','La definición no está sujeta a P02'],
     evidence([owner.id],[],[],[],[],{componentes_sujetos:[]},{}));
 }
@@ -91,17 +92,18 @@ const states=['cumple','incumple','no_evaluable','no_aplicable'];
 const count=arr=>Object.fromEntries(states.map(s=>[s,arr.filter(r=>r.estado===s).length]));
 const now=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
 const notSelected=rules.filter(r=>!profile.reglas_activas[r]);
-const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:'finalizada',
+const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:stopped?'detenida':'finalizada',
   revision_id:model.revision.id,manifiesto_sha256:model.revision.manifiesto_sha256,versiones:{analizador:'piloto-sysml-v2/2026-08/0.62.0',
     jar_sha256:model.herramientas.jar_sha256,biblioteca_sha256:model.herramientas.biblioteca_sha256,adaptador:model.herramientas.version_adaptador,
     motor:'0.3.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
   reglas_no_seleccionadas:notSelected,hallazgos:findings,
   diagnosticos_entrada:model.diagnosticos.map(d=>({id:d.id,origen:d.origen,codigo:d.codigo,clase:d.clase,severidad:d.severidad,mensaje:d.mensaje,
     archivo:d.archivo,posicion:d.posicion,afectaciones_ids:d.afectaciones.map(x=>x.id)})),fallos:[],
-  cobertura:{estado:model.busquedas.some(b=>b.estado!=='exhaustiva')?'parcial':'completa',archivos:model.revision.archivos,
+  cobertura:{estado:stopped?'sin_contenido':model.busquedas.some(b=>b.estado!=='exhaustiva')?'parcial':'completa',archivos:model.revision.archivos,
     busquedas:model.busquedas.map(b=>({id:b.id,forma:b.forma,ambito_id:b.ambito_id,estado:b.estado,bloqueos:b.bloqueos})),
     fragmentos:model.fragmentos.map(f=>({archivo:f.archivo,posicion:f.posicion,clase:f.clase,descripcion:f.descripcion})),
-    limites:['Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio']},
+    limites:stopped?['El analizador no entregó elementos utilizables para evaluar reglas']:
+      ['Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio']},
   resumen:{estados:count(results),hallazgos:findings.length,fallos:0,reglas_no_seleccionadas:notSelected.length,
     por_regla:rules.map(regla=>({regla,estados:count(results.filter(r=>r.regla===regla))}))}};
 writeFileSync(join(dir,'informe.json'),JSON.stringify(report,null,2)+'\n');

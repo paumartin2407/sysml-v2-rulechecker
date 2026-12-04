@@ -1,7 +1,7 @@
 {
   "version_esquema": "1.0.0",
   "id_solicitud": "ejemplo-dron-01",
-  "revision_dir": "dron-completo",
-  "perfil": "perfil-informe.json",
+  "revision_dir": "../../motor/controles-e01-completa/base",
+  "perfil": "../../motor/controles-e01-completa/base/perfil.json",
   "salida_dir": "salidas/ejemplo-dron-01"
 }
