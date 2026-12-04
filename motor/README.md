@@ -55,7 +55,7 @@ La batería ejecuta el piloto real y valida cada informe JSON:
 node motor/comprobar-t02.mjs <jar-piloto> <sysml.library>
 ```
 
-Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las reglas restantes requieren su implementación y aceptación completas.
+Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las demás reglas se comprueban en las baterías descritas a continuación.
 
 ## T01 y T03: satisfacciones y objetivos de caso
 
@@ -110,3 +110,11 @@ node motor/comprobar-p01-p02.mjs <jar-piloto> <sysml.library>
 ```
 
 La batería ejecuta el lanzador real y valida modelo e informe. Incluye el dron, política ausente y ambigua, dependencia parcial, errores de tipo y sintaxis, y conexiones parciales o con extremos rotos. El certificado se limita a las formas de declaración reconocidas por el extractor y cotejadas con el texto fuente.
+
+## Comprobación conjunta de las diez reglas
+
+El control conjunto ejecuta el perfil completo con el dron de cuatro archivos, una revisión con dependencia ausente y otra con un error de tipo independiente. Comprueba los estados esperados, la conservación de resultados demostrables y la validez de los informes JSON.
+
+```powershell
+node motor/comprobar-diez-reglas.mjs <jar-piloto> <sysml.library>
+```
