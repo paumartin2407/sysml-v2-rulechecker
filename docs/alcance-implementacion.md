@@ -1,6 +1,6 @@
 # Alcance de la entrega del proyecto
 
-Este documento fija el alcance funcional y semántico que se implementará. Desarrolla [los requisitos](01-requisitos.md) y toma como punto de partida [la evidencia del prototipo](04-bateria-aceptacion-datos.md). Si hay una discrepancia, prevalecen los requisitos. Las tablas siguientes son decisiones de diseño para la entrega, **no resultados ya implementados**: la batería acredita datos extraídos de las diez reglas; E01 y T02 tienen ejecución y controles reales en el subconjunto acordado.
+Este documento fija el alcance funcional y semántico que se implementará. Desarrolla [los requisitos](01-requisitos.md) y toma como punto de partida [la evidencia del prototipo](04-bateria-aceptacion-datos.md). Si hay una discrepancia, prevalecen los requisitos. Las tablas siguientes son decisiones de diseño para la entrega: la batería acredita datos extraídos de las diez reglas; E01, E02, E03 y T02 tienen ejecución y controles reales en el subconjunto documentado.
 
 ## Producto que se entregará
 
@@ -38,6 +38,6 @@ Las categorías y cardinalidades de esta tabla son **políticas de revisión del
 
 ## Cobertura, aceptación y trabajo pendiente
 
-Los controles del dron de cuatro archivos y sus variantes en `prototipo/hito-reglas/` y `prototipo/evidencia-ambitos/` son el punto de partida de las pruebas. **No se aceptará una regla solo porque el analizador entregue sus datos.** Cada regla deberá emitir, con evidencia y motivo, `cumple`, `incumple` y `no_evaluable` en sus casos admitidos; también `no_aplicable` donde exista un contexto fuera de política. Los errores independientes deberán permitir los resultados que sigan demostrables. E01 y T02 disponen de [ejecución y controles reales](../motor/README.md) para su subconjunto acordado.
+Los controles del dron de cuatro archivos y sus variantes en `prototipo/hito-reglas/` y `prototipo/evidencia-ambitos/` son el punto de partida de las pruebas. **No se aceptará una regla solo porque el analizador entregue sus datos.** Cada regla deberá emitir, con evidencia y motivo, `cumple`, `incumple` y `no_evaluable` en sus casos admitidos; también `no_aplicable` donde exista un contexto fuera de política. Los errores independientes deberán permitir los resultados que sigan demostrables. E01, E02, E03 y T02 disponen de [ejecución y controles reales](../motor/README.md) para su subconjunto documentado.
 
 El manifiesto, el perfil y sus ejemplos se definen en [`contratos/`](../contratos/README.md). La representación del adaptador y la atribución de cobertura se definen en [`modelo-adaptado.md`](../contratos/modelo-adaptado.md), las diez fichas en el [catálogo versionado](../contratos/catalogo-reglas.md), la llamada local en [`invocacion-local.md`](../contratos/invocacion-local.md) y el informe en [`informe.md`](../contratos/informe.md). Durante la implementación habrá que acreditar especialmente la identidad de propietario de E04, la búsqueda exhaustiva de T01/T03/P02 y un `no_evaluable` de P01 que afecte realmente a su política de presencia. La evaluación funcional de las reglas restantes sigue pendiente.

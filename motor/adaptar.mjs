@@ -1,3 +1,4 @@
+import {certificarE04} from './e04.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep, isAbsolute } from 'node:path';
@@ -10,6 +11,8 @@ import { certificarT01 } from './certificar-t01.mjs';
 import { certificarT03 } from './certificar-t03.mjs';
 import { certificarP01P02 } from './certificar-p01-p02.mjs';
 import { normalizarReferencias } from './normalizar-referencias.mjs';
+import { normalizarConexiones } from './normalizar-conexiones.mjs';
+import { certificarExtremos } from './certificar-extremos.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const [caseDirArg, profileArg, jarArg, libraryArg, outputArg] = process.argv.slice(2);
@@ -53,7 +56,7 @@ const rawLine = stdout.split(/\r?\n/).find(s => s.startsWith('ADAPTER_JSON='));
 if (!rawLine) throw new Error('El piloto no entregó JSON');
 const raw = JSON.parse(rawLine.slice('ADAPTER_JSON='.length));
 if (raw.bibliotecas_cargadas !== 94) throw new Error('Biblioteca piloto incompleta');
-if (raw.relaciones.some(r=>!['verificacion','satisfaccion'].includes(r.tipo))) throw new Error('El vínculo está fuera del subconjunto de este ejecutable');
+if (raw.relaciones.some(r=>!['verificacion','satisfaccion','conexion'].includes(r.tipo))) throw new Error('El vínculo está fuera del subconjunto de este ejecutable');
 for (const f of present) if (!raw.archivos_fuente.some(x => x.archivo === f.ruta && x.sha256 === f.sha256)) throw new Error(`Archivo no cargado: ${f.ruta}`);
 const eid = id => id === null || id === undefined ? null : `e:${id}`;
 const rid = id => `r:${id}`;
@@ -74,7 +77,10 @@ const elements = raw.elementos.map(e => ({id:eid(e.id),metatipo:e.tipo,nombre:e.
   propietario_id:eid(e.dueno_id),ambito_id:scopeForOwner(e.dueno_id,e.archivo),archivo:e.archivo,posicion:pos(e.posicion),
   integridad:'completa',tipo_escrito_referencia_id:null}));
 const libraryFiles=new Set(libEntries.map(x=>resolve(library,x.archivo)));
-const {relations,refs}=normalizarReferencias({raw,caseDir,elements,scopeForOwner,libraryFiles});
+const rawE01={...raw,relaciones:raw.relaciones.filter(r=>r.tipo!=='conexion')};
+const {relations,refs}=normalizarReferencias({raw:rawE01,caseDir,elements,scopeForOwner,libraryFiles});
+const conexiones=normalizarConexiones({raw,caseDir,scopeForOwner});
+relations.push(...conexiones.relations); refs.push(...conexiones.refs);
 const deps=[],diags=[];
 for (const [i, imp] of raw.importaciones.entries()) {
   const depId=`dep:import:${i}`, refId=`ref:import:${i}`;
@@ -129,12 +135,15 @@ const supportedMembers=new Set(['Package','PartDefinition','AttributeDefinition'
 const supported=raw.importaciones.every(i=>i.tipo==='NamespaceImport' && !i.recursiva &&
   (i.destino_id || i.destino_archivo && libraryFiles.has(resolve(caseDir,i.destino_archivo)) ||
     raw.elementos.filter(e=>e.tipo==='Package'&&e.nombre_cualificado===i.destino&&e.archivo===i.destino_archivo).length===1)) &&
-  raw.miembros.every(m=>supportedMembers.has(m.tipo)) && raw.relaciones.every(r=>['verificacion','satisfaccion'].includes(r.tipo));
-const searches=certificarE01({raw,manifest,elements,relations,refs,deps,diags,verifiedFiles,rootsOk,libraryFiles,caseDir});
+  raw.miembros.every(m=>supportedMembers.has(m.tipo)) && raw.relaciones.every(r=>['verificacion','satisfaccion','conexion'].includes(r.tipo));
+const e01Refs=refs.filter(ref=>!conexiones.refs.includes(ref));
+const searches=certificarE01({raw:rawE01,manifest,elements,relations,refs:e01Refs,deps,diags,verifiedFiles,rootsOk,libraryFiles,caseDir});
 const mkSearch=(id,forma,scope,files,dependencyIds,candidates,relevant,blocks,walked) => ({id,forma,ambito_id:scope,
   estado:blocks.length ? blocks.some(b=>b.causa==='archivo_ausente')?'incompleta':'indeterminada':'exhaustiva',
   metodo:'emf_identidad_y_manifest_0.1.0',archivos_consultados:files,dependencias_consultadas:dependencyIds,candidatos:candidates,
   diagnosticos_relevantes:relevant,pruebas:{archivos_verificados:files,dependencias_resueltas:dependencyIds.filter(id=>deps.find(d=>d.id===id)?.estado==='resuelta'),ambitos_recorridos:walked},bloqueos:blocks});
+searches.push(...certificarE04({raw,elements,diags,rootsOk,createSearch:mkSearch}));
+searches.push(...certificarExtremos({relations,refs,elements,diags,createSearch:mkSearch}));
 searches.push(...certificarP01P02({elements,relations,refs,diags,verifiedFiles,scopes,caseDir,createSearch:mkSearch}));
 const globalBlocks=[];
 for (const f of manifest.archivos.filter(f=>f.estado==='ausente')) globalBlocks.push({causa:'archivo_ausente',id:fid(f.ruta),detalle:'Puede contener vínculos explícitos'});
@@ -151,13 +160,16 @@ searches.push(...certificarT01({manifest,elements,relations,refs,deps,diags,veri
 searches.push(...certificarT03({elements,relations,refs,diags,verifiedFiles,scopes,caseDir,createSearch:mkSearch}));
 const usableElements=elements.filter(e=>e.metatipo!=='Package');
 const noContent=usableElements.length===0 && relations.length===0;
+const fragments=diags.filter(d=>d.clase==='sintaxis'&&d.archivo&&
+  !relations.some(r=>r.archivo===d.archivo&&inRange(r.posicion,d.posicion)))
+  .map(d=>({archivo:d.archivo,posicion:d.posicion,clase:'no_interpretable',descripcion:d.mensaje,diagnostico_id:d.id}));
 const model={version_esquema:'1.0.0',procedencia:'extraccion',revision:{id:revisionId,manifiesto_sha256:hash(manifestBytes),
   perfil_lenguaje:manifest.perfil_lenguaje,ambito_declarado_completo:manifest.ambito_declarado_completo,archivos:manifest.archivos},
   herramientas:{analizador:'piloto-sysml-v2',version_analizador:'2026-08/0.62.0',jar_sha256:toolHash,
     biblioteca_sha256:libraryHash,version_adaptador:'0.5.0'},
   importacion:{estado:noContent?'sin_contenido':globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,
     elementos_utilizables:noContent?[]:elements.map(e=>e.id)},
-  ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:[]};
+  ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:fragments};
 mkdirSync(output,{recursive:true});
 for (const f of present) writeFileSync(join(output,f.ruta),readFileSync(join(caseDir,f.ruta)));
 writeFileSync(join(output,'revision.json'),manifestBytes);
