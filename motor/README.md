@@ -99,14 +99,14 @@ node motor/comprobar-e02-e03.mjs <jar-piloto> <sysml.library>
 
 La batería ejecuta el piloto en los cuatro archivos del dron y variantes con conexión sin extremos, categoría incorrecta, referencia no resuelta, sintaxis parcial, fragmento rechazado, dependencia ausente y error independiente. Valida el modelo y el informe de cada caso y prueba el lanzador completo en el caso base. Puede ejecutarse un caso aislado añadiendo su nombre como tercer argumento.
 
-## P01 y P02: trabajo de integración
+## P01 y P02: atributos propios y conexiones locales
 
-P01 busca atributos directos por identidad del propietario. La presencia se demuestra con los objetos observados; para ausencia se cotejan las declaraciones escritas y los objetos extraídos dentro de la definición. Un error sintáctico local o de atribución impide concluir ausencia; los errores de tipo atribuidos directamente no prueban ausencia de un atributo. Los nombres de política ausentes o ambiguos producen un contexto `no_evaluable`.
+P01 identifica la definición por nombre cualificado y busca atributos directos por identidad del propietario. La presencia se demuestra con los objetos observados; para ausencia se cotejan las declaraciones escritas y los objetos extraídos dentro de la definición. Un error capaz de ocultar un miembro bloquea la ausencia; los errores de tipo atribuidos directamente no prueban ausencia de un atributo. Los nombres de política ausentes o ambiguos producen un contexto no evaluable.
 
-P02 usa los certificados locales de `certificar-p01-p02.mjs` y el evaluador `informar-p01-p02.mjs`. La versión actual de este worktree todavía no extrae conexiones: si el texto contiene una conexión, la discrepancia con el inventario impide declarar ausencia. El positivo y el cierre en modelos con conexiones requieren integrar primero la extracción y normalización de E02/E03. No se declaran aceptadas las reglas P01/P02 hasta completar la batería con esa extracción.
+P02 identifica componentes directos únicos y cuenta conexiones binarias explícitas propias con ambos extremos resueltos a componentes directos. El certificado local coteja las conexiones escritas y los objetos extraídos, conserva los candidatos y bloquea la ausencia si una conexión es parcial o un extremo no se resuelve. Un vínculo observado puede probar presencia aunque otra conexión esté rota. Las comprobaciones son locales: no se propagan a instancias ni incluyen herencia.
 
 ```powershell
 node motor/comprobar-p01-p02.mjs <jar-piloto> <sysml.library>
 ```
 
-La batería ejecuta el lanzador real y valida modelo e informe. Sus comprobaciones P02 actuales esperan el bloqueo por extracción pendiente; deberán cambiarse a los resultados esperados de motor, control y batería después de integrar dicha extracción.
+La batería ejecuta el lanzador real y valida modelo e informe. Incluye el dron, política ausente y ambigua, dependencia parcial, errores de tipo y sintaxis, y conexiones parciales o con extremos rotos. El certificado se limita a las formas de declaración reconocidas por el extractor y cotejadas con el texto fuente.

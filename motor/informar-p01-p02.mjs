@@ -6,7 +6,8 @@
     if(matches.length!==1) {
       const source={id:`politica:${rule}:${index}`,clase:'politica',nombre:policy.definicion,nombre_cualificado:policy.definicion,archivo:null,posicion:null};
       const detail=`La política ${rule} identifica ${matches.length} definiciones: ${policy.definicion}`;
-      add(rule,source,'politica','no_evaluable',[matches.length?'definicion_politica_ambigua':'definicion_politica_ausente',detail],evidence(matches.map(e=>e.id),[],[],[],[],policy,{candidatos:matches.map(e=>e.id)}),[],[],[{causa:'atribucion_indeterminada',id:null,detalle:detail}]); continue;
+      const diagnostics=model.diagnosticos.filter(d=>d.origen==='analizador'&&d.severidad==='error').map(d=>d.id);
+      add(rule,source,'politica','no_evaluable',[matches.length?'definicion_politica_ambigua':'definicion_politica_ausente',detail],evidence(matches.map(e=>e.id),[],[],[],diagnostics,policy,{candidatos:matches.map(e=>e.id)}),[],diagnostics,[{causa:'atribucion_indeterminada',id:null,detalle:detail},...diagnostics.map(id=>({causa:'diagnostico',id,detalle:'Error que puede afectar a la identificación'}))]); continue;
     }
     const owner=matches[0], form=rule==='P01'?'atributos_propios':'conexiones';
     const search=model.busquedas.find(b=>b.id===`b:${form}:${owner.id}`);
