@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-export function evaluarE05({model,add,evidence,dir}) {
+export function evaluarE05({model,add,evidence,dir,check}) {
   const refs=model.referencias.filter(r=>r.clase==='tipo_escrito');
-  for(const ref of refs){
+  for(const ref of refs) check('E05',ref,'referencia',()=>{
     const search=model.busquedas.find(b=>b.id===`b:resolver:${ref.id}`&&b.forma==='resolucion_referencia');
     if(!search) throw new Error(`Sin certificado E05 para ${ref.id}`);
     const found=['resuelta_modelo','resuelta_biblioteca'].includes(ref.estado)&&search.estado==='exhaustiva';
@@ -16,12 +16,12 @@ export function evaluarE05({model,add,evidence,dir}) {
       {texto_escrito:ref.texto_escrito},{estado:ref.estado,destino_id:ref.destino_id,destino_biblioteca:ref.destino_biblioteca,
       metatipo_destino:target?.metatipo??null,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),
       [search.id],ref.diagnosticos_ids,state==='no_evaluable'?search.bloqueos:[]);
-  }
-  for(const owner of model.elementos.filter(e=>['PartUsage','AttributeUsage'].includes(e.metatipo)&&!refs.some(r=>r.origen_id===e.id))){
+  });
+  for(const owner of model.elementos.filter(e=>['PartUsage','AttributeUsage'].includes(e.metatipo)&&!refs.some(r=>r.origen_id===e.id))) check('E05',owner,'elemento',()=>{
     const source=owner.posicion&&owner.archivo?readFileSync(join(dir,owner.archivo),'utf8').slice(owner.posicion.desplazamiento,owner.posicion.desplazamiento+owner.posicion.longitud):null;
     const header=source?.split(/[;{]/u)[0];
     const uncertain=header==null||/(^|[^:]):(?!:)/u.test(header);
     const block={causa:'atribucion_indeterminada',id:owner.id,detalle:'No se pudo determinar el tipo escrito a partir de FeatureTyping y la fuente'};
     add('E05',owner,'elemento',uncertain?'no_evaluable':'no_aplicable',uncertain?['tipo_indeterminado',block.detalle]:['sin_tipo_escrito','El uso no contiene un tipo escrito admitido'],evidence([owner.id]),[],[],uncertain?[block]:[]);
-  }
+  });
 }

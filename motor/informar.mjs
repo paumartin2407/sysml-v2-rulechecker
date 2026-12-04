@@ -13,7 +13,7 @@ const stopped=model.importacion.estado==='sin_contenido';
 const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
 const supported=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
 for(const rule of rules) if(!stopped && profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
-const contexts=[], results=[], findings=[];
+const contexts=[], results=[], findings=[], failures=[];
 const elements=new Map(model.elementos.map(e=>[e.id,e]));
 const relations=new Map(model.relaciones.map(r=>[r.id,r]));
 const refs=new Map(model.referencias.map(r=>[r.id,r]));
@@ -43,7 +43,26 @@ const add=(rule,source,sourceClass,state,reason,ev,searches=[],diagIds=[],blocks
     condiciones_aplicacion:`Regla ${rule} seleccionada y contexto incluido en su política`,evidencia:ev,
     archivo:source.archivo,posicion:source.posicion,defecto_origen_id:['E01','E05'].includes(rule)&&state==='incumple'?source.id:null});
 };
-if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase)&&relations.get(r.origen_id)?.clase!=='conexion')){
+// Una excepción afecta solo a la comprobación identificada; los resultados previos de ella se revierten.
+const check=(rule,source,sourceClass,evaluate)=>{
+  const resultCount=results.length, findingCount=findings.length;
+  try { evaluate(); }
+  catch(error){
+    results.length=resultCount;
+    findings.length=findingCount;
+    const contextId=context(source,sourceClass);
+    failures.push({id:`fallo:${rule}:${source.id}`,etapa:'motor',regla:rule,contexto_id:contextId,
+      codigo:'EVALUACION_INTERRUMPIDA',mensaje:`La comprobación se interrumpió: ${error?.message??String(error)}`});
+  }
+};
+const runRule=(rule,evaluate)=>{
+  try { evaluate(); }
+  catch(error){
+    failures.push({id:`fallo:${rule}:sin_contexto`,etapa:'motor',regla:rule,contexto_id:null,
+      codigo:'EVALUACION_INTERRUMPIDA',mensaje:`La regla se interrumpió sin contexto atribuible: ${error?.message??String(error)}`});
+  }
+};
+if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase)&&relations.get(r.origen_id)?.clase!=='conexion')) check('E01',ref,'referencia',()=>{
   const search=model.busquedas.find(b=>b.forma==='resolucion_referencia'&&b.id===`b:resolver:${ref.id}`);
   if(!search) throw new Error(`Sin certificado E01 para ${ref.id}`);
   const found=(ref.estado==='resuelta_modelo'||ref.estado==='resuelta_biblioteca')&&search.estado==='exhaustiva';
@@ -56,10 +75,10 @@ if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.fi
   add('E01',ref,'referencia',found?'cumple':bad?'incumple':'no_evaluable',why,
     evidence([],[],[ref.id],[search.id],related,{clase:ref.clase,texto_escrito:ref.texto_escrito},
       {estado:ref.estado,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),[search.id],related,blocks);
-}
-if(!stopped && profile.reglas_activas.E04) evaluarE04({model,add,evidence});
-if(!stopped && profile.reglas_activas.E05) evaluarE05({model,add,evidence,dir});
-for(const rule of ['T01','T03']) if(!stopped && profile.reglas_activas[rule]) informarT01T03({rule,model,profile,elements,refs,relations,add,evidence});
+});
+if(!stopped && profile.reglas_activas.E04) evaluarE04({model,add,evidence,check});
+if(!stopped && profile.reglas_activas.E05) evaluarE05({model,add,evidence,dir,check});
+for(const rule of ['T01','T03']) if(!stopped && profile.reglas_activas[rule]) informarT01T03({rule,model,profile,elements,refs,relations,add,evidence,check});
 if(!stopped) for(const relation of model.relaciones){
   const spec=rolesPorClase[relation.clase]; if(!spec)continue;
   const roleNames=Object.keys(spec), roleData=roleNames.map(role=>{
@@ -70,31 +89,33 @@ if(!stopped) for(const relation of model.relaciones){
   const search=model.busquedas.find(b=>b.id===`b:e02:${relation.id}`);
   const localDiagIds=model.diagnosticos.filter(d=>d.archivo===relation.archivo&&d.posicion&&relation.posicion&&
     d.posicion.desplazamiento>=relation.posicion.desplazamiento&&d.posicion.desplazamiento<=relation.posicion.desplazamiento+relation.posicion.longitud).map(d=>d.id);
-  if(profile.reglas_activas.E02){
+  if(profile.reglas_activas.E02) check('E02',relation,'relacion',()=>{
     if(!search)throw new Error(`Sin certificado E02 para ${relation.id}`);
     const missing=roleData.filter(x=>!x.presente),state=search.estado!=='exhaustiva'?'no_evaluable':missing.length?'incumple':'cumple';
     const reason=state==='cumple'?null:state==='incumple'?['extremo_ausente','Falta un rol obligatorio de la relación']:
       ['relacion_parcial','No se puede determinar la integridad de la relación'];
     add('E02',relation,'relacion',state,reason,evidence(roleData.map(x=>x.destino_id).filter(Boolean),[relation.id],roleData.map(x=>x.referencia_id).filter(Boolean),[search.id],localDiagIds,{},
       {integridad:relation.integridad,roles:roleData}),[search.id],search.diagnosticos_relevantes,state==='no_evaluable'?search.bloqueos:[]);
-  }
+  });
   let relationContextUsed=false;
   if(profile.reglas_activas.E03) for(const role of roleData){
-    const check=model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${role.rol}`);
-    if(!check)throw new Error(`Sin certificado E03 para ${relation.id}/${role.rol}`);
-    const state=!role.presente&&search.estado==='exhaustiva'?'no_aplicable':check.estado!=='exhaustiva'?'no_evaluable':role.metatipo===spec[role.rol]?'cumple':'incumple';
-    const reason=state==='cumple'?null:state==='incumple'?['categoria_incorrecta','El metatipo semántico del extremo no coincide con la categoría permitida']:
-      state==='no_aplicable'?['extremo_ausente','No hay extremo al que aplicar la tabla de categorías']:
-      ['extremo_indeterminado','No se puede acreditar el destino y su categoría'];
     const roleRef=refs.get(role.referencia_id),source=roleRef??relation;
     if(!roleRef&&relationContextUsed)continue;
     if(!roleRef)relationContextUsed=true;
-    const groupedSearches=!roleRef&&role.rol!=='caso_verificacion'?roleData.filter(x=>!x.referencia_id&&x.rol!=='caso_verificacion').map(x=>model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${x.rol}`)).filter(Boolean):[check];
+    check('E03',source,roleRef?'referencia':'relacion',()=>{
+    const certificate=model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${role.rol}`);
+    if(!certificate)throw new Error(`Sin certificado E03 para ${relation.id}/${role.rol}`);
+    const state=!role.presente&&search.estado==='exhaustiva'?'no_aplicable':certificate.estado!=='exhaustiva'?'no_evaluable':role.metatipo===spec[role.rol]?'cumple':'incumple';
+    const reason=state==='cumple'?null:state==='incumple'?['categoria_incorrecta','El metatipo semántico del extremo no coincide con la categoría permitida']:
+      state==='no_aplicable'?['extremo_ausente','No hay extremo al que aplicar la tabla de categorías']:
+      ['extremo_indeterminado','No se puede acreditar el destino y su categoría'];
+    const groupedSearches=!roleRef&&role.rol!=='caso_verificacion'?roleData.filter(x=>!x.referencia_id&&x.rol!=='caso_verificacion').map(x=>model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${x.rol}`)).filter(Boolean):[certificate];
     const groupedIds=groupedSearches.map(x=>x.id),groupedDiags=[...new Set(groupedSearches.flatMap(x=>x.diagnosticos_relevantes))];
     const groupedBlocks=groupedSearches.flatMap(x=>x.bloqueos);
     add('E03',source,roleRef?'referencia':'relacion',state,reason,evidence(role.destino_id?[role.destino_id]:[],[relation.id],role.referencia_id?[role.referencia_id]:[],groupedIds,localDiagIds,{},
       {rol:role.rol,metatipo_permitido:spec[role.rol],metatipo_observado:role.metatipo,
        roles_sin_referencia:roleRef?[]:roleData.filter(x=>!x.referencia_id&&x.rol!=='caso_verificacion').map(x=>x.rol)}),groupedIds,groupedDiags,state==='no_evaluable'?groupedBlocks:[],`:${role.rol}`);
+    });
   }
 }
 if(!stopped && profile.reglas_activas.T02){
@@ -113,7 +134,9 @@ if(!stopped && profile.reglas_activas.T02){
         [{causa:'atribucion_indeterminada',id:null,detalle:detail}]);
       continue;
     }
-    const req=matches[0],search=verifyByRequirement.get(req.id);
+    const req=matches[0];
+    check('T02',req,'elemento',()=>{
+    const search=verifyByRequirement.get(req.id);
     if(!search) throw new Error(`Sin certificado T02 para ${req.id}`);
     const linked=model.relaciones.filter(r=>{
       if(r.clase!=='verificacion'||r.integridad!=='completa') return false;
@@ -142,30 +165,31 @@ if(!stopped && profile.reglas_activas.T02){
         {requisito_sujeto:name},{vinculos_resueltos_observados:linked.length,
           extremos_resueltos:linked.flatMap(r=>r.extremos.map(end=>({relacion_id:r.id,rol:end.rol,destino_id:end.destino_id,referencia_id:end.referencia_id}))),
           candidatos_examinados:search.candidatos}),searchIds,diagIds,state==='no_evaluable'?search.bloqueos:[]);
+    });
   }
   for(const req of model.elementos.filter(e=>e.metatipo==='RequirementUsage'&&!policyNames.has(e.nombre_cualificado))){
-    add('T02',req,'elemento','no_aplicable',['fuera_politica','El requisito no figura en la política T02'],
-      evidence([req.id],[],[],[],[],{requisitos_sujetos:profile.politicas.T02},{}));
+    check('T02',req,'elemento',()=>add('T02',req,'elemento','no_aplicable',['fuera_politica','El requisito no figura en la política T02'],
+      evidence([req.id],[],[],[],[],{requisitos_sujetos:profile.politicas.T02},{})));
   }
 }
-for(const rule of ['P01','P02']) if(!stopped && profile.reglas_activas[rule]) informarP01P02({rule,model,profile,add,evidence});
+for(const rule of ['P01','P02']) if(!stopped && profile.reglas_activas[rule]) runRule(rule,()=>informarP01P02({rule,model,profile,add,evidence}));
 const states=['cumple','incumple','no_evaluable','no_aplicable'];
 const count=arr=>Object.fromEntries(states.map(s=>[s,arr.filter(r=>r.estado===s).length]));
 const now=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
 const notSelected=rules.filter(r=>!profile.reglas_activas[r]);
-const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:stopped?'detenida':'finalizada',
+const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:stopped?'detenida':failures.length?'fallida':'finalizada',
   revision_id:model.revision.id,manifiesto_sha256:model.revision.manifiesto_sha256,versiones:{analizador:'piloto-sysml-v2/2026-08/0.62.0',
     jar_sha256:model.herramientas.jar_sha256,biblioteca_sha256:model.herramientas.biblioteca_sha256,adaptador:model.herramientas.version_adaptador,
     motor:'0.5.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
   reglas_no_seleccionadas:notSelected,hallazgos:findings,
   diagnosticos_entrada:model.diagnosticos.map(d=>({id:d.id,origen:d.origen,codigo:d.codigo,clase:d.clase,severidad:d.severidad,mensaje:d.mensaje,
-    archivo:d.archivo,posicion:d.posicion,afectaciones_ids:d.afectaciones.map(x=>x.id)})),fallos:[],
+    archivo:d.archivo,posicion:d.posicion,afectaciones_ids:d.afectaciones.map(x=>x.id)})),fallos:failures,
   cobertura:{estado:stopped?'sin_contenido':model.busquedas.some(b=>b.estado!=='exhaustiva')?'parcial':'completa',archivos:model.revision.archivos,
     busquedas:model.busquedas.map(b=>({id:b.id,forma:b.forma,ambito_id:b.ambito_id,estado:b.estado,bloqueos:b.bloqueos})),
     fragmentos:model.fragmentos.map(f=>({archivo:f.archivo,posicion:f.posicion,clase:f.clase,descripcion:f.descripcion})),
     limites:stopped?['El analizador no entregó elementos utilizables para evaluar reglas']:
       ['Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio']},
-  resumen:{estados:count(results),hallazgos:findings.length,fallos:0,reglas_no_seleccionadas:notSelected.length,
+  resumen:{estados:count(results),hallazgos:findings.length,fallos:failures.length,reglas_no_seleccionadas:notSelected.length,
     por_regla:rules.map(regla=>({regla,estados:count(results.filter(r=>r.regla===regla))}))}};
 writeFileSync(join(dir,'informe.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({resultados:results.map(r=>[r.regla,r.estado]),hallazgos:findings.length}));

@@ -18,16 +18,16 @@ export function certificarE04({raw,elements,diags,rootsOk,createSearch}) {
       relevant.map(d=>d.id),blocks,[scope]);
   });
 }
-export function evaluarE04({model,add,evidence}) {
+export function evaluarE04({model,add,evidence,check}) {
   const elements=new Map(model.elementos.map(e=>[e.id,e]));
-  for(const item of model.elementos){
+  for(const item of model.elementos) check('E04',item,'elemento',()=>{
     const owner=elements.get(item.propietario_id);
     if(!owner && ['PartDefinition','PartUsage','AttributeUsage','ConnectionUsage','RequirementUsage','VerificationCaseUsage'].includes(item.metatipo)){
       const block={causa:'atribucion_indeterminada',id:item.id,detalle:'No se identifica el propietario de la declaración'};
-      add('E04',item,'elemento','no_evaluable',['propietario_indeterminado',block.detalle],evidence([item.id]),[],[],[block]); continue;
+      add('E04',item,'elemento','no_evaluable',['propietario_indeterminado',block.detalle],evidence([item.id]),[],[],[block]); return;
     }
     if(!owner||!allowed[owner.metatipo]?.has(item.metatipo)||item.nombre===null){
-      add('E04',item,'elemento','no_aplicable',['fuera_politica','La declaración queda fuera de la política de unicidad'],evidence([item.id])); continue;
+      add('E04',item,'elemento','no_aplicable',['fuera_politica','La declaración queda fuera de la política de unicidad'],evidence([item.id])); return;
     }
     const search=model.busquedas.find(b=>b.id===`b:directas:${owner.id}`);
     if(!search)throw new Error(`Sin certificado E04 para ${owner.id}`);
@@ -41,5 +41,5 @@ export function evaluarE04({model,add,evidence}) {
       {propietario_id:owner.id,categoria:item.metatipo,nombre:item.nombre},
       {declaraciones:duplicates.map(e=>({id:e.id,archivo:e.archivo,posicion:e.posicion}))}),searchIds,diagnosticIds,
       state==='no_evaluable'?search.bloqueos:[]);
-  }
+  });
 }

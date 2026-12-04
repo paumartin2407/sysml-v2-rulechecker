@@ -1,15 +1,17 @@
-﻿export function informarT01T03({rule,model,profile,elements,refs,relations,add,evidence}) {
+export function informarT01T03({rule,model,profile,elements,refs,relations,add,evidence,check}) {
   const isT01=rule==='T01', type=isT01?'RequirementUsage':'VerificationCaseUsage';
   const names=profile.politicas[rule], included=new Set(names);
   for(const [index,name] of names.entries()){
     const matches=model.elementos.filter(e=>e.metatipo===type&&e.nombre_cualificado===name);
+    const source=matches.length===1?matches[0]:{id:`politica:${rule}:${index}`,clase:'politica',nombre:name,nombre_cualificado:name,archivo:null,posicion:null};
+    check(rule,source,matches.length===1?'elemento':'politica',()=>{
     if(matches.length!==1){
       const detail=`La política ${rule} identifica ${matches.length} elementos: ${name}`;
       const relevant=matches.length===0?model.diagnosticos.filter(d=>d.severidad==='error').map(d=>d.id):[];
-      add(rule,{id:`politica:${rule}:${index}`,clase:'politica',nombre:name,nombre_cualificado:name,archivo:null,posicion:null},'politica','no_evaluable',
+      add(rule,source,'politica','no_evaluable',
         [matches.length?'politica_ambigua':'politica_ausente',detail],evidence(matches.map(e=>e.id),[],[],[],relevant,{sujeto:name},{candidatos:matches.map(e=>e.id)}),[],relevant,
         [{causa:'atribucion_indeterminada',id:null,detalle:detail}]);
-      continue;
+      return;
     }
     const owner=matches[0];
     const search=model.busquedas.find(b=>b.id===(isT01?`b:satisfy:req:${owner.id}`:`b:verify:caso:${owner.id}`));
@@ -34,7 +36,8 @@
     add(rule,owner,'elemento',state,reason,evidence(elemIds,observed.map(r=>r.id),refsIds,searches,diagnostics,{sujeto:name},
       {vinculos_resueltos_observados:linked.length,extremos_observados:observed.flatMap(r=>r.extremos.map(e=>({relacion_id:r.id,...e,metatipo:elements.get(e.destino_id)?.metatipo??null}))),candidatos_examinados:search.candidatos}),
       searches,diagnostics,state==='no_evaluable'?search.bloqueos:[]);
+    });
   }
   for(const item of model.elementos.filter(e=>e.metatipo===type&&!included.has(e.nombre_cualificado)))
-    add(rule,item,'elemento','no_aplicable',['fuera_politica',`El elemento no figura en la política ${rule}`],evidence([item.id],[],[],[],[],{sujetos:names},{}));
+    check(rule,item,'elemento',()=>add(rule,item,'elemento','no_aplicable',['fuera_politica',`El elemento no figura en la política ${rule}`],evidence([item.id],[],[],[],[],{sujetos:names},{})));
 }
