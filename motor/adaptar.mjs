@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { certificarE01 } from './certificar-e01.mjs';
+import { certificarT02 } from './certificar-t02.mjs';
 import { normalizarReferencias } from './normalizar-referencias.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -105,7 +106,12 @@ for (const [i,d] of raw.diagnosticos.entries()) {
   const pending=refs.filter(ref=>ref.archivo===d.archivo && !['resuelta_modelo','resuelta_biblioteca'].includes(ref.estado) &&
     inRange(ref.posicion,position) && ref.texto_escrito===source);
   const direct=d.codigo?.endsWith('.Linking') && pending.length===1;
+  const containingElements=elements.filter(e=>e.archivo===d.archivo&&inRange(e.posicion,position))
+    .sort((a,b)=>a.posicion.longitud-b.posicion.longitud);
+  const localValidation=d.codigo?.startsWith('validate')&&containingElements.length>0&&
+    (containingElements.length===1||containingElements[0].posicion.longitud<containingElements[1].posicion.longitud);
   const affects=direct ? [{clase:'referencia',id:pending[0].id,certeza:'directa',metodo:'rango_fuente'}] :
+    localValidation ? [{clase:'elemento',id:containingElements[0].id,certeza:'directa',metodo:'rango_fuente'}] :
     containing.length===1 ? [{clase:'relacion',id:containing[0].id,certeza:'posible',metodo:'rango_fuente'}] :
     [{clase:'ambito',id:fid(d.archivo),certeza:'posible',metodo:'indeterminada'}];
   diags.push({id,origen:'analizador',codigo:d.codigo,clase:d.codigo?.endsWith('.Linking')?'enlace':d.codigo?.endsWith('.Syntax')?'sintaxis':'otro',
@@ -143,12 +149,13 @@ for (const ref of refs.filter(r=>!['resuelta_modelo','resuelta_biblioteca'].incl
 const globalSearch=mkSearch('b:verify:revision','verificaciones','a:revision',verifiedFiles,deps.map(d=>d.id),relations.filter(r=>r.clase==='verificacion').map(r=>r.id),
   errors.map(d=>d.id),globalBlocks,['a:revision',...scopes.filter(s=>s.clase==='paquete'||s.clase==='propietario').map(s=>s.id)]);
 searches.push(globalSearch);
+searches.push(...certificarT02({manifest,elements,relations,refs,deps,diags,verifiedFiles,rootsOk,supported,scopes,caseDir,createSearch:mkSearch}));
 const usableElements=elements.filter(e=>e.metatipo!=='Package');
 const noContent=usableElements.length===0 && relations.length===0;
 const model={version_esquema:'1.0.0',procedencia:'extraccion',revision:{id:revisionId,manifiesto_sha256:hash(manifestBytes),
   perfil_lenguaje:manifest.perfil_lenguaje,ambito_declarado_completo:manifest.ambito_declarado_completo,archivos:manifest.archivos},
   herramientas:{analizador:'piloto-sysml-v2',version_analizador:'2026-08/0.62.0',jar_sha256:toolHash,
-    biblioteca_sha256:libraryHash,version_adaptador:'0.3.0'},
+    biblioteca_sha256:libraryHash,version_adaptador:'0.4.0'},
   importacion:{estado:noContent?'sin_contenido':globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,
     elementos_utilizables:noContent?[]:elements.map(e=>e.id)},
   ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:[]};

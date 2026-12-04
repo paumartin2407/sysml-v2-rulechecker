@@ -15,10 +15,11 @@ const relations=new Map(model.relaciones.map(r=>[r.id,r]));
 const refs=new Map(model.referencias.map(r=>[r.id,r]));
 const diagnostics=new Map(model.diagnosticos.map(d=>[d.id,d]));
 const attrSearch=new Map(model.busquedas.filter(b=>b.forma==='atributos_propios').map(b=>[b.ambito_id,b]));
-const verify=model.busquedas.find(b=>b.forma==='verificaciones');
+const verifyByRequirement=new Map(model.elementos.filter(e=>e.metatipo==='RequirementUsage').map(e=>
+  [e.id,model.busquedas.find(b=>b.id===`b:verify:req:${e.id}`)]));
 const context=(source,clase)=>{
   const id=`c:${source.id}`;
-  if(!contexts.some(c=>c.id===id)) contexts.push({id,clase,id_local:source.id,id_persistente:null,
+  if(!contexts.some(c=>c.id===id)) contexts.push({id,clase,id_local:clase==='politica'?null:source.id,id_persistente:null,
     tipo:source.metatipo ?? source.clase,nombre:source.nombre ?? null,nombre_cualificado:source.nombre_cualificado ?? null,
     archivo:source.archivo,posicion:source.posicion,relaciones_ids:clase==='elemento' ? model.relaciones.filter(r=>r.extremos.some(x=>x.destino_id===source.id)).map(r=>r.id):[]});
   return id;
@@ -52,23 +53,56 @@ if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.fi
     evidence([],[],[ref.id],[search.id],related,{clase:ref.clase,texto_escrito:ref.texto_escrito},
       {estado:ref.estado,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),[search.id],related,blocks);
 }
-if(!stopped && profile.reglas_activas.T02) for(const name of profile.politicas.T02){
-  const matches=model.elementos.filter(e=>e.metatipo==='RequirementUsage'&&e.nombre_cualificado===name);
-  if(matches.length!==1) throw new Error(`Política T02 sin requisito único: ${name}`);
-  const req=matches[0];
-  const linked=model.relaciones.filter(r=>r.clase==='verificacion'&&r.integridad==='completa'&&r.extremos.some(x=>x.rol==='requisito'&&x.destino_id===req.id)
-    &&r.extremos.some(x=>x.rol==='caso_verificacion'&&elements.get(x.destino_id)?.metatipo==='VerificationCaseUsage'));
-  const relatedRefs=linked.flatMap(r=>r.extremos.map(x=>x.referencia_id).filter(Boolean));
-  const relatedElements=[req.id,...linked.flatMap(r=>r.extremos.filter(x=>x.rol==='caso_verificacion').map(x=>x.destino_id))];
-  const state=linked.length?'cumple':verify.estado==='exhaustiva'?'incumple':'no_evaluable';
-  const why=state==='cumple'?null:state==='incumple'?['sin_verificacion_explicita','No se encontró una verificación explícita en el ámbito certificado']:
-    [verify.estado==='incompleta'?'archivo_esperado_ausente':'vinculo_indeterminado',
-    verify.estado==='incompleta'?'Falta un archivo que podría contener el vínculo':'Un error de enlace puede afectar al vínculo'];
-  const searchIds=linked.length?[]:[verify.id];
-  const diagIds=linked.length?[]:verify.diagnosticos_relevantes;
-  add('T02',req,'elemento',state,why,evidence(relatedElements,linked.map(r=>r.id),relatedRefs,searchIds,diagIds,
-    {requisito_sujeto:name},{vinculos_resueltos_observados:linked.length}),searchIds,diagIds,
-    state==='no_evaluable'?verify.bloqueos:[]);
+if(!stopped && profile.reglas_activas.T02){
+  const policyNames=new Set(profile.politicas.T02);
+  for(const [index,name] of profile.politicas.T02.entries()){
+    const matches=model.elementos.filter(e=>e.metatipo==='RequirementUsage'&&e.nombre_cualificado===name);
+    if(matches.length!==1){
+      const source={id:`politica:T02:${index}`,clase:'politica',nombre:name,nombre_cualificado:name,archivo:null,posicion:null};
+      const absent=matches.length===0;
+      const detail=absent?`La política T02 no identifica un requisito: ${name}`:
+        `La política T02 identifica ${matches.length} requisitos: ${name}`;
+      add('T02',source,'politica','no_evaluable',
+        [absent?'requisito_politica_ausente':'requisito_politica_ambiguo',detail],
+        evidence(matches.map(e=>e.id),[],[],[],[],{requisito_sujeto:name},
+          {candidatos_requisito:matches.map(e=>e.id)}),[],[],
+        [{causa:'atribucion_indeterminada',id:null,detalle:detail}]);
+      continue;
+    }
+    const req=matches[0],search=verifyByRequirement.get(req.id);
+    if(!search) throw new Error(`Sin certificado T02 para ${req.id}`);
+    const linked=model.relaciones.filter(r=>{
+      if(r.clase!=='verificacion'||r.integridad!=='completa') return false;
+      const reqEnd=r.extremos.find(end=>end.rol==='requisito');
+      const caseEnd=r.extremos.find(end=>end.rol==='caso_verificacion');
+      const ref=refs.get(reqEnd?.referencia_id);
+      return reqEnd?.destino_id===req.id&&ref?.estado==='resuelta_modelo'&&ref.destino_id===req.id&&
+        ref.texto_escrito!==null&&r.posicion!==null&&
+        elements.get(caseEnd?.destino_id)?.metatipo==='VerificationCaseUsage';
+    });
+    const state=linked.length?'cumple':search.estado==='exhaustiva'?'incumple':'no_evaluable';
+    const candidateRelations=state==='no_evaluable'?search.candidatos.map(id=>relations.get(id)).filter(Boolean):[];
+    const observed=state==='cumple'?linked:candidateRelations;
+    const relatedRefs=[...new Set(observed.flatMap(r=>r.extremos.map(end=>end.referencia_id).filter(Boolean)))];
+    const relatedElements=[...new Set([req.id,...linked.flatMap(r=>r.extremos.filter(end=>end.rol==='caso_verificacion').map(end=>end.destino_id))])];
+    const firstBlock=search.bloqueos[0];
+    const reason=state==='cumple'?null:state==='incumple'?
+      ['sin_verificacion_explicita','No se encontró una verificación explícita en el ámbito certificado']:
+      firstBlock?.causa==='archivo_ausente'?['archivo_esperado_ausente','Falta un archivo que puede contener el vínculo']:
+      firstBlock?.causa==='importacion_pendiente'?['dependencia_incompleta','Una dependencia puede afectar al vínculo']:
+      ['vinculo_indeterminado','Un error o una referencia pendiente puede afectar al vínculo'];
+    const searchIds=state==='cumple'?[]:[search.id];
+    const diagIds=state==='cumple'?[]:search.diagnosticos_relevantes;
+    add('T02',req,'elemento',state,reason,
+      evidence(relatedElements,observed.map(r=>r.id),relatedRefs,searchIds,diagIds,
+        {requisito_sujeto:name},{vinculos_resueltos_observados:linked.length,
+          extremos_resueltos:linked.flatMap(r=>r.extremos.map(end=>({relacion_id:r.id,rol:end.rol,destino_id:end.destino_id,referencia_id:end.referencia_id}))),
+          candidatos_examinados:search.candidatos}),searchIds,diagIds,state==='no_evaluable'?search.bloqueos:[]);
+  }
+  for(const req of model.elementos.filter(e=>e.metatipo==='RequirementUsage'&&!policyNames.has(e.nombre_cualificado))){
+    add('T02',req,'elemento','no_aplicable',['fuera_politica','El requisito no figura en la política T02'],
+      evidence([req.id],[],[],[],[],{requisitos_sujetos:profile.politicas.T02},{}));
+  }
 }
 if(!stopped && profile.reglas_activas.P01) for(const policy of profile.politicas.P01){
   const matches=model.elementos.filter(e=>e.metatipo==='PartDefinition'&&e.nombre_cualificado===policy.definicion);
@@ -95,7 +129,7 @@ const notSelected=rules.filter(r=>!profile.reglas_activas[r]);
 const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:stopped?'detenida':'finalizada',
   revision_id:model.revision.id,manifiesto_sha256:model.revision.manifiesto_sha256,versiones:{analizador:'piloto-sysml-v2/2026-08/0.62.0',
     jar_sha256:model.herramientas.jar_sha256,biblioteca_sha256:model.herramientas.biblioteca_sha256,adaptador:model.herramientas.version_adaptador,
-    motor:'0.3.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
+    motor:'0.4.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
   reglas_no_seleccionadas:notSelected,hallazgos:findings,
   diagnosticos_entrada:model.diagnosticos.map(d=>({id:d.id,origen:d.origen,codigo:d.codigo,clase:d.clase,severidad:d.severidad,mensaje:d.mensaje,
     archivo:d.archivo,posicion:d.posicion,afectaciones_ids:d.afectaciones.map(x=>x.id)})),fallos:[],

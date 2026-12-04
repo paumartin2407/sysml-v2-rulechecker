@@ -41,4 +41,18 @@ E01 emite `cumple` si el destino semántico coincide con un candidato visible ú
 
 El caso `nombres_cualificados` confirma también los extremos de satisfacción y verificación con `Paquete::miembro`; `tipo_biblioteca_cualificado` comprueba `ScalarValues::Real`. En `tipos_ausentes`, las referencias de satisfacción y verificación conservan `cumple`: la importación privada de tipos no se reexporta y no afecta a esos enlaces. El caso `error-independiente` de `controles-e01/` comprueba la misma separación entre paquetes.
 
-La búsqueda exhaustiva se limita a **un paquete raíz por archivo, importaciones de paquete simples y miembros directos**. Cadenas cualificadas más profundas, importaciones y tipados de otras formas, y la validación general de SysML v2 requieren nuevos controles; el motor no debe extender a ellos un veredicto E01 por analogía. `tipos_multiples` comprueba que dos tipos escritos en el mismo `part` quedan `no_evaluable` con un bloqueo explícito. Los identificadores extraídos son locales a la revisión y pueden cambiar al editar el texto. Las otras reglas todavía requieren su propia implementación y aceptación.
+La búsqueda exhaustiva se limita a **un paquete raíz por archivo, importaciones de paquete simples y miembros directos**. Cadenas cualificadas más profundas, importaciones y tipados de otras formas, y la validación general de SysML v2 requieren nuevos controles; el motor no debe extender a ellos un veredicto E01 por analogía. `tipos_multiples` comprueba que dos tipos escritos en el mismo `part` quedan `no_evaluable` con un bloqueo explícito. Los identificadores extraídos son locales a la revisión y pueden cambiar al editar el texto.
+
+## T02 en el alcance acordado
+
+T02 evalúa cada `RequirementUsage` nombrado en `politicas.T02`. Un `objective { verify requisito; }` explícito, con `VerificationCaseUsage` y requisito resueltos, aporta un vínculo positivo aunque otro archivo tenga un error independiente. La evidencia conserva el caso, el requisito, la relación, la referencia escrita y ambos extremos. Un requisito reconocido fuera de la política recibe `no_aplicable`.
+
+Para afirmar ausencia, el adaptador crea una búsqueda `verificaciones` **por requisito**. El certificado registra los archivos y dependencias consultados, los ámbitos recorridos, las relaciones candidatas y los bloqueos. Requiere inventario completo, archivos y dependencias verificados, forma admitida y correspondencia entre los `verify` escritos y las relaciones extraídas. Una referencia de `verify` pendiente o un diagnóstico capaz de ocultar el vínculo produce `no_evaluable`. Los diagnósticos de enlace o validación atribuidos a un tipo o componente ajeno a `verify` no bloquean esa ausencia. Un nombre de política sin requisito único recibe un contexto de política `no_evaluable` con cero o varios candidatos, sin fallar el proceso.
+
+La batería ejecuta el piloto real y valida cada informe JSON:
+
+```powershell
+node motor/comprobar-t02.mjs <jar-piloto> <sysml.library>
+```
+
+Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las demás reglas todavía requieren su implementación y aceptación completas.

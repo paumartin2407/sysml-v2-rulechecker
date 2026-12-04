@@ -6,6 +6,8 @@ Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, ce
 
 > **Prototipo cerrado (03/12/2026):** se ha seleccionado el piloto 2026-08 como analizador para la integración inicial, con el subconjunto y las carencias documentados. E01/T02 tienen evaluación experimental; las otras ocho reglas aún no están implementadas. La aplicación completa sigue pendiente. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
 
+**Implementación actual:** E01 y T02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. Las demás reglas y la aplicación completa siguen en desarrollo.
+
 ## Qué se pretende hacer
 
 La primera entrega se plantea como una aplicación local, accesible desde el navegador, que permita:
