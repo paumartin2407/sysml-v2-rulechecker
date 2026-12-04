@@ -1,0 +1,393 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "extraccion",
+  "revision": {
+    "id": "sha256:0af8f352117f0e2f54d3ad4d547585153ce060ce7615fb4c24e9e8cef8094f4a",
+    "manifiesto_sha256": "fb3b6685ff85ae5f41cedb0b3c47c7212bdb14dc468e04331bb1b955299b8655",
+    "perfil_lenguaje": "prototipo_dron_2026_08",
+    "ambito_declarado_completo": true,
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "af90add44537de6f85d2cd310a8f4213523dcec6e4932f92bcbb6393aaeed880"
+      },
+      {
+        "ruta": "puente.sysml",
+        "estado": "presente",
+        "sha256": "1e1c80403e277a4d5bbcdc276f1f5d801fd07960f2fbb8d7b0b6621964196432"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "0d199eb4ee9f5808281e974913d1e7a8a91c3cfa12f40cf31f010eae53c9548e"
+      }
+    ]
+  },
+  "herramientas": {
+    "analizador": "piloto-sysml-v2",
+    "version_analizador": "2026-08/0.62.0",
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "version_adaptador": "0.3.0"
+  },
+  "importacion": {
+    "estado": "utilizable",
+    "biblioteca_cargada": true,
+    "elementos_utilizables": [
+      "e:modelo.sysml#Package@0",
+      "e:modelo.sysml#RequirementUsage@15",
+      "e:puente.sysml#Package@0",
+      "e:verificacion.sysml#Package@0",
+      "e:verificacion.sysml#VerificationCaseUsage@47"
+    ]
+  },
+  "ambitos": [
+    {
+      "id": "a:revision",
+      "clase": "revision",
+      "padre_id": null,
+      "objeto_id": null,
+      "archivo": null
+    },
+    {
+      "id": "a:archivo:modelo.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:archivo:puente.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "puente.sysml"
+    },
+    {
+      "id": "a:archivo:verificacion.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:modelo.sysml",
+      "objeto_id": "e:modelo.sysml#Package@0",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:modelo.sysml#RequirementUsage@15",
+      "clase": "propietario",
+      "padre_id": "a:modelo.sysml#Package@0",
+      "objeto_id": "e:modelo.sysml#RequirementUsage@15",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:puente.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:puente.sysml",
+      "objeto_id": "e:puente.sysml#Package@0",
+      "archivo": "puente.sysml"
+    },
+    {
+      "id": "a:verificacion.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:verificacion.sysml",
+      "objeto_id": "e:verificacion.sysml#Package@0",
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:verificacion.sysml#VerificationCaseUsage@47",
+      "clase": "propietario",
+      "padre_id": "a:verificacion.sysml#Package@0",
+      "objeto_id": "e:verificacion.sysml#VerificationCaseUsage@47",
+      "archivo": "verificacion.sysml"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "e:modelo.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Dron",
+      "nombre_cualificado": "Dron",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:modelo.sysml",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 39
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modelo.sysml#RequirementUsage@15",
+      "metatipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "propietario_id": "e:modelo.sysml#Package@0",
+      "ambito_id": "a:modelo.sysml#Package@0",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 16,
+        "desplazamiento": 15,
+        "longitud": 22
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:puente.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Puente",
+      "nombre_cualificado": "Puente",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:puente.sysml",
+      "archivo": "puente.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 41
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:verificacion.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:verificacion.sysml",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 104
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:verificacion.sysml#VerificationCaseUsage@47",
+      "metatipo": "VerificationCaseUsage",
+      "nombre": "prueba",
+      "nombre_cualificado": "Validacion::prueba",
+      "propietario_id": "e:verificacion.sysml#Package@0",
+      "ambito_id": "a:verificacion.sysml#Package@0",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 48,
+        "desplazamiento": 47,
+        "longitud": 55
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    }
+  ],
+  "relaciones": [
+    {
+      "id": "r:verificacion.sysml#RequirementVerificationMembership@81",
+      "clase": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "propietario_id": "e:verificacion.sysml#VerificationCaseUsage@47",
+      "ambito_id": "a:verificacion.sysml#VerificationCaseUsage@47",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 82,
+        "desplazamiento": 81,
+        "longitud": 17
+      },
+      "integridad": "completa",
+      "extremos": [
+        {
+          "rol": "caso_verificacion",
+          "referencia_id": null,
+          "destino_id": "e:verificacion.sysml#VerificationCaseUsage@47"
+        },
+        {
+          "rol": "requisito",
+          "referencia_id": "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+          "destino_id": "e:modelo.sysml#RequirementUsage@15"
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:verificacion.sysml#RequirementVerificationMembership@81",
+      "rol": "requisito",
+      "texto_escrito": "autonomia",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modelo.sysml#RequirementUsage@15",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 89,
+        "desplazamiento": 88,
+        "longitud": 9
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:0",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:puente.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "Dron::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modelo.sysml#Package@0",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "puente.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 18,
+        "desplazamiento": 17,
+        "longitud": 22
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:1",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:verificacion.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "Puente::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:puente.sysml#Package@0",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 22,
+        "desplazamiento": 21,
+        "longitud": 25
+      },
+      "diagnosticos_ids": []
+    }
+  ],
+  "dependencias": [
+    {
+      "id": "dep:import:0",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:puente.sysml#Package@0",
+      "destino_ambito_id": "a:modelo.sysml#Package@0",
+      "archivo_esperado": "modelo.sysml",
+      "estado": "resuelta",
+      "visibilidad": "publica",
+      "referencia_id": "ref:import:0"
+    },
+    {
+      "id": "dep:import:1",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:verificacion.sysml#Package@0",
+      "destino_ambito_id": "a:puente.sysml#Package@0",
+      "archivo_esperado": "puente.sysml",
+      "estado": "resuelta",
+      "visibilidad": "privada",
+      "referencia_id": "ref:import:1"
+    }
+  ],
+  "diagnosticos": [],
+  "busquedas": [
+    {
+      "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:verificacion.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "modelo.sysml",
+        "puente.sysml",
+        "verificacion.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1"
+      ],
+      "candidatos": [
+        "e:modelo.sysml#RequirementUsage@15"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml",
+          "puente.sysml",
+          "verificacion.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1"
+        ],
+        "ambitos_recorridos": [
+          "a:modelo.sysml#Package@0",
+          "a:puente.sysml#Package@0",
+          "a:verificacion.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:revision",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "modelo.sysml",
+        "puente.sysml",
+        "verificacion.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1"
+      ],
+      "candidatos": [
+        "r:verificacion.sysml#RequirementVerificationMembership@81"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml",
+          "puente.sysml",
+          "verificacion.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:modelo.sysml#Package@0",
+          "a:modelo.sysml#RequirementUsage@15",
+          "a:puente.sysml#Package@0",
+          "a:verificacion.sysml#Package@0",
+          "a:verificacion.sysml#VerificationCaseUsage@47"
+        ]
+      },
+      "bloqueos": []
+    }
+  ],
+  "fragmentos": []
+}

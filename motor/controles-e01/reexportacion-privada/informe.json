@@ -1,0 +1,337 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "ejecucion",
+  "ejecucion": {
+    "id": "run:c9c35cfa2d0a",
+    "inicio_utc": "2026-12-03T23:46:48Z",
+    "fin_utc": "2026-12-03T23:46:48Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:c9c35cfa2d0a3ccb414913d1eb2432fbe04c3565ffc674caba019401a1c973cb",
+    "manifiesto_sha256": "aceb4d909b882aadd18868050ee8fdea44e151fd9e9805caa37fc0d2f424d6f1",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "0.3.0",
+      "motor": "0.3.0",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "controles-e01",
+    "reglas_activas": {
+      "E01": true,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": false,
+      "T03": false,
+      "P01": false,
+      "P02": false
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "P01": [],
+      "P02": []
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "clase": "referencia",
+      "id_local": "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 89,
+        "desplazamiento": 88,
+        "longitud": 9
+      },
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "destino_invalido",
+        "descripcion": "La referencia no tiene destino visible en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T02",
+    "T03",
+    "P01",
+    "P02"
+  ],
+  "hallazgos": [
+    {
+      "id": "hallazgo:res:E01:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "resultado_id": "res:E01:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+      "severidad": "error",
+      "mensaje": "La referencia no tiene destino visible en el ámbito certificado",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "autonomia"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 89,
+        "desplazamiento": 88,
+        "longitud": 9
+      },
+      "defecto_origen_id": "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+    }
+  ],
+  "diagnosticos_entrada": [
+    {
+      "id": "diag:pilot:0",
+      "origen": "analizador",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "clase": "enlace",
+      "severidad": "error",
+      "mensaje": "Couldn't resolve reference to Feature 'autonomia'.",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 89,
+        "desplazamiento": 88,
+        "longitud": 9
+      },
+      "afectaciones_ids": [
+        "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito"
+      ]
+    }
+  ],
+  "fallos": [],
+  "cobertura": {
+    "estado": "parcial",
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "af90add44537de6f85d2cd310a8f4213523dcec6e4932f92bcbb6393aaeed880"
+      },
+      {
+        "ruta": "puente.sysml",
+        "estado": "presente",
+        "sha256": "86b67b63c2329dcd446ab8316344a6a7b992f5574db20358b04c5f8419bc0359"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "0d199eb4ee9f5808281e974913d1e7a8a91c3cfa12f40cf31f010eae53c9548e"
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:resolver:ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:verificacion.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:verificacion.sysml#RequirementVerificationMembership@81:requisito",
+            "detalle": "Referencia sin destino semántico acreditado"
+          }
+        ]
+      }
+    ],
+    "fragmentos": [],
+    "limites": [
+      "Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 0,
+      "incumple": 1,
+      "no_evaluable": 0,
+      "no_aplicable": 0
+    },
+    "hallazgos": 1,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 9,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 1,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      }
+    ]
+  }
+}

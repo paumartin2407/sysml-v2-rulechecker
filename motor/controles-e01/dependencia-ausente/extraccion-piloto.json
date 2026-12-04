@@ -1,0 +1,289 @@
+{
+  "elementos": [
+    {
+      "id": "modelo.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "Dron",
+      "nombre_cualificado": "Dron",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 39
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "modelo.sysml#RequirementUsage@15",
+      "tipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 16,
+        "desplazamiento": 15,
+        "longitud": 22
+      },
+      "dueno_id": "modelo.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#Package@0",
+      "tipo": "Package",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 131
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@72",
+      "tipo": "VerificationCaseUsage",
+      "nombre": "prueba",
+      "nombre_cualificado": "Validacion::prueba",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 73,
+        "desplazamiento": 72,
+        "longitud": 57
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    }
+  ],
+  "relaciones": [
+    {
+      "id": "verificacion.sysml#RequirementVerificationMembership@106",
+      "tipo": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 107,
+        "desplazamiento": 106,
+        "longitud": 19
+      },
+      "requisito": null,
+      "caso_verificacion": "verificacion.sysml#VerificationCaseUsage@72",
+      "dueno_id": "verificacion.sysml#VerificationCaseUsage@72"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "verificacion.sysml#RequirementVerificationMembership@106/requisito_verificado",
+      "relacion": "verificacion.sysml#RequirementVerificationMembership@106",
+      "rol": "requisito_verificado",
+      "destino": null,
+      "estado": "no_resuelta",
+      "destino_observado": null,
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 107,
+        "desplazamiento": 106,
+        "longitud": 19
+      },
+      "texto_fuente": " verify inexistente;"
+    }
+  ],
+  "diagnosticos": [
+    {
+      "origen": "xtext",
+      "severidad": "ERROR",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "mensaje": "Couldn't resolve reference to Namespace 'Externo'.",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 61,
+        "desplazamiento": 60,
+        "longitud": 7
+      }
+    },
+    {
+      "origen": "xtext",
+      "severidad": "ERROR",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "mensaje": "Couldn't resolve reference to Feature 'inexistente'.",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 114,
+        "desplazamiento": 113,
+        "longitud": 11
+      }
+    }
+  ],
+  "ambitos": [
+    {
+      "id": "modelo.sysml#Package@0",
+      "nombre": "Dron",
+      "tipo": "Package",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 39
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "modelo.sysml#RequirementUsage@15",
+      "nombre": "Dron::autonomia",
+      "tipo": "RequirementUsage",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 16,
+        "desplazamiento": 15,
+        "longitud": 22
+      },
+      "dueno_id": "modelo.sysml#Package@0"
+    },
+    {
+      "id": "verificacion.sysml#Package@0",
+      "nombre": "Validacion",
+      "tipo": "Package",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 131
+      },
+      "dueno_id": null
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@72",
+      "nombre": "Validacion::prueba",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 73,
+        "desplazamiento": 72,
+        "longitud": 57
+      },
+      "dueno_id": "verificacion.sysml#Package@0"
+    }
+  ],
+  "importaciones": [
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 22,
+        "desplazamiento": 21,
+        "longitud": 23
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "destino_id": "modelo.sysml#Package@0",
+      "destino": "Dron",
+      "destino_archivo": "modelo.sysml",
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    },
+    {
+      "tipo": "NamespaceImport",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 46,
+        "desplazamiento": 45,
+        "longitud": 26
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "destino_id": null,
+      "destino": null,
+      "destino_archivo": null,
+      "visibilidad": "private",
+      "recursiva": false,
+      "importar_todo": false
+    }
+  ],
+  "miembros": [
+    {
+      "id": "modelo.sysml#Package@0",
+      "nombre": "Dron",
+      "nombre_cualificado": "Dron",
+      "tipo": "Package",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 39
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "modelo.sysml#RequirementUsage@15",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "tipo": "RequirementUsage",
+      "archivo": "modelo.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 16,
+        "desplazamiento": 15,
+        "longitud": 22
+      },
+      "dueno_id": "modelo.sysml#Package@0",
+      "visibilidad": "public"
+    },
+    {
+      "id": "verificacion.sysml#Package@0",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "tipo": "Package",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 131
+      },
+      "dueno_id": null,
+      "visibilidad": "public"
+    },
+    {
+      "id": "verificacion.sysml#VerificationCaseUsage@72",
+      "nombre": "prueba",
+      "nombre_cualificado": "Validacion::prueba",
+      "tipo": "VerificationCaseUsage",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 73,
+        "desplazamiento": 72,
+        "longitud": 57
+      },
+      "dueno_id": "verificacion.sysml#Package@0",
+      "visibilidad": "public"
+    }
+  ],
+  "tipados": [],
+  "miembros_biblioteca": [],
+  "archivos_fuente": [
+    {
+      "archivo": "modelo.sysml",
+      "sha256": "af90add44537de6f85d2cd310a8f4213523dcec6e4932f92bcbb6393aaeed880"
+    },
+    {
+      "archivo": "verificacion.sysml",
+      "sha256": "69998417d48553e829901a8577c91d90d1473b513a1e2f703a8456c1db0ba9f8"
+    }
+  ],
+  "bibliotecas_cargadas": 94
+}

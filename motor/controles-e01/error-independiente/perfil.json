@@ -1,0 +1,23 @@
+{
+  "version_esquema": "1.0.0",
+  "nombre": "controles-e01",
+  "reglas_activas": {
+    "E01": true,
+    "E02": false,
+    "E03": false,
+    "E04": false,
+    "E05": false,
+    "T01": false,
+    "T02": false,
+    "T03": false,
+    "P01": false,
+    "P02": false
+  },
+  "politicas": {
+    "T01": [],
+    "T02": [],
+    "T03": [],
+    "P01": [],
+    "P02": []
+  }
+}

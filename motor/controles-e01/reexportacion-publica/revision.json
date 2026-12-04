@@ -1,0 +1,36 @@
+{
+  "version_esquema": "1.0.0",
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "ambito_declarado_completo": true,
+  "archivos": [
+    {
+      "ruta": "modelo.sysml",
+      "estado": "presente",
+      "sha256": "af90add44537de6f85d2cd310a8f4213523dcec6e4932f92bcbb6393aaeed880"
+    },
+    {
+      "ruta": "puente.sysml",
+      "estado": "presente",
+      "sha256": "1e1c80403e277a4d5bbcdc276f1f5d801fd07960f2fbb8d7b0b6621964196432"
+    },
+    {
+      "ruta": "verificacion.sysml",
+      "estado": "presente",
+      "sha256": "0d199eb4ee9f5808281e974913d1e7a8a91c3cfa12f40cf31f010eae53c9548e"
+    }
+  ],
+  "dependencias": [
+    {
+      "origen": "puente.sysml",
+      "destino": "modelo.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Dron"
+    },
+    {
+      "origen": "verificacion.sysml",
+      "destino": "puente.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Puente"
+    }
+  ]
+}
