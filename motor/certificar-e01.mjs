@@ -146,7 +146,7 @@ export function certificarE01({raw, manifest, elements, relations, refs, deps, d
     else if(state!=='exhaustiva' && ['resuelta_modelo','resuelta_biblioteca'].includes(ref.estado)){
       ref.estado=candidateCount>1?'ambigua':'fuera_representacion';
       ref.causa=state==='incompleta'?'dependencia_ausente':'indeterminada';ref.destino_id=null;ref.destino_biblioteca=null;
-      if(relation){const endpoint=relation.extremos.find(x=>x.referencia_id===ref.id);endpoint.destino_id=null;relation.integridad='parcial';}
+      if(relation){const endpoint=relation.extremos.find(x=>x.referencia_id===ref.id);endpoint.destino_id=null;}
     }
   }
   return searches;

@@ -86,3 +86,15 @@ node motor/comprobar-e04-e05.mjs <jar-piloto> <sysml.library>
 ```
 
 La batería verifica duplicados y nombres únicos de las cuatro categorías de Package, propietarios anónimos, conexiones duplicadas y una conexión única sin errores, separación por propietario y categoría, error local e independiente, tipos del modelo y de biblioteca, tipo inválido, ambigüedad y dependencia ausente. El certificado se limita a las declaraciones directas extraídas y a la forma admitida por el adaptador; no certifica semántica general de SysML ni identidad entre revisiones.
+
+## E02 y E03: extremos de relaciones
+
+El extractor obtiene las conexiones `ConnectionUsage` del piloto y sus listas semánticas `source` y `target`; los proxies y destinos no representados no se convierten en destinos resueltos. El adaptador solo interpreta las formas `connection [nombre] connect A to B;` con nombres simples o cualificados y `connection [nombre];`. La segunda forma es una relación interpretable sin extremos; E02 la declara `incumple`. Una referencia escrita sin resolver sigue contando como rol presente en E02 y produce `no_evaluable` en E03. Las formas distintas y la recuperación sintáctica parcial quedan sin evaluar. Las satisfacciones y verificaciones usan sus referencias escritas y, para el caso de verificación, su contención EMF. Un diagnóstico sintáctico que no se atribuye a una relación se conserva como fragmento no interpretable, sin crear una relación.
+
+Cada relación y cada rol tienen un certificado propio con fuente, ámbitos, bloqueos y diagnósticos; E03 compara el metatipo semántico del destino con la tabla del catálogo. La ausencia demostrada de un extremo no crea un destino que clasificar y se registra como `no_aplicable`. El adaptador y el motor de este comportamiento se identifican como `0.5.0`; los identificadores siguen siendo locales a la revisión. Esta implementación no acredita otras formas de conexión, encadenamientos de características, destinos externos no representados ni conformidad general del lenguaje.
+
+```powershell
+node motor/comprobar-e02-e03.mjs <jar-piloto> <sysml.library>
+```
+
+La batería ejecuta el piloto en los cuatro archivos del dron y variantes con conexión sin extremos, categoría incorrecta, referencia no resuelta, sintaxis parcial, fragmento rechazado, dependencia ausente y error independiente. Valida el modelo y el informe de cada caso y prueba el lanzador completo en el caso base. Puede ejecutarse un caso aislado añadiendo su nombre como tercer argumento.
