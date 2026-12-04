@@ -32,7 +32,7 @@ public class ExtractScope extends SysMLUtil {
     if(!(o instanceof Element e))return;
     String f=file(o); if(f==null)return;
     String q=e.getQualifiedName();
-    if(o instanceof Namespace n && e.getDeclaredName()!=null)
+    if(o instanceof Namespace n && id(o)!=null)
       scopes.add(map("id",id(o),"nombre",q,"tipo",o.eClass().getName(),"archivo",f,"posicion",loc(o),"dueno_id",id(n.getOwningNamespace())));
     if(o instanceof org.omg.sysml.lang.sysml.Import imp) {
       Namespace owner=imp.getImportOwningNamespace();
@@ -61,7 +61,7 @@ public class ExtractScope extends SysMLUtil {
   }
   void collect(EObject o) {
     if(!(o instanceof Element e)) return;
-    boolean normal = e.getDeclaredName()!=null && !(o instanceof SatisfyRequirementUsage) && (o instanceof org.omg.sysml.lang.sysml.Package || o instanceof PartDefinition || o instanceof AttributeDefinition || o instanceof AttributeUsage || o instanceof PartUsage || o instanceof RequirementUsage || o instanceof VerificationCaseUsage);
+    boolean normal = NodeModelUtils.findActualNodeFor(o)!=null && !(o instanceof SatisfyRequirementUsage) && (o instanceof org.omg.sysml.lang.sysml.Package || o instanceof PartDefinition || o instanceof AttributeDefinition || o instanceof AttributeUsage || o instanceof PartUsage || o instanceof ConnectionUsage || o instanceof RequirementUsage || o instanceof VerificationCaseUsage);
     boolean relation = o instanceof SatisfyRequirementUsage || o instanceof RequirementVerificationMembership;
     if(!normal && !relation)return;
     String f=file(o); if(f==null)return;

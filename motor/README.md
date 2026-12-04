@@ -72,3 +72,17 @@ node motor/comprobar-t01-t03.mjs <jar-piloto> <sysml.library>
 ```
 
 En el control de sintaxis el piloto puede dejar de extraer declaraciones posteriores al error. Un nombre de política que deja de aparecer se informa como `no_evaluable`, con los diagnósticos de error de la importación y un bloqueo de identificación; no se presupone que el elemento falte en el texto.
+
+## E04 y E05: identidad local y tipos escritos
+
+E04 compara declaraciones directas con nombre según la tabla de categorías del catálogo. El extractor conserva la identidad EMF y el rango de propietarios anónimos y de conexiones. Para `cumple`, la búsqueda `declaraciones_directas` conserva candidatos y bloqueos locales; un duplicado observado acredita `incumple` con ambas identidades y posiciones, incluso si hay otros bloqueos. Un error capaz de ocultar una declaración bloquea la comprobación en el propietario afectado. Los identificadores son locales a la revisión.
+
+E05 comparte con E01 las referencias `FeatureTyping`, los diagnósticos y el certificado de resolución. Emiten evaluaciones independientes; los incumplimientos de la misma referencia comparten `defecto_origen_id`. Un uso sin tipo escrito recibe `no_aplicable`; si la fuente sugiere un tipo que el adaptador no identifica, recibe `no_evaluable`. Se aplican los mismos límites de visibilidad y tipado de E01.
+
+Los controles ejecutan el lanzador con el piloto real y validan modelo e informe:
+
+```powershell
+node motor/comprobar-e04-e05.mjs <jar-piloto> <sysml.library>
+```
+
+La batería verifica duplicados y nombres únicos de las cuatro categorías de Package, propietarios anónimos, conexiones duplicadas y una conexión única sin errores, separación por propietario y categoría, error local e independiente, tipos del modelo y de biblioteca, tipo inválido, ambigüedad y dependencia ausente. El certificado se limita a las declaraciones directas extraídas y a la forma admitida por el adaptador; no certifica semántica general de SysML ni identidad entre revisiones.

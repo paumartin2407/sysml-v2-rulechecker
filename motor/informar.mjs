@@ -1,4 +1,6 @@
 import { informarT01T03 } from './informar-t01-t03.mjs';
+import {evaluarE04} from './e04.mjs';
+import {evaluarE05} from './evaluar-e05.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 
@@ -7,7 +9,7 @@ const model=JSON.parse(readFileSync(join(dir,'modelo-adaptado.json')));
 const profile=JSON.parse(readFileSync(join(dir,'perfil.json')));
 const stopped=model.importacion.estado==='sin_contenido';
 const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
-const supported=['E01','T01','T02','T03','P01','P02'];
+const supported=['E01','E04','E05','T01','T02','T03','P01','P02'];
 for(const rule of rules) if(!stopped && profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
 if(!stopped && profile.politicas.P02.length) throw new Error('P02 con política aún no implementada');
 const contexts=[], results=[], findings=[];
@@ -36,9 +38,9 @@ const add=(rule,source,sourceClass,state,reason,ev,searches=[],diagIds=[],blocks
   results.push(result);
   if(state==='incumple'||state==='no_evaluable') findings.push({id:`hallazgo:${id}`,resultado_id:id,diagnostico_id:null,
     regla:rule,version_regla:'1.0.0',categoria:rule.startsWith('T')?'trazabilidad':rule.startsWith('P')?'propiedades':'estructura',
-    contexto_id:ctx,severidad:state==='no_evaluable'?'informacion':rule==='E01'?'error':'advertencia',mensaje:reason[1],
+    contexto_id:ctx,severidad:state==='no_evaluable'?'informacion':['E01','E04','E05'].includes(rule)?'error':'advertencia',mensaje:reason[1],
     condiciones_aplicacion:`Regla ${rule} seleccionada y contexto incluido en su política`,evidencia:ev,
-    archivo:source.archivo,posicion:source.posicion,defecto_origen_id:rule==='E01'&&state==='incumple'?source.id:null});
+    archivo:source.archivo,posicion:source.posicion,defecto_origen_id:['E01','E05'].includes(rule)&&state==='incumple'?source.id:null});
 };
 if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase))){
   const search=model.busquedas.find(b=>b.forma==='resolucion_referencia'&&b.id===`b:resolver:${ref.id}`);
@@ -54,6 +56,8 @@ if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.fi
     evidence([],[],[ref.id],[search.id],related,{clase:ref.clase,texto_escrito:ref.texto_escrito},
       {estado:ref.estado,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),[search.id],related,blocks);
 }
+if(!stopped && profile.reglas_activas.E04) evaluarE04({model,add,evidence});
+if(!stopped && profile.reglas_activas.E05) evaluarE05({model,add,evidence,dir});
 for(const rule of ['T01','T03']) if(!stopped && profile.reglas_activas[rule]) informarT01T03({rule,model,profile,elements,refs,relations,add,evidence});
 if(!stopped && profile.reglas_activas.T02){
   const policyNames=new Set(profile.politicas.T02);
