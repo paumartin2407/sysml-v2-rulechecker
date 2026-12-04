@@ -78,12 +78,14 @@ try{
     join(root,'motor','controles-e01-completa','base','perfil.json'),3,'fallida','INSTALACION_INVALIDA',join(work,'jar-inexistente.jar'));
   console.log('Instalación inválida: respuesta pactada, código de salida 3, sin artefactos');
 
-  const unsupported=read(join(root,'motor','controles-e01-completa','base','perfil.json'));
-  unsupported.reglas_activas.E02=true;
-  const unsupportedPath=join(work,'perfil-motor-no-implementado.json');
-  writeFileSync(unsupportedPath,JSON.stringify(unsupported));
-  invoke('motor-fallido',join(root,'motor','controles-e01-completa','base'),unsupportedPath,3,'fallida','MOTOR_FALLIDO');
-  console.log('Fallo interno del motor: respuesta pactada, código de salida 3, sin informe');
+  const withE02=read(join(root,'motor','controles-e01-completa','base','perfil.json'));
+  withE02.reglas_activas.E02=true;
+  const withE02Path=join(work,'perfil-e02.json');
+  writeFileSync(withE02Path,JSON.stringify(withE02));
+  const e02=invoke('motor-e02',join(root,'motor','controles-e01-completa','base'),withE02Path,0,'informe');
+  assert.ok(e02.report.resultados.some(r=>r.regla==='E02'));
+  assert.equal(e02.report.fallos.length,0);
+  console.log('E02 activa: informe válido, resultados E02 y ningún fallo interno');
 }finally{
   rmSync(work,{recursive:true,force:true});
 }
