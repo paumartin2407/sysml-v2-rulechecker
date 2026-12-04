@@ -1,0 +1,15 @@
+{
+  "version_esquema": "1.0.0",
+  "nombre": "informe-dron",
+  "reglas_activas": {
+    "E01": false, "E02": false, "E03": false, "E04": false, "E05": false,
+    "T01": false, "T02": true, "T03": false, "P01": true, "P02": true
+  },
+  "politicas": {
+    "T01": [],
+    "T02": ["Dron::autonomia", "Dron::pendienteVerificacion"],
+    "T03": [],
+    "P01": [{ "definicion": "Dron::Vehiculo", "atributos": ["masa"] }],
+    "P02": []
+  }
+}

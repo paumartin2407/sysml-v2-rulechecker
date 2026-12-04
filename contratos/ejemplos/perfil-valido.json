@@ -1,0 +1,27 @@
+{
+  "version_esquema": "1.0.0",
+  "nombre": "dron",
+  "reglas_activas": {
+    "E01": true,
+    "E02": true,
+    "E03": true,
+    "E04": true,
+    "E05": true,
+    "T01": true,
+    "T02": true,
+    "T03": true,
+    "P01": true,
+    "P02": true
+  },
+  "politicas": {
+    "T01": ["Requisitos::autonomia", "Requisitos::controlSeguro"],
+    "T02": ["Requisitos::autonomia", "Requisitos::pendienteVerificacion"],
+    "T03": ["Validacion::pruebaAutonomia", "Validacion::pruebaControl", "Validacion::pruebaHuerfana"],
+    "P01": [
+      { "definicion": "Arquitectura::Dron", "atributos": ["masa"] }
+    ],
+    "P02": [
+      { "definicion": "Arquitectura::Dron", "componentes": ["motor", "control", "bateria"] }
+    ]
+  }
+}

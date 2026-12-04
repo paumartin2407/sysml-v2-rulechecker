@@ -1,3 +1,5 @@
 site/
 __pycache__/
 .venv/
+
+docs/05-plan-implementacion.md
