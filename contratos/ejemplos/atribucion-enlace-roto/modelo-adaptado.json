@@ -1,0 +1,350 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "fixture",
+  "revision": {
+    "id": "sha256:d8a2d92d36300cb6dfd4f024765fdf609125d610961d8880cede2ad86ef19b9d",
+    "manifiesto_sha256": "a314769be2b97716a08b3cc4ef8283feb4dca0da8a7847ab132a8e2aa76324e8",
+    "perfil_lenguaje": "prototipo_dron_2026_08",
+    "ambito_declarado_completo": true,
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "e2b2bd59f9164760898dac249586dc30f1f5538cd90e3454a7d35d36d162b50b"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "39c5cff5cdbdf7758cccee37cc5d10db50d54b4a5026d8ab77fc677fe7531b7a"
+      }
+    ]
+  },
+  "herramientas": {
+    "analizador": "piloto-sysml-v2",
+    "version_analizador": "2026-08/0.62.0",
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "version_adaptador": "contrato-ilustrativo"
+  },
+  "importacion": {
+    "estado": "parcial",
+    "biblioteca_cargada": true,
+    "elementos_utilizables": [
+      "e:Dron",
+      "e:Vehiculo",
+      "e:masa",
+      "e:autonomia",
+      "e:pendiente",
+      "e:Validacion",
+      "e:prueba"
+    ]
+  },
+  "ambitos": [
+    {
+      "id": "a:revision",
+      "clase": "revision",
+      "padre_id": null,
+      "objeto_id": null,
+      "archivo": null
+    },
+    {
+      "id": "a:archivo:modelo",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:archivo:verificacion",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:paquete:Dron",
+      "clase": "paquete",
+      "padre_id": "a:archivo:modelo",
+      "objeto_id": "e:Dron",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:propietario:Vehiculo",
+      "clase": "propietario",
+      "padre_id": "a:paquete:Dron",
+      "objeto_id": "e:Vehiculo",
+      "archivo": "modelo.sysml"
+    },
+    {
+      "id": "a:paquete:Validacion",
+      "clase": "paquete",
+      "padre_id": "a:archivo:verificacion",
+      "objeto_id": "e:Validacion",
+      "archivo": "verificacion.sysml"
+    },
+    {
+      "id": "a:propietario:prueba",
+      "clase": "propietario",
+      "padre_id": "a:paquete:Validacion",
+      "objeto_id": "e:prueba",
+      "archivo": "verificacion.sysml"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "e:Dron",
+      "metatipo": "Package",
+      "nombre": "Dron",
+      "nombre_cualificado": "Dron",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:modelo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:Vehiculo",
+      "metatipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Dron::Vehiculo",
+      "propietario_id": "e:Dron",
+      "ambito_id": "a:paquete:Dron",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:masa",
+      "metatipo": "AttributeUsage",
+      "nombre": "masa",
+      "nombre_cualificado": "Dron::Vehiculo::masa",
+      "propietario_id": "e:Vehiculo",
+      "ambito_id": "a:propietario:Vehiculo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:autonomia",
+      "metatipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "propietario_id": "e:Dron",
+      "ambito_id": "a:paquete:Dron",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:pendiente",
+      "metatipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Dron::pendienteVerificacion",
+      "propietario_id": "e:Dron",
+      "ambito_id": "a:paquete:Dron",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:Validacion",
+      "metatipo": "Package",
+      "nombre": "Validacion",
+      "nombre_cualificado": "Validacion",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:verificacion",
+      "archivo": "verificacion.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:prueba",
+      "metatipo": "VerificationCaseUsage",
+      "nombre": "pruebaAutonomia",
+      "nombre_cualificado": "Validacion::pruebaAutonomia",
+      "propietario_id": "e:Validacion",
+      "ambito_id": "a:paquete:Validacion",
+      "archivo": "verificacion.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    }
+  ],
+  "relaciones": [
+    {
+      "id": "r:verify",
+      "clase": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "propietario_id": "e:prueba",
+      "ambito_id": "a:propietario:prueba",
+      "archivo": "verificacion.sysml",
+      "posicion": null,
+      "integridad": "completa",
+      "extremos": [
+        {
+          "rol": "caso_verificacion",
+          "referencia_id": null,
+          "destino_id": "e:prueba"
+        },
+        {
+          "rol": "requisito",
+          "referencia_id": "ref:requisito",
+          "destino_id": null
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "ref:requisito",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:verify",
+      "rol": "requisito",
+      "texto_escrito": "inexistente",
+      "estado": "no_resuelta",
+      "destino_id": null,
+      "destino_biblioteca": null,
+      "causa": "indeterminada",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 55,
+        "desplazamiento": 103,
+        "longitud": 11
+      },
+      "diagnosticos_ids": [
+        "diag:enlace"
+      ]
+    },
+    {
+      "id": "ref:importacion",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:paquete:Validacion",
+      "rol": "paquete",
+      "texto_escrito": "Dron::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:Dron",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "verificacion.sysml",
+      "posicion": null,
+      "diagnosticos_ids": []
+    }
+  ],
+  "dependencias": [
+    {
+      "id": "dep:importacion",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:paquete:Validacion",
+      "destino_ambito_id": "a:paquete:Dron",
+      "archivo_esperado": "modelo.sysml",
+      "estado": "resuelta",
+      "visibilidad": "privada",
+      "referencia_id": "ref:importacion"
+    }
+  ],
+  "diagnosticos": [
+    {
+      "id": "diag:enlace",
+      "origen": "analizador",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "clase": "enlace",
+      "severidad": "error",
+      "mensaje": "Couldn't resolve reference to Feature 'inexistente'.",
+      "archivo": "verificacion.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 55,
+        "desplazamiento": 103,
+        "longitud": 11
+      },
+      "afectaciones": [
+        {
+          "clase": "referencia",
+          "id": "ref:requisito",
+          "certeza": "directa",
+          "metodo": "rango_fuente"
+        }
+      ]
+    }
+  ],
+  "busquedas": [
+    {
+      "id": "b:atributos:Vehiculo",
+      "forma": "atributos_propios",
+      "ambito_id": "a:propietario:Vehiculo",
+      "estado": "exhaustiva",
+      "metodo": "paquete_raiz_importaciones_simples",
+      "archivos_consultados": [
+        "modelo.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:masa"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:propietario:Vehiculo"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verificaciones:revision",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "indeterminada",
+      "metodo": "paquete_raiz_importaciones_simples",
+      "archivos_consultados": [
+        "modelo.sysml",
+        "verificacion.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:importacion"
+      ],
+      "candidatos": [
+        "r:verify"
+      ],
+      "diagnosticos_relevantes": [
+        "diag:enlace"
+      ],
+      "pruebas": {
+        "archivos_verificados": [
+          "modelo.sysml",
+          "verificacion.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:importacion"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:paquete:Dron",
+          "a:paquete:Validacion",
+          "a:propietario:prueba"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "diagnostico",
+          "id": "diag:enlace",
+          "detalle": "El objetivo verify puede afectar al requisito buscado"
+        }
+      ]
+    }
+  ],
+  "fragmentos": []
+}
