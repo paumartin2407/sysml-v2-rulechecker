@@ -1,0 +1,414 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "fixture",
+  "ejecucion": {
+    "id": "fixture:completo",
+    "inicio_utc": "2026-12-03T00:00:00Z",
+    "fin_utc": "2026-12-03T00:00:01Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:7638a5c71c526d227f12ddb124f7ba0feee0eb1c86daa8dfa7abf25a2d70f37e",
+    "manifiesto_sha256": "2229c8a3123f752d385e351fa01705da19d8875d4f5dd70507c57c2286222c33",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "contrato-ilustrativo",
+      "motor": "contrato-ilustrativo",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "informe-dron",
+    "reglas_activas": {
+      "E01": false,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": true,
+      "T03": false,
+      "P01": true,
+      "P02": true
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [
+        "Dron::autonomia",
+        "Dron::pendienteVerificacion"
+      ],
+      "T03": [],
+      "P01": [
+        {
+          "definicion": "Dron::Vehiculo",
+          "atributos": [
+            "masa"
+          ]
+        }
+      ],
+      "P02": []
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:autonomia",
+      "clase": "elemento",
+      "id_local": "e:autonomia",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "autonomia",
+      "nombre_cualificado": "Dron::autonomia",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "relaciones_ids": [
+        "r:verify"
+      ]
+    },
+    {
+      "id": "c:pendiente",
+      "clase": "elemento",
+      "id_local": "e:pendiente",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "pendienteVerificacion",
+      "nombre_cualificado": "Dron::pendienteVerificacion",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:Vehiculo",
+      "clase": "elemento",
+      "id_local": "e:Vehiculo",
+      "id_persistente": null,
+      "tipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Dron::Vehiculo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:P01:Vehiculo",
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:Vehiculo",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:Vehiculo",
+          "e:masa"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:atributos:Vehiculo"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "atributos_requeridos": [
+            "masa"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "masa"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:atributos:Vehiculo"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:P02:Vehiculo",
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:Vehiculo",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "sin_politica",
+        "descripcion": "La definición no está sujeta a P02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:Vehiculo"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "componentes_sujetos": []
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:autonomia",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:autonomia",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:autonomia",
+          "e:prueba"
+        ],
+        "relaciones_ids": [
+          "r:verify"
+        ],
+        "referencias_ids": [
+          "ref:requisito"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Dron::autonomia"
+        },
+        "valores": {
+          "recuento": 1
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:pendiente",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:pendiente",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "sin_verificacion_explicita",
+        "descripcion": "No se encontró un vínculo admitido en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:pendiente"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verificaciones:revision"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Dron::pendienteVerificacion"
+        },
+        "valores": {
+          "recuento": 0
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verificaciones:revision"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T03"
+  ],
+  "hallazgos": [
+    {
+      "id": "hallazgo:res:T02:pendiente",
+      "resultado_id": "res:T02:pendiente",
+      "diagnostico_id": null,
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:pendiente",
+      "severidad": "advertencia",
+      "mensaje": "No se encontró un vínculo admitido en el ámbito certificado",
+      "condiciones_aplicacion": "Requisito incluido en la política T02",
+      "evidencia": {
+        "elementos_ids": [
+          "e:pendiente"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verificaciones:revision"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Dron::pendienteVerificacion"
+        },
+        "valores": {
+          "recuento": 0
+        }
+      },
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "defecto_origen_id": "defecto:verificacion-pendiente"
+    }
+  ],
+  "diagnosticos_entrada": [],
+  "fallos": [],
+  "cobertura": {
+    "estado": "completa",
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "e2b2bd59f9164760898dac249586dc30f1f5538cd90e3454a7d35d36d162b50b"
+      },
+      {
+        "ruta": "verificacion.sysml",
+        "estado": "presente",
+        "sha256": "29e937d1e6ca69b6b200c07fe3718c2b48cb217887c8132ddd62fd38652a14a2"
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:atributos:Vehiculo",
+        "forma": "atributos_propios",
+        "ambito_id": "a:propietario:Vehiculo",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verificaciones:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      }
+    ],
+    "fragmentos": [],
+    "limites": []
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 2,
+      "incumple": 1,
+      "no_evaluable": 0,
+      "no_aplicable": 1
+    },
+    "hallazgos": 1,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 7,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 1,
+          "incumple": 1,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 1,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 1
+        }
+      }
+    ]
+  }
+}

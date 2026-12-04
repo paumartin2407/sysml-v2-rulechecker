@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta del proceso local de análisis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_esquema", "id_solicitud", "estado", "ejecucion_estado", "artefactos", "error"],
+  "properties": {
+    "version_esquema": { "const": "1.0.0" },
+    "id_solicitud": { "type": "string", "minLength": 1 },
+    "estado": { "enum": ["informe", "rechazada", "fallida"] },
+    "ejecucion_estado": { "oneOf": [{ "enum": ["finalizada", "detenida", "fallida"] }, { "type": "null" }] },
+    "artefactos": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false,
+          "required": ["modelo", "informe"],
+          "properties": {
+            "modelo": { "const": "modelo-adaptado.json" },
+            "informe": { "const": "informe.json" }
+          }
+        }
+      ]
+    },
+    "error": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false,
+          "required": ["codigo", "etapa", "mensaje"],
+          "properties": {
+            "codigo": { "enum": ["SOLICITUD_INVALIDA", "REVISION_INVALIDA", "PERFIL_INVALIDO", "INSTALACION_INVALIDA", "ANALISIS_FALLIDO", "MOTOR_FALLIDO", "INFORME_INVALIDO"] },
+            "etapa": { "enum": ["entrada", "adaptador", "motor"] },
+            "mensaje": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    }
+  }
+}

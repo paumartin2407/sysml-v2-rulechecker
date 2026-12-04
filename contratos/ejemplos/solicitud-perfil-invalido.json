@@ -1,0 +1,7 @@
+{
+  "version_esquema": "1.0.0",
+  "id_solicitud": "ejemplo-dron-03",
+  "revision_dir": "dron-completo",
+  "perfil": "perfil-invalido.json",
+  "salida_dir": "salidas/ejemplo-dron-03"
+}

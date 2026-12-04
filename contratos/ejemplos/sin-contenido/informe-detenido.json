@@ -1,0 +1,206 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "fixture",
+  "ejecucion": {
+    "id": "fixture:detenido",
+    "inicio_utc": "2026-12-03T00:00:00Z",
+    "fin_utc": "2026-12-03T00:00:01Z",
+    "estado": "detenida",
+    "revision_id": "sha256:c91ff294d09b10610c0c6518f0d821c6f8658710c4d28edffde0253a9beeb384",
+    "manifiesto_sha256": "7a214140451413d70142265a8edaf205200fad73dcf95d817aae9add13bfe25d",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "contrato-ilustrativo",
+      "motor": "contrato-ilustrativo",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "informe-dron",
+    "reglas_activas": {
+      "E01": false,
+      "E02": false,
+      "E03": false,
+      "E04": false,
+      "E05": false,
+      "T01": false,
+      "T02": true,
+      "T03": false,
+      "P01": true,
+      "P02": true
+    },
+    "politicas": {
+      "T01": [],
+      "T02": [
+        "Dron::autonomia",
+        "Dron::pendienteVerificacion"
+      ],
+      "T03": [],
+      "P01": [
+        {
+          "definicion": "Dron::Vehiculo",
+          "atributos": [
+            "masa"
+          ]
+        }
+      ],
+      "P02": []
+    }
+  },
+  "contextos": [],
+  "resultados": [],
+  "reglas_no_seleccionadas": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "T01",
+    "T03"
+  ],
+  "hallazgos": [],
+  "diagnosticos_entrada": [
+    {
+      "id": "diag:sin-contenido",
+      "origen": "entrada",
+      "codigo": "SIN_CONTENIDO_UTILIZABLE",
+      "clase": "interpretacion",
+      "severidad": "error",
+      "mensaje": "No se obtuvo ningún elemento utilizable del archivo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "afectaciones_ids": [
+        "a:archivo:modelo.sysml"
+      ]
+    }
+  ],
+  "fallos": [],
+  "cobertura": {
+    "estado": "sin_contenido",
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "1fce08c3e1a5e2761b1f75f350d1f2fb2618662b39ff29ac3e34740fff61bd0a"
+      }
+    ],
+    "busquedas": [],
+    "fragmentos": [
+      {
+        "archivo": "modelo.sysml",
+        "posicion": null,
+        "clase": "no_interpretable",
+        "descripcion": "No se reconoció contenido utilizable"
+      }
+    ],
+    "limites": [
+      "Sin elementos utilizables; no se iniciaron comprobaciones"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 0,
+      "incumple": 0,
+      "no_evaluable": 0,
+      "no_aplicable": 0
+    },
+    "hallazgos": 0,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 7,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      }
+    ]
+  }
+}

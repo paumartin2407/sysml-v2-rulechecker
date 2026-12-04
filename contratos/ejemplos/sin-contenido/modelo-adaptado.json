@@ -1,0 +1,79 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "fixture",
+  "revision": {
+    "id": "sha256:c91ff294d09b10610c0c6518f0d821c6f8658710c4d28edffde0253a9beeb384",
+    "manifiesto_sha256": "7a214140451413d70142265a8edaf205200fad73dcf95d817aae9add13bfe25d",
+    "perfil_lenguaje": "prototipo_dron_2026_08",
+    "ambito_declarado_completo": true,
+    "archivos": [
+      {
+        "ruta": "modelo.sysml",
+        "estado": "presente",
+        "sha256": "1fce08c3e1a5e2761b1f75f350d1f2fb2618662b39ff29ac3e34740fff61bd0a"
+      }
+    ]
+  },
+  "herramientas": {
+    "analizador": "piloto-sysml-v2",
+    "version_analizador": "2026-08/0.62.0",
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "version_adaptador": "contrato-ilustrativo"
+  },
+  "importacion": {
+    "estado": "sin_contenido",
+    "biblioteca_cargada": true,
+    "elementos_utilizables": []
+  },
+  "ambitos": [
+    {
+      "id": "a:revision",
+      "clase": "revision",
+      "padre_id": null,
+      "objeto_id": null,
+      "archivo": null
+    },
+    {
+      "id": "a:archivo:modelo.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "modelo.sysml"
+    }
+  ],
+  "elementos": [],
+  "relaciones": [],
+  "referencias": [],
+  "dependencias": [],
+  "diagnosticos": [
+    {
+      "id": "diag:sin-contenido",
+      "origen": "entrada",
+      "codigo": "SIN_CONTENIDO_UTILIZABLE",
+      "clase": "interpretacion",
+      "severidad": "error",
+      "mensaje": "No se obtuvo ningún elemento utilizable del archivo",
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "afectaciones": [
+        {
+          "clase": "ambito",
+          "id": "a:archivo:modelo.sysml",
+          "certeza": "posible",
+          "metodo": "indeterminada"
+        }
+      ]
+    }
+  ],
+  "busquedas": [],
+  "fragmentos": [
+    {
+      "archivo": "modelo.sysml",
+      "posicion": null,
+      "clase": "no_interpretable",
+      "descripcion": "No se reconoció contenido utilizable",
+      "diagnostico_id": "diag:sin-contenido"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Solicitud local de análisis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_esquema", "id_solicitud", "revision_dir", "perfil", "salida_dir"],
+  "properties": {
+    "version_esquema": { "const": "1.0.0" },
+    "id_solicitud": { "type": "string", "minLength": 1 },
+    "revision_dir": { "type": "string", "minLength": 1 },
+    "perfil": { "type": "string", "minLength": 1 },
+    "salida_dir": { "type": "string", "minLength": 1 }
+  }
+}
