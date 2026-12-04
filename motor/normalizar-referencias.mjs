@@ -42,7 +42,7 @@ export function normalizarReferencias({raw,caseDir,elements,scopeForOwner,librar
       {rol:'componente',referencia_id:endRefs.get('componente')?.id??null,destino_id:endRefs.get('componente')?.destino_id??null}];
     relations.push({id:rid(r.id),clase:r.tipo,metatipo:r.metatipo,nombre:r.nombre,propietario_id:eid(r.dueno_id),
       ambito_id:scopeForOwner(r.dueno_id,r.archivo),archivo:r.archivo,posicion:pos(r.posicion),
-      integridad:ends.every(e=>e.destino_id)?'completa':'parcial',extremos:ends});
+      integridad:match && (r.tipo!=='verificacion'||r.caso_verificacion)?'completa':'parcial',extremos:ends});
   }
   for(const [index,t] of (raw.tipados??[]).entries()){
     const owner=modelElements.get(eid(t.feature_id));

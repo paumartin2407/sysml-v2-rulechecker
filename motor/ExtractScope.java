@@ -62,7 +62,7 @@ public class ExtractScope extends SysMLUtil {
   void collect(EObject o) {
     if(!(o instanceof Element e)) return;
     boolean normal = e.getDeclaredName()!=null && !(o instanceof SatisfyRequirementUsage) && (o instanceof org.omg.sysml.lang.sysml.Package || o instanceof PartDefinition || o instanceof AttributeDefinition || o instanceof AttributeUsage || o instanceof PartUsage || o instanceof RequirementUsage || o instanceof VerificationCaseUsage);
-    boolean relation = o instanceof SatisfyRequirementUsage || o instanceof RequirementVerificationMembership;
+    boolean relation = o instanceof SatisfyRequirementUsage || o instanceof RequirementVerificationMembership || o instanceof ConnectionUsage;
     if(!normal && !relation)return;
     String f=file(o); if(f==null)return;
     Map<String,Object> position=loc(o);
@@ -81,6 +81,12 @@ public class ExtractScope extends SysMLUtil {
     refs.add(map("id",fromId+"/"+role,"relacion",fromId,"rol",role,"destino",target,"estado",status,"destino_observado", e!=null && !e.eIsProxy() ? e.getQualifiedName() : null,"archivo",file(from),"posicion",where,"texto_fuente",sourceText));
   }
   void relation(EObject o) {
+    if(o instanceof ConnectionUsage c) {
+      Element source=c.getSource().size()==1?c.getSource().get(0):null;
+      Element destination=c.getTarget().size()==1?c.getTarget().get(0):null;
+      reference(o,"origen",source); reference(o,"destino",destination);
+      relations.add(map("id",id(o),"tipo","conexion","metatipo",o.eClass().getName(),"nombre",c.getDeclaredName(),"archivo",file(o),"posicion",loc(o),"origen",target(source),"destino",target(destination),"dueno_id",target(c.getOwningNamespace()),"numero_origenes",c.getSource().size(),"numero_destinos",c.getTarget().size()));
+    }
     if(o instanceof SatisfyRequirementUsage s) {
       reference(o,"requisito",s.getSatisfiedRequirement()); reference(o,"componente",s.getSatisfyingFeature());
       relations.add(map("id",id(o),"tipo","satisfaccion","metatipo",o.eClass().getName(),"nombre",s.getDeclaredName(),"archivo",file(o),"posicion",loc(o),"requisito",target(s.getSatisfiedRequirement()),"componente",target(s.getSatisfyingFeature()),"dueno_id",target(s.getOwningNamespace())));

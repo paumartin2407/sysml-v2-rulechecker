@@ -55,4 +55,16 @@ La batería ejecuta el piloto real y valida cada informe JSON:
 node motor/comprobar-t02.mjs <jar-piloto> <sysml.library>
 ```
 
-Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las demás reglas todavía requieren su implementación y aceptación completas.
+Usa el dron de cuatro archivos para vínculo presente, ausencia certificada y requisito fuera de política; `tipos_ausentes` para una dependencia parcial; un `verify` roto; un nombre de política ausente y otro duplicado entre archivos; y `tipo_part_invalido` para comprobar que un error ajeno al vínculo no impide decidir. T02 acredita vínculos **modelados**, no la ejecución real de una prueba ni la satisfacción física del requisito. Las reglas distintas de E01, E02, E03 y T02 todavía requieren su implementación y aceptación completas.
+
+## E02 y E03: extremos de relaciones
+
+El extractor obtiene las conexiones `ConnectionUsage` del piloto y sus listas semánticas `source` y `target`; los proxies y destinos no representados no se convierten en destinos resueltos. El adaptador solo interpreta las formas `connection [nombre] connect A to B;` con nombres simples o cualificados y `connection [nombre];`. La segunda forma es una relación interpretable sin extremos; E02 la declara `incumple`. Una referencia escrita sin resolver sigue contando como rol presente en E02 y produce `no_evaluable` en E03. Las formas distintas y la recuperación sintáctica parcial quedan sin evaluar. Las satisfacciones y verificaciones usan sus referencias escritas y, para el caso de verificación, su contención EMF. Un diagnóstico sintáctico que no se atribuye a una relación se conserva como fragmento no interpretable, sin crear una relación.
+
+Cada relación y cada rol tienen un certificado propio con fuente, ámbitos, bloqueos y diagnósticos; E03 compara el metatipo semántico del destino con la tabla del catálogo. La ausencia demostrada de un extremo no crea un destino que clasificar y se registra como `no_aplicable`. El adaptador y el motor de este comportamiento se identifican como `0.5.0`; los identificadores siguen siendo locales a la revisión. Esta implementación no acredita otras formas de conexión, encadenamientos de características, destinos externos no representados ni conformidad general del lenguaje.
+
+```powershell
+node motor/comprobar-e02-e03.mjs <jar-piloto> <sysml.library>
+```
+
+La batería ejecuta el piloto en los cuatro archivos del dron y variantes con conexión sin extremos, categoría incorrecta, referencia no resuelta, sintaxis parcial, fragmento rechazado, dependencia ausente y error independiente. Valida el modelo y el informe de cada caso y prueba el lanzador completo en el caso base. Puede ejecutarse un caso aislado añadiendo su nombre como tercer argumento.

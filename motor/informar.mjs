@@ -1,12 +1,13 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
+import {rolesPorClase} from './certificar-extremos.mjs';
 
 const dir=resolve(process.argv[2] ?? '');
 const model=JSON.parse(readFileSync(join(dir,'modelo-adaptado.json')));
 const profile=JSON.parse(readFileSync(join(dir,'perfil.json')));
 const stopped=model.importacion.estado==='sin_contenido';
 const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
-const supported=['E01','T02','P01','P02'];
+const supported=['E01','E02','E03','T02','P01','P02'];
 for(const rule of rules) if(!stopped && profile.reglas_activas[rule] && !supported.includes(rule)) throw new Error(`Regla aún no implementada: ${rule}`);
 if(!stopped && profile.politicas.P02.length) throw new Error('P02 con política aún no implementada');
 const contexts=[], results=[], findings=[];
@@ -26,8 +27,8 @@ const context=(source,clase)=>{
 };
 const evidence=(elems=[],rels=[],referenceIds=[],searchIds=[],diagIds=[],parameters={},values={})=>({
   elementos_ids:elems,relaciones_ids:rels,referencias_ids:referenceIds,busquedas_ids:searchIds,diagnosticos_ids:diagIds,parametros:parameters,valores:values});
-const add=(rule,source,sourceClass,state,reason,ev,searches=[],diagIds=[],blocks=[])=>{
-  const ctx=context(source,sourceClass), id=`res:${rule}:${source.id}`;
+const add=(rule,source,sourceClass,state,reason,ev,searches=[],diagIds=[],blocks=[],suffix='')=>{
+  const ctx=context(source,sourceClass), id=`res:${rule}:${source.id}${suffix}`;
   const coverageState=state==='no_aplicable'?'no_requerida':state==='no_evaluable'?'insuficiente':'suficiente';
   const result={id,regla:rule,version_regla:'1.0.0',contexto_id:ctx,estado:state,
     motivo:reason?{codigo:reason[0],descripcion:reason[1]}:null,evidencia:ev,
@@ -35,11 +36,11 @@ const add=(rule,source,sourceClass,state,reason,ev,searches=[],diagIds=[],blocks
   results.push(result);
   if(state==='incumple'||state==='no_evaluable') findings.push({id:`hallazgo:${id}`,resultado_id:id,diagnostico_id:null,
     regla:rule,version_regla:'1.0.0',categoria:rule.startsWith('T')?'trazabilidad':rule.startsWith('P')?'propiedades':'estructura',
-    contexto_id:ctx,severidad:state==='no_evaluable'?'informacion':rule==='E01'?'error':'advertencia',mensaje:reason[1],
+    contexto_id:ctx,severidad:state==='no_evaluable'?'informacion':['E01','E02','E03'].includes(rule)?'error':'advertencia',mensaje:reason[1],
     condiciones_aplicacion:`Regla ${rule} seleccionada y contexto incluido en su política`,evidencia:ev,
     archivo:source.archivo,posicion:source.posicion,defecto_origen_id:rule==='E01'&&state==='incumple'?source.id:null});
 };
-if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase))){
+if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.filter(r=>['extremo','tipo_escrito'].includes(r.clase)&&relations.get(r.origen_id)?.clase!=='conexion')){
   const search=model.busquedas.find(b=>b.forma==='resolucion_referencia'&&b.id===`b:resolver:${ref.id}`);
   if(!search) throw new Error(`Sin certificado E01 para ${ref.id}`);
   const found=(ref.estado==='resuelta_modelo'||ref.estado==='resuelta_biblioteca')&&search.estado==='exhaustiva';
@@ -52,6 +53,43 @@ if(!stopped && profile.reglas_activas.E01) for(const ref of model.referencias.fi
   add('E01',ref,'referencia',found?'cumple':bad?'incumple':'no_evaluable',why,
     evidence([],[],[ref.id],[search.id],related,{clase:ref.clase,texto_escrito:ref.texto_escrito},
       {estado:ref.estado,candidatos_visibles:search.candidatos,candidatos_biblioteca:search.candidatos_biblioteca??[]}),[search.id],related,blocks);
+}
+if(!stopped) for(const relation of model.relaciones){
+  const spec=rolesPorClase[relation.clase]; if(!spec)continue;
+  const roleNames=Object.keys(spec), roleData=roleNames.map(role=>{
+    const end=relation.extremos.find(x=>x.rol===role), ref=refs.get(end?.referencia_id);
+    const present=role==='caso_verificacion'?!!end?.destino_id:!!ref?.texto_escrito;
+    return {rol:role,presente:present,referencia_id:end?.referencia_id??null,destino_id:end?.destino_id??null,metatipo:elements.get(end?.destino_id)?.metatipo??null};
+  });
+  const search=model.busquedas.find(b=>b.id===`b:e02:${relation.id}`);
+  const localDiagIds=model.diagnosticos.filter(d=>d.archivo===relation.archivo&&d.posicion&&relation.posicion&&
+    d.posicion.desplazamiento>=relation.posicion.desplazamiento&&d.posicion.desplazamiento<=relation.posicion.desplazamiento+relation.posicion.longitud).map(d=>d.id);
+  if(profile.reglas_activas.E02){
+    if(!search)throw new Error(`Sin certificado E02 para ${relation.id}`);
+    const missing=roleData.filter(x=>!x.presente),state=search.estado!=='exhaustiva'?'no_evaluable':missing.length?'incumple':'cumple';
+    const reason=state==='cumple'?null:state==='incumple'?['extremo_ausente','Falta un rol obligatorio de la relación']:
+      ['relacion_parcial','No se puede determinar la integridad de la relación'];
+    add('E02',relation,'relacion',state,reason,evidence(roleData.map(x=>x.destino_id).filter(Boolean),[relation.id],roleData.map(x=>x.referencia_id).filter(Boolean),[search.id],localDiagIds,{},
+      {integridad:relation.integridad,roles:roleData}),[search.id],search.diagnosticos_relevantes,state==='no_evaluable'?search.bloqueos:[]);
+  }
+  let relationContextUsed=false;
+  if(profile.reglas_activas.E03) for(const role of roleData){
+    const check=model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${role.rol}`);
+    if(!check)throw new Error(`Sin certificado E03 para ${relation.id}/${role.rol}`);
+    const state=!role.presente&&search.estado==='exhaustiva'?'no_aplicable':check.estado!=='exhaustiva'?'no_evaluable':role.metatipo===spec[role.rol]?'cumple':'incumple';
+    const reason=state==='cumple'?null:state==='incumple'?['categoria_incorrecta','El metatipo semántico del extremo no coincide con la categoría permitida']:
+      state==='no_aplicable'?['extremo_ausente','No hay extremo al que aplicar la tabla de categorías']:
+      ['extremo_indeterminado','No se puede acreditar el destino y su categoría'];
+    const roleRef=refs.get(role.referencia_id),source=roleRef??relation;
+    if(!roleRef&&relationContextUsed)continue;
+    if(!roleRef)relationContextUsed=true;
+    const groupedSearches=!roleRef&&role.rol!=='caso_verificacion'?roleData.filter(x=>!x.referencia_id&&x.rol!=='caso_verificacion').map(x=>model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${x.rol}`)).filter(Boolean):[check];
+    const groupedIds=groupedSearches.map(x=>x.id),groupedDiags=[...new Set(groupedSearches.flatMap(x=>x.diagnosticos_relevantes))];
+    const groupedBlocks=groupedSearches.flatMap(x=>x.bloqueos);
+    add('E03',source,roleRef?'referencia':'relacion',state,reason,evidence(role.destino_id?[role.destino_id]:[],[relation.id],role.referencia_id?[role.referencia_id]:[],groupedIds,localDiagIds,{},
+      {rol:role.rol,metatipo_permitido:spec[role.rol],metatipo_observado:role.metatipo,
+       roles_sin_referencia:roleRef?[]:roleData.filter(x=>!x.referencia_id&&x.rol!=='caso_verificacion').map(x=>x.rol)}),groupedIds,groupedDiags,state==='no_evaluable'?groupedBlocks:[],`:${role.rol}`);
+  }
 }
 if(!stopped && profile.reglas_activas.T02){
   const policyNames=new Set(profile.politicas.T02);
@@ -129,7 +167,7 @@ const notSelected=rules.filter(r=>!profile.reglas_activas[r]);
 const report={version_esquema:'1.0.0',procedencia:'ejecucion',ejecucion:{id:`run:${model.revision.id.slice(7,19)}`,inicio_utc:now,fin_utc:now,estado:stopped?'detenida':'finalizada',
   revision_id:model.revision.id,manifiesto_sha256:model.revision.manifiesto_sha256,versiones:{analizador:'piloto-sysml-v2/2026-08/0.62.0',
     jar_sha256:model.herramientas.jar_sha256,biblioteca_sha256:model.herramientas.biblioteca_sha256,adaptador:model.herramientas.version_adaptador,
-    motor:'0.4.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
+    motor:'0.5.0',catalogo:'1.0.0'}},configuracion_efectiva:profile,contextos:contexts,resultados:results,
   reglas_no_seleccionadas:notSelected,hallazgos:findings,
   diagnosticos_entrada:model.diagnosticos.map(d=>({id:d.id,origen:d.origen,codigo:d.codigo,clase:d.clase,severidad:d.severidad,mensaje:d.mensaje,
     archivo:d.archivo,posicion:d.posicion,afectaciones_ids:d.afectaciones.map(x=>x.id)})),fallos:[],
