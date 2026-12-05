@@ -106,6 +106,13 @@ function renderCobertura(report){
     <h3>Límites declarados</h3>${coverage.limites.length?`<ul>${coverage.limites.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>`:'<p>Sin límites adicionales registrados.</p>'}</section>`;
 }
 
+const renderComparacion=id=>`<section class="card" id="comparacion" data-actual="${escape(id)}">
+  <h2>Comparar ejecuciones</h2><p>Elija una ejecución anterior con informe para contrastarla con esta.
+  Un aviso desaparecido solo se clasifica como resuelto cuando ambas comprobaciones son concluyentes.</p>
+  <label for="comparacion-anterior">Ejecución anterior</label><select id="comparacion-anterior"></select>
+  <button id="comparar-ejecuciones" type="button">Comparar</button>
+  <p id="estado-comparacion" role="status" class="muted"></p><div id="resultado-comparacion"></div></section>`;
+
 export function renderResultado(id,response,model,report){
   const status=response.estado==='informe'?`Informe ${pill(response.ejecucion_estado)}`:
     response.estado==='rechazada'?`Entrada ${pill('rechazada')}`:`Ejecución ${pill('fallida')}`;
@@ -116,7 +123,7 @@ export function renderResultado(id,response,model,report){
   const body=report?`${renderResumen(id,model,report)}<section class="card"><h2>Reglas no seleccionadas</h2>
     ${report.reglas_no_seleccionadas.length?`<p>${report.reglas_no_seleccionadas.map(item=>`<code>${escape(item)}</code>`).join(' · ')}</p>`:'<p>Todas las reglas seleccionadas.</p>'}</section>
     ${renderHallazgos(id,report,contexts)}${renderFichas(report)}${renderResultados(id,report,contexts)}${renderDiagnosticos(id,report)}
-    ${renderFallos(report,contexts)}${renderCobertura(report)}`:'';
+    ${renderFallos(report,contexts)}${renderCobertura(report)}${renderComparacion(id)}`:'';
   const warning=report?'<p id="aviso-revision" class="card" role="alert" hidden>Los archivos cargados no coinciden con la revisión de este informe. Los resultados siguen vinculados a su revisión original.</p>':'';
   const viewer=report?'<dialog id="visor-fuente" aria-label="Archivo del modelo"><form method="dialog"><button>Cerrar fuente</button></form><h2 id="titulo-fuente">Fuente</h2><pre id="contenido-fuente"></pre></dialog>':'';
   const css=`<style>.tabla{overflow-x:auto}#filtros-hallazgos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1rem 0}

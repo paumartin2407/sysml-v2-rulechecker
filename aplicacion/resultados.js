@@ -35,6 +35,57 @@ function updateRevisionWarning(){
   warning.hidden=!revisionVisibleDifiere(current,document.querySelector('main')?.dataset.revisionId);
 }
 
+async function initComparison(){
+  const section=document.querySelector('#comparacion');
+  if(!section) return;
+  const current=section.dataset.actual,select=document.querySelector('#comparacion-anterior');
+  const status=document.querySelector('#estado-comparacion'),output=document.querySelector('#resultado-comparacion');
+  try{
+    const response=await fetch('/api/ejecuciones');
+    if(!response.ok) throw new Error(`HTTP ${response.status}`);
+    const list=(await response.json()).ejecuciones.filter(item=>item.id_ejecucion!==current&&item.estado==='informe');
+    for(const item of list){
+      const option=document.createElement('option');
+      option.value=item.id_ejecucion;
+      option.textContent=`${item.perfil_nombre??'Sin perfil'} · ${item.id_ejecucion}`;
+      select.append(option);
+    }
+    if(!list.length){status.textContent='No hay otra ejecución con informe';return;}
+    document.querySelector('#comparar-ejecuciones').addEventListener('click',async()=>{
+      status.textContent='Comparando…';
+      output.replaceChildren();
+      try{
+        const url=`/api/comparacion?anterior=${encodeURIComponent(select.value)}&actual=${encodeURIComponent(current)}`;
+        const result=await fetch(url);
+        if(!result.ok) throw new Error(`HTTP ${result.status}`);
+        const data=await result.json();
+        const counts=new Map();
+        for(const item of data.correspondencias) counts.set(item.clase,(counts.get(item.clase)??0)+1);
+        status.textContent=`Comparación: ${data.correspondencias.length} correspondencias · `+
+          [...counts].map(([key,value])=>`${key}: ${value}`).join(' · ');
+        for(const warning of data.avisos){
+          const note=document.createElement('p');note.textContent=warning;output.append(note);
+        }
+        const table=document.createElement('table');
+        const head=document.createElement('thead');head.innerHTML='<tr><th>Regla</th><th>Clasificación</th><th>Estados</th><th>Motivo y evidencia</th></tr>';
+        table.append(head);
+        const body=document.createElement('tbody');
+        for(const item of data.correspondencias){
+          const row=document.createElement('tr');
+          for(const value of [item.regla??'Entrada',item.clase,`${item.estado_anterior??'—'} → ${item.estado_actual??'—'}`,item.motivo]){
+            const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+          }
+          const details=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');
+          summary.textContent='Ver evidencias';
+          pre.textContent=JSON.stringify({anterior:item.evidencia_anterior,actual:item.evidencia_actual},null,2);
+          details.append(summary,pre);row.lastElementChild.append(details);body.append(row);
+        }
+        table.append(body);output.append(table);
+      }catch(error){status.textContent=`No se pudo comparar: ${error.message}`;}
+    });
+  }catch(error){status.textContent=`No se pudo cargar el historial: ${error.message}`;}
+}
+
 async function openSource(anchor){
   const dialog=document.querySelector('#visor-fuente');
   const title=document.querySelector('#titulo-fuente');
@@ -73,6 +124,7 @@ function init(){
   });
   updateFilters();
   updateRevisionWarning();
+  void initComparison();
   window.addEventListener('pageshow',updateRevisionWarning);
 }
 
