@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "fecha_fijacion": "2026-12-05",
+  "origen": "Controles adicionales diseñados después de observar las discrepancias originales; no son batería ciega.",
+  "etiquetas": [
+    {
+      "caso": "verificacion_otro_nombre",
+      "regla": "E01",
+      "selector": {
+        "clase": "referencia",
+        "texto_escrito": "requisitoInexistente"
+      },
+      "estado": "incumple"
+    },
+    {
+      "caso": "conexion_otro_nombre",
+      "regla": "E03",
+      "selector": {
+        "clase": "relacion",
+        "nombre": "red",
+        "rol": "destino"
+      },
+      "estado": "no_evaluable"
+    },
+    {
+      "caso": "definicion_ambigua_otro_nombre",
+      "regla": "P01",
+      "selector": {
+        "clase": "politica",
+        "nombre": "Flota::Plataforma"
+      },
+      "estado": "no_evaluable"
+    },
+    {
+      "caso": "definicion_ambigua_otro_nombre",
+      "regla": "P02",
+      "selector": {
+        "clase": "politica",
+        "nombre": "Flota::Plataforma"
+      },
+      "estado": "no_evaluable"
+    },
+    {
+      "caso": "definicion_unica_otro_nombre",
+      "regla": "P01",
+      "selector": {
+        "clase": "elemento",
+        "nombre_cualificado": "Flota::Plataforma"
+      },
+      "estado": "incumple"
+    },
+    {
+      "caso": "definicion_unica_otro_nombre",
+      "regla": "P02",
+      "selector": {
+        "clase": "elemento",
+        "nombre_cualificado": "Flota::Plataforma::rotor"
+      },
+      "estado": "cumple"
+    }
+  ]
+}

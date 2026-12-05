@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "archivos": [
+    {
+      "ruta": "casos/conexion_otro_nombre/ensayos.sysml",
+      "sha256": "bd886b468b937dd94e34df70ca2d0d577f8c305538b255d7b1b48f27bd41e39b"
+    },
+    {
+      "ruta": "casos/conexion_otro_nombre/flota.sysml",
+      "sha256": "95f16519c97a21cbc3db3373c35720efc6d1e9f1cf7112c9a39dc72fbe32e7f8"
+    },
+    {
+      "ruta": "casos/conexion_otro_nombre/modulos.sysml",
+      "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+    },
+    {
+      "ruta": "casos/conexion_otro_nombre/objetivos.sysml",
+      "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+    },
+    {
+      "ruta": "casos/conexion_otro_nombre/perfil.json",
+      "sha256": "70d3424e6ba23fea7d48f4d793c362ff466ece7fa04e330c0b9b0dfce855d371"
+    },
+    {
+      "ruta": "casos/conexion_otro_nombre/revision.json",
+      "sha256": "1f9a2c87d04d99650ff8f4b61e6a7a63a34247918bedc9bd446029d33c2bc6e0"
+    },
+    {
+      "ruta": "casos/definicion_ambigua_otro_nombre/ensayos.sysml",
+      "sha256": "bd886b468b937dd94e34df70ca2d0d577f8c305538b255d7b1b48f27bd41e39b"
+    },
+    {
+      "ruta": "casos/definicion_ambigua_otro_nombre/flota.sysml",
+      "sha256": "15ed45eb97665b2c9c3e03a8e67321885d1c73f0a92b84a014052a3d00e2ebef"
+    },
+    {
+      "ruta": "casos/definicion_ambigua_otro_nombre/modulos.sysml",
+      "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+    },
+    {
+      "ruta": "casos/definicion_ambigua_otro_nombre/objetivos.sysml",
+      "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+    },
+    {
+      "ruta": "casos/definicion_ambigua_otro_nombre/perfil.json",
+      "sha256": "cb46a2df3842daca337bdf1ed0f49f620528c06731c8a73d8faf5bbee98f0fc2"
+    },
+    {
+      "ruta": "casos/definicion_ambigua_otro_nombre/revision.json",
+      "sha256": "c8e9bc9698b11648c505077dd7cf11436c3b63924037f1f84ec30810a61e753c"
+    },
+    {
+      "ruta": "casos/definicion_unica_otro_nombre/ensayos.sysml",
+      "sha256": "bd886b468b937dd94e34df70ca2d0d577f8c305538b255d7b1b48f27bd41e39b"
+    },
+    {
+      "ruta": "casos/definicion_unica_otro_nombre/flota.sysml",
+      "sha256": "a42977d3d082d28509557ed66ee025fb3f2328d462e1cc2750d02838f7b22a97"
+    },
+    {
+      "ruta": "casos/definicion_unica_otro_nombre/modulos.sysml",
+      "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+    },
+    {
+      "ruta": "casos/definicion_unica_otro_nombre/objetivos.sysml",
+      "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+    },
+    {
+      "ruta": "casos/definicion_unica_otro_nombre/perfil.json",
+      "sha256": "cb46a2df3842daca337bdf1ed0f49f620528c06731c8a73d8faf5bbee98f0fc2"
+    },
+    {
+      "ruta": "casos/definicion_unica_otro_nombre/revision.json",
+      "sha256": "1b1c70e1b31cce409247fb2c73839ed47a02200273e0e4ad07c176fe44a0cf65"
+    },
+    {
+      "ruta": "casos/verificacion_otro_nombre/ensayos.sysml",
+      "sha256": "ff7fbfb208a8527f9de84431dbe461d29ba15a04372ca24dd4c3423b41b94070"
+    },
+    {
+      "ruta": "casos/verificacion_otro_nombre/flota.sysml",
+      "sha256": "89e6143f3e4694a17fec9fa92b57cd9a6303365e823b8a0202db84f65af2a9e9"
+    },
+    {
+      "ruta": "casos/verificacion_otro_nombre/modulos.sysml",
+      "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+    },
+    {
+      "ruta": "casos/verificacion_otro_nombre/objetivos.sysml",
+      "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+    },
+    {
+      "ruta": "casos/verificacion_otro_nombre/perfil.json",
+      "sha256": "70d3424e6ba23fea7d48f4d793c362ff466ece7fa04e330c0b9b0dfce855d371"
+    },
+    {
+      "ruta": "casos/verificacion_otro_nombre/revision.json",
+      "sha256": "16af7a5cb8e2ad72cb9724d0229ff89ad084ab60f598121af0f35bcbaf5268d7"
+    },
+    {
+      "ruta": "etiquetas.json",
+      "sha256": "fd506c5de6a188923b9df8b65a02055b2658b0ba38cc2b40aeca838e1cb3577e"
+    }
+  ]
+}
