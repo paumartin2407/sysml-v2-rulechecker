@@ -1,0 +1,302 @@
+{
+  "fecha": "2026-12-05T16:17:46.900Z",
+  "commit": "5f9bc13063c41fa6ef329008340a793d87d8acd3",
+  "etiquetas_sha256": "fd506c5de6a188923b9df8b65a02055b2658b0ba38cc2b40aeca838e1cb3577e",
+  "sellado_sha256": "9efebd8b316b96a5a4605ff7991db68d7b693af14468cab09d3e3661c1007fbe",
+  "origen": "Controles adicionales posteriores a las correcciones; no son batería ciega.",
+  "resumen": {
+    "casos": 4,
+    "etiquetas": 6,
+    "coinciden": 6,
+    "discrepan": 0
+  },
+  "resultados": [
+    {
+      "caso": "verificacion_otro_nombre",
+      "regla": "E01",
+      "selector": {
+        "clase": "referencia",
+        "texto_escrito": "requisitoInexistente"
+      },
+      "esperado": "incumple",
+      "observado": "incumple",
+      "coincide": true,
+      "resultado_id": "res:E01:ref:ensayos.sysml#RequirementVerificationMembership@167:requisito",
+      "motivo": {
+        "codigo": "destino_invalido",
+        "descripcion": "La referencia no tiene destino visible en el ámbito certificado"
+      },
+      "bloqueos": [],
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@167:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@167:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "requisitoInexistente"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      }
+    },
+    {
+      "caso": "conexion_otro_nombre",
+      "regla": "E03",
+      "selector": {
+        "clase": "relacion",
+        "nombre": "red",
+        "rol": "destino"
+      },
+      "esperado": "no_evaluable",
+      "observado": "no_evaluable",
+      "coincide": true,
+      "resultado_id": "res:E03:r:flota.sysml#ConnectionUsage@257:destino",
+      "motivo": {
+        "codigo": "extremo_indeterminado",
+        "descripcion": "No se puede acreditar el destino y su categoría"
+      },
+      "bloqueos": [
+        {
+          "causa": "forma_no_certificada",
+          "id": null,
+          "detalle": "Relación parcialmente recuperada o sin fuente atribuible"
+        },
+        {
+          "causa": "diagnostico",
+          "id": "diag:pilot:0",
+          "detalle": "Diagnóstico que puede afectar a la interpretación de la relación"
+        },
+        {
+          "causa": "atribucion_indeterminada",
+          "id": null,
+          "detalle": "Destino del rol no acreditado en el modelo"
+        },
+        {
+          "causa": "forma_no_certificada",
+          "id": null,
+          "detalle": "Relación parcialmente recuperada o sin fuente atribuible"
+        },
+        {
+          "causa": "diagnostico",
+          "id": "diag:pilot:0",
+          "detalle": "Diagnóstico que puede afectar a la interpretación de la relación"
+        },
+        {
+          "causa": "atribucion_indeterminada",
+          "id": null,
+          "detalle": "Destino del rol no acreditado en el modelo"
+        }
+      ],
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@257"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@257:origen",
+          "b:e03:r:flota.sysml#ConnectionUsage@257:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0",
+          "diag:pilot:1"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": null,
+          "roles_sin_referencia": [
+            "origen",
+            "destino"
+          ]
+        }
+      }
+    },
+    {
+      "caso": "definicion_ambigua_otro_nombre",
+      "regla": "P01",
+      "selector": {
+        "clase": "politica",
+        "nombre": "Flota::Plataforma"
+      },
+      "esperado": "no_evaluable",
+      "observado": "no_evaluable",
+      "coincide": true,
+      "resultado_id": "res:P01:politica:P01:0",
+      "motivo": {
+        "codigo": "definicion_politica_ambigua",
+        "descripcion": "La política P01 identifica 2 definiciones: Flota::Plataforma"
+      },
+      "bloqueos": [
+        {
+          "causa": "atribucion_indeterminada",
+          "id": null,
+          "detalle": "La política P01 identifica 2 definiciones: Flota::Plataforma"
+        }
+      ],
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@88",
+          "e:flota.sysml#PartDefinition@390"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Plataforma",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "candidatos": [
+            "e:flota.sysml#PartDefinition@88",
+            "e:flota.sysml#PartDefinition@390"
+          ]
+        }
+      }
+    },
+    {
+      "caso": "definicion_ambigua_otro_nombre",
+      "regla": "P02",
+      "selector": {
+        "clase": "politica",
+        "nombre": "Flota::Plataforma"
+      },
+      "esperado": "no_evaluable",
+      "observado": "no_evaluable",
+      "coincide": true,
+      "resultado_id": "res:P02:politica:P02:0",
+      "motivo": {
+        "codigo": "definicion_politica_ambigua",
+        "descripcion": "La política P02 identifica 2 definiciones: Flota::Plataforma"
+      },
+      "bloqueos": [
+        {
+          "causa": "atribucion_indeterminada",
+          "id": null,
+          "detalle": "La política P02 identifica 2 definiciones: Flota::Plataforma"
+        }
+      ],
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@88",
+          "e:flota.sysml#PartDefinition@390"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Plataforma",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "candidatos": [
+            "e:flota.sysml#PartDefinition@88",
+            "e:flota.sysml#PartDefinition@390"
+          ]
+        }
+      }
+    },
+    {
+      "caso": "definicion_unica_otro_nombre",
+      "regla": "P01",
+      "selector": {
+        "clase": "elemento",
+        "nombre_cualificado": "Flota::Plataforma"
+      },
+      "esperado": "incumple",
+      "observado": "incumple",
+      "coincide": true,
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@88",
+      "motivo": {
+        "codigo": "atributo_ausente",
+        "descripcion": "Faltan atributos propios: autonomia"
+      },
+      "bloqueos": [],
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@88",
+          "e:flota.sysml#AttributeUsage@118"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@88"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Plataforma",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "peso"
+          ]
+        }
+      }
+    },
+    {
+      "caso": "definicion_unica_otro_nombre",
+      "regla": "P02",
+      "selector": {
+        "clase": "elemento",
+        "nombre_cualificado": "Flota::Plataforma::rotor"
+      },
+      "esperado": "cumple",
+      "observado": "cumple",
+      "coincide": true,
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@149",
+      "motivo": null,
+      "bloqueos": [],
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@88",
+          "e:flota.sysml#PartUsage@149"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@259"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@259:origen",
+          "ref:flota.sysml#ConnectionUsage@259:destino"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Plataforma",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 1
+        }
+      }
+    }
+  ]
+}
