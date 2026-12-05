@@ -20,6 +20,8 @@ La primera entrega se plantea como una aplicación local, accesible desde el nav
 
 El motor de reglas determinará los resultados; la IA ayudará a interpretarlos. Las reglas de calidad del proyecto se distinguirán de las obligaciones del lenguaje. La aplicación no incluirá un editor completo, corrección automática ni simulación física, y no demostrará por sí sola que el sistema satisfaga las necesidades reales.
 
+La [primera integración local](aplicacion/README.md) ya permite cargar una revisión y un perfil, ejecutar el piloto con una sola solicitud y consultar resultados, cobertura y diagnósticos. El resto de funciones de la entrega sigue en desarrollo.
+
 ## Objetivo e hipótesis
 
 El objetivo general es desarrollar y evaluar una herramienta que detecte problemas de estructura y trazabilidad en modelos SysML v2 mediante reglas reproducibles y facilite su revisión con explicaciones basadas en evidencias.

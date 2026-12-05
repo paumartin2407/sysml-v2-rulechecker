@@ -1,0 +1,208 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { spawn, spawnSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderInicio, renderResultado } from './vistas.mjs';
+
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const launcher=join(root,'motor','ejecutar.mjs');
+const validator=join(root,'contratos','validar.mjs');
+const language=JSON.parse(readFileSync(join(root,'config','lenguaje.json'),'utf8')).perfil;
+const defaultProfile=JSON.parse(readFileSync(join(root,'motor','controles-e01-completa','base','perfil.json'),'utf8'));
+const clientScript=readFileSync(join(root,'aplicacion','app.js'));
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const readJson=path=>JSON.parse(readFileSync(path,'utf8'));
+const idPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
+const bodyLimit=25_000_000;
+
+class InputError extends Error {}
+const invalid=message=>{throw new InputError(message);};
+
+function parseArgs(args){
+  const options={};
+  for(let i=0;i<args.length;i+=2){
+    if(!['--jar','--biblioteca','--datos','--puerto'].includes(args[i])||!args[i+1]||options[args[i]]){
+      throw new Error('Uso: node aplicacion/servidor.mjs --jar JAR --biblioteca BIBLIOTECA [--datos DIRECTORIO] [--puerto N]');
+    }
+    options[args[i]]=args[i+1];
+  }
+  if(!options['--jar']||!options['--biblioteca']) throw new Error('Faltan --jar o --biblioteca');
+  const port=options['--puerto']===undefined?8765:Number(options['--puerto']);
+  if(!Number.isInteger(port)||port<0||port>65535) throw new Error('Puerto inválido');
+  return {jar:resolve(options['--jar']),biblioteca:resolve(options['--biblioteca']),
+    datos:resolve(options['--datos']??join(homedir(),'.sysml-v2-rulechecker','ejecuciones')),port};
+}
+
+function safePath(value){
+  if(typeof value!=='string'||!value.endsWith('.sysml')||value.includes('\\')||/[<>:"|?*\x00-\x1f]/u.test(value)||
+    value.split('/').some(part=>!part||part==='.'||part==='..'||part.endsWith(' ')||part.endsWith('.'))){
+    invalid('Cada archivo debe tener una ruta relativa .sysml válida');
+  }
+  return value;
+}
+
+function decodeBase64(value){
+  if(typeof value!=='string'||value.length%4!==0||!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u.test(value)){
+    invalid('El contenido de un archivo no está codificado en base64 válido');
+  }
+  return Buffer.from(value,'base64');
+}
+
+function prepare(body,dataDir){
+  if(!body||typeof body!=='object'||Array.isArray(body)||!Array.isArray(body.archivos)||!body.archivos.length||
+    !Array.isArray(body.archivos_ausentes)||!Array.isArray(body.dependencias)||
+    typeof body.ambito_declarado_completo!=='boolean'||body.perfil===undefined){
+    invalid('Se requieren archivos, ausencias, dependencias, ámbito y perfil');
+  }
+  const seen=new Set(), files=[];
+  for(const item of body.archivos){
+    if(!item||typeof item!=='object') invalid('Archivo de entrada inválido');
+    const ruta=safePath(item.ruta), key=ruta.toLowerCase();
+    if(seen.has(key)) invalid(`Ruta duplicada: ${ruta}`);
+    seen.add(key);
+    files.push({ruta,bytes:decodeBase64(item.contenido_base64)});
+  }
+  const absent=[];
+  for(const item of body.archivos_ausentes){
+    const ruta=safePath(item),key=ruta.toLowerCase();
+    if(seen.has(key)) invalid(`Ruta duplicada: ${ruta}`);
+    seen.add(key);
+    absent.push(ruta);
+  }
+  const id=randomUUID(),dir=join(dataDir,id),revisionDir=join(dir,'revision');
+  mkdirSync(revisionDir,{recursive:true});
+  for(const file of files){
+    const target=join(revisionDir,...file.ruta.split('/'));
+    mkdirSync(dirname(target),{recursive:true});
+    writeFileSync(target,file.bytes,{flag:'wx'});
+  }
+  const manifest={version_esquema:'1.0.0',perfil_lenguaje:language,
+    ambito_declarado_completo:body.ambito_declarado_completo,
+    archivos:[...files.map(file=>({ruta:file.ruta,estado:'presente',sha256:hash(file.bytes)})),
+      ...absent.map(ruta=>({ruta,estado:'ausente',sha256:null}))].sort((a,b)=>a.ruta.localeCompare(b.ruta)),
+    dependencias:body.dependencias};
+  writeFileSync(join(revisionDir,'revision.json'),`${JSON.stringify(manifest,null,2)}\n`);
+  writeFileSync(join(dir,'perfil.json'),`${JSON.stringify(body.perfil,null,2)}\n`);
+  writeFileSync(join(dir,'solicitud.json'),`${JSON.stringify({version_esquema:'1.0.0',id_solicitud:id,
+    revision_dir:'revision',perfil:'perfil.json',salida_dir:'salida'},null,2)}\n`);
+  return {id,dir,revisionDir};
+}
+
+function run(command,args){
+  return new Promise(resolveResult=>{
+    const child=spawn(command,args,{windowsHide:true,stdio:['ignore','pipe','pipe']});
+    const out=[],err=[];
+    let outSize=0,errSize=0,overflow=false,spawnError=null;
+    child.stdout.on('data',chunk=>{out.push(chunk);outSize+=chunk.length;if(outSize>2_000_000){overflow=true;child.kill();}});
+    child.stderr.on('data',chunk=>{err.push(chunk);errSize+=chunk.length;if(errSize>20_000_000){overflow=true;child.kill();}});
+    child.on('error',error=>{spawnError=error;});
+    child.on('close',code=>resolveResult({code:spawnError?null:code,
+      stdout:Buffer.concat(out).toString('utf8'),stderr:`${Buffer.concat(err).toString('utf8')}${spawnError?`\n${spawnError.message}`:''}`,overflow}));
+  });
+}
+
+function validate(kind,path){
+  const result=spawnSync(process.execPath,[validator,kind,path],{encoding:'utf8',windowsHide:true,maxBuffer:2_000_000});
+  return result.status===0&&!result.error;
+}
+
+function localFailure(id){
+  return {version_esquema:'1.0.0',id_solicitud:id,estado:'fallida',ejecucion_estado:null,artefactos:null,
+    error:{codigo:'ANALISIS_FALLIDO',etapa:'adaptador',mensaje:'La aplicación no recibió una respuesta o artefactos válidos del proceso local'}};
+}
+
+function checkedResponse(runResult,input){
+  const lines=runResult.stdout.trim().split(/\r?\n/u);
+  if(runResult.overflow||lines.length!==1) return localFailure(input.id);
+  let response;
+  try{response=JSON.parse(lines[0]);}catch{return localFailure(input.id);}
+  const responsePath=join(input.dir,'respuesta-proceso.json');
+  writeFileSync(responsePath,JSON.stringify(response));
+  if(!validate('respuesta',responsePath)||response.id_solicitud!==input.id||
+    runResult.code!==(response.estado==='informe'?0:response.estado==='rechazada'?2:3)) return localFailure(input.id);
+  if(response.estado==='informe'){
+    const output=join(input.dir,'salida');
+    const modelPath=join(output,response.artefactos.modelo),reportPath=join(output,response.artefactos.informe);
+    if(!existsSync(modelPath)||!existsSync(reportPath)||!validate('modelo',modelPath)||!validate('informe',reportPath)){
+      return localFailure(input.id);
+    }
+    try{
+      const model=readJson(modelPath),report=readJson(reportPath);
+      if(report.ejecucion.estado!==response.ejecucion_estado||report.ejecucion.revision_id!==model.revision.id){
+        return localFailure(input.id);
+      }
+    }catch{return localFailure(input.id);}
+  }
+  return response;
+}
+
+function send(res,status,body,type='text/html; charset=utf-8'){
+  res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  res.end(body);
+}
+function sendJson(res,status,value){send(res,status,JSON.stringify(value),'application/json; charset=utf-8');}
+
+function readBody(req){
+  return new Promise((resolveBody,rejectBody)=>{
+    const chunks=[];
+    let size=0,tooLarge=false;
+    req.on('data',chunk=>{size+=chunk.length;if(size>bodyLimit){tooLarge=true;return;}chunks.push(chunk);});
+    req.on('end',()=>{
+      if(tooLarge) return rejectBody(new InputError('La entrada supera 25 MB'));
+      try{resolveBody(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{rejectBody(new InputError('El cuerpo debe ser JSON válido'));}
+    });
+    req.on('error',rejectBody);
+  });
+}
+
+const options=parseArgs(process.argv.slice(2));
+mkdirSync(options.datos,{recursive:true});
+let busy=false;
+const server=createServer(async(req,res)=>{
+  try{
+    const path=new URL(req.url,'http://127.0.0.1').pathname;
+    if(req.method==='GET'&&path==='/') return send(res,200,renderInicio(defaultProfile,language));
+    if(req.method==='GET'&&path==='/app.js') return send(res,200,clientScript,'text/javascript; charset=utf-8');
+    if(req.method==='POST'&&path==='/api/analisis'){
+      if(busy) return sendJson(res,409,{mensaje:'Ya hay un análisis en curso'});
+      if(!req.headers['content-type']?.startsWith('application/json')) return sendJson(res,415,{mensaje:'Se requiere JSON'});
+      busy=true;
+      try{
+        const body=await readBody(req);
+        const input=prepare(body,options.datos);
+        const outcome=await run(process.execPath,[launcher,'--solicitud',join(input.dir,'solicitud.json'),
+          '--jar',options.jar,'--biblioteca',options.biblioteca]);
+        writeFileSync(join(input.dir,'registro.log'),outcome.stderr);
+        const response=checkedResponse(outcome,input);
+        writeFileSync(join(input.dir,'respuesta.json'),`${JSON.stringify(response,null,2)}\n`);
+        return sendJson(res,200,{id_ejecucion:input.id,url:`/ejecuciones/${input.id}`,respuesta:response});
+      }finally{busy=false;}
+    }
+    const match=path.match(/^\/ejecuciones\/([0-9a-f-]{36})(?:\/(informe\.json|modelo-adaptado\.json))?$/u);
+    if(req.method==='GET'&&match&&idPattern.test(match[1])){
+      const dir=join(options.datos,match[1]),responsePath=join(dir,'respuesta.json');
+      if(!existsSync(responsePath)) return send(res,404,'No existe esa ejecución','text/plain; charset=utf-8');
+      const response=readJson(responsePath),hasReport=response.estado==='informe';
+      if(match[2]){
+        if(!hasReport) return send(res,404,'Esta ejecución no tiene informe','text/plain; charset=utf-8');
+        const file=join(dir,'salida',match[2]);
+        return send(res,200,readFileSync(file),'application/json; charset=utf-8');
+      }
+      const model=hasReport?readJson(join(dir,'salida','modelo-adaptado.json')):null;
+      const report=hasReport?readJson(join(dir,'salida','informe.json')):null;
+      return send(res,200,renderResultado(match[1],response,model,report));
+    }
+    return send(res,404,'Página no encontrada','text/plain; charset=utf-8');
+  }catch(error){
+    if(error instanceof InputError) return sendJson(res,400,{mensaje:error.message});
+    console.error(error);
+    return sendJson(res,500,{mensaje:'Error interno de la aplicación local'});
+  }
+});
+server.listen(options.port,'127.0.0.1',()=>{
+  const address=server.address();
+  console.log(JSON.stringify({url:`http://127.0.0.1:${address.port}`}));
+});
