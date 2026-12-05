@@ -22,4 +22,3 @@ const style=`
 export const page=(title,body)=>`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><style>${style}</style></head><body>${body}</body></html>`;
 export const json=value=>escape(JSON.stringify(value,null,2));
 export const pill=value=>`<span class="pill ${escape(value)}">${escape(value)}</span>`;
-

@@ -13,4 +13,3 @@ export function renderInicio(profile,language){
     <p><button id="enviar" type="submit">Analizar revisión</button></p><p id="estado" role="status"></p>
   </form></main><script src="/app.js" defer></script>`);
 }
-

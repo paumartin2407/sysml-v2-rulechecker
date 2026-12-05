@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reconocerRuta, rutas } from './rutas.mjs';
 
 if(process.argv.length!==4) throw new Error('Uso: node aplicacion/comprobar-integracion.mjs <jar-piloto> <sysml.library>');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -52,10 +53,16 @@ async function submit(url,body){
 
 let server;
 try{
+  assert.deepEqual(reconocerRuta('GET',rutas.ejecucion('12345678-1234-1234-1234-123456789abc')),
+    {tipo:'pagina_ejecucion',id:'12345678-1234-1234-1234-123456789abc'});
+  assert.equal(reconocerRuta('GET','/api/ejecuciones/no-valido').tipo,'no_encontrada');
+  assert.equal(reconocerRuta('GET','/api/ejecuciones/12345678-1234-1234-1234-123456789abc/fuente?archivo=../otro.sysml').tipo,'solicitud_invalida');
   server=await startServer();
   const home=await (await fetch(server.url)).text();
   assert.match(home,/Preparar análisis/u);
   assert.match(home,/Perfil de reglas/u);
+  const activeProfile=await (await fetch(`${server.url}${rutas.perfil}`)).json();
+  assert.equal(activeProfile.reglas_activas.E01,true);
   console.log('Formulario local: revisión, dependencias y perfil disponibles');
 
   const completeInput=fixture('base');
@@ -73,6 +80,13 @@ try{
   assert.equal(request.perfil,'perfil.json');
   assert.equal(request.salida_dir,'salida');
   assert.deepEqual(read(join(completeDir,'perfil.json')),completeInput.perfil);
+  const listed=await (await fetch(`${server.url}${rutas.ejecuciones}`)).json();
+  assert.ok(listed.ejecuciones.some(item=>item.id_ejecucion===complete.id_ejecucion&&item.estado==='informe'));
+  const detail=await (await fetch(`${server.url}${rutas.detalle(complete.id_ejecucion)}`)).json();
+  assert.equal(detail.id_ejecucion,complete.id_ejecucion);
+  assert.equal(detail.revision.archivos.length,4);
+  assert.deepEqual(detail.perfil,completeInput.perfil);
+  assert.equal(detail.informe.ejecucion.revision_id,detail.modelo.revision.id);
   const completeReport=await (await fetch(`${server.url}${complete.url}/informe.json`)).json();
   const completeModel=await (await fetch(`${server.url}${complete.url}/modelo-adaptado.json`)).json();
   assert.equal(completeReport.ejecucion.estado,'finalizada');
@@ -105,16 +119,21 @@ try{
   assert.match(rejectedPage,/PERFIL_INVALIDO/u);
   console.log('Perfil inválido: rechazo de entrada visible, sin informe');
 
-  const broken=fixture('base');
-  broken.perfil.reglas_activas.E02=true;
-  const failed=await submit(server.url,broken);
-  assert.equal(failed.respuesta.estado,'fallida');
-  assert.equal(failed.respuesta.error.codigo,'MOTOR_FALLIDO');
-  assert.equal(existsSync(join(work,failed.id_ejecucion,'salida')),false);
-  const failedPage=await (await fetch(`${server.url}${failed.url}`)).text();
-  assert.match(failedPage,/Fallo de ejecución/u);
-  assert.match(failedPage,/MOTOR_FALLIDO/u);
-  console.log('Fallo interno: estado y código visibles, sin informe inventado');
+  const withE02=fixture('base');
+  withE02.perfil.reglas_activas.E02=true;
+  const e02=await submit(server.url,withE02);
+  assert.equal(e02.respuesta.estado,'informe');
+  const e02Report=await (await fetch(`${server.url}${e02.url}/informe.json`)).json();
+  assert.ok(e02Report.resultados.some(item=>item.regla==='E02'));
+  assert.equal(e02Report.fallos.length,0);
+  console.log('E02 activa: la aplicación conserva el informe y muestra sus resultados');
+
+  const reserved=await fetch(`${server.url}${rutas.comparar(complete.id_ejecucion,e02.id_ejecucion)}`);
+  assert.equal(reserved.status,501);
+  assert.equal((await reserved.json()).codigo,'PENDIENTE_IMPLEMENTACION');
+  const invalidQuery=await fetch(`${server.url}${rutas.comparacion}?anterior=no-valido&actual=${e02.id_ejecucion}`);
+  assert.equal(invalidQuery.status,400);
+  console.log('Rutas compartidas: lista, detalle y perfil activos; comparación reservada y parámetros inválidos rechazados');
 }finally{
   server?.child.kill();
   rmSync(work,{recursive:true,force:true});
