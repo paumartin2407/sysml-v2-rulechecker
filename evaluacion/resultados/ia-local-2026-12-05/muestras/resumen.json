@@ -1,0 +1,20 @@
+{
+  "modelo": "qwen3.5:9b-text-q4",
+  "resultados": [
+    {
+      "caso": "verificacion_rota",
+      "estado": "generada",
+      "duracion_ms": 3510
+    },
+    {
+      "caso": "base",
+      "estado": "generada",
+      "duracion_ms": 4844
+    },
+    {
+      "caso": "modulos_ausentes",
+      "estado": "generada",
+      "duracion_ms": 4003
+    }
+  ]
+}

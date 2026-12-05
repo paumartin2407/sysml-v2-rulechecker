@@ -1,0 +1,492 @@
+{
+  "caso": "modulos_ausentes",
+  "regla": "T02",
+  "estado": "no_evaluable",
+  "tipo": "explicacion",
+  "modelo": "qwen3.5:9b-text-q4",
+  "duracion_ms": 4003,
+  "informe_intacto": true,
+  "proceso": {
+    "name": "qwen3.5:9b-text-q4",
+    "model": "qwen3.5:9b-text-q4",
+    "size": 5346185707,
+    "digest": "43a432ac6f81212781c58b9fddc40568bd6efdb5c3c7292f1ccf2eb603d4d6e9",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-05T17:07:47.6993974+01:00",
+    "size_vram": 5346185707,
+    "context_length": 4096,
+    "runner": "llamacpp"
+  },
+  "contexto_enviado": {
+    "revision_id": "sha256:d472454d92b1dd46390c9b83c85d6e368df53b0d9e9246e328391a4d94ede9cc",
+    "id_ejecucion": "modulos_ausentes",
+    "tipo": "explicacion",
+    "hallazgo": {
+      "id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "diagnostico_id": null,
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "severidad": "informacion",
+      "mensaje": "Falta un archivo que puede contener el vínculo",
+      "condiciones_aplicacion": "Regla T02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:2",
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 81,
+        "longitud": 20
+      },
+      "defecto_origen_id": null
+    },
+    "regla": {
+      "id": "T02",
+      "nombre": "Verificación explícita de requisitos",
+      "condicion": "Cumple con al menos un caso de verificación admitido; incumple con recuento cero y búsqueda global exhaustiva.",
+      "ambito": "Cada RequirementUsage nombrado en la política; la ausencia se busca en toda la revisión admitida."
+    },
+    "resultado": {
+      "id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "archivo_esperado_ausente",
+        "descripcion": "Falta un archivo que puede contener el vínculo"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:2",
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:2",
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "modulos.sysml puede contener una verificación del requisito"
+          },
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "La revisión o sus construcciones no permiten cerrar la búsqueda de verify"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:import:3",
+            "detalle": "Dependencia dep:import:3 sin resolución acreditada"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:manifest:0",
+            "detalle": "Dependencia dep:manifest:0 sin resolución acreditada"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar o alterar una verificación explícita"
+          }
+        ]
+      }
+    },
+    "configuracion_efectiva": {
+      "version_esquema": "1.0.0",
+      "nombre": "corpus-dron-reservado",
+      "reglas_activas": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "T01": true,
+        "T02": true,
+        "T03": true,
+        "P01": true,
+        "P02": true
+      },
+      "politicas": {
+        "T01": [
+          "Objetivos::estabilidad",
+          "Objetivos::aterrizaje"
+        ],
+        "T02": [
+          "Objetivos::estabilidad",
+          "Objetivos::alcance"
+        ],
+        "T03": [
+          "Ensayos::pruebaEstabilidad",
+          "Ensayos::pruebaSinObjetivo"
+        ],
+        "P01": [
+          {
+            "definicion": "Flota::Vehiculo",
+            "atributos": [
+              "peso",
+              "autonomia"
+            ]
+          },
+          {
+            "definicion": "Flota::Carga",
+            "atributos": [
+              "volumen"
+            ]
+          }
+        ],
+        "P02": [
+          {
+            "definicion": "Flota::Vehiculo",
+            "componentes": [
+              "rotor",
+              "sensor",
+              "reserva"
+            ]
+          }
+        ]
+      }
+    },
+    "cobertura": {
+      "informe": "parcial",
+      "comprobacion": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:2",
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "modulos.sysml puede contener una verificación del requisito"
+          },
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "La revisión o sus construcciones no permiten cerrar la búsqueda de verify"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:import:3",
+            "detalle": "Dependencia dep:import:3 sin resolución acreditada"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:manifest:0",
+            "detalle": "Dependencia dep:manifest:0 sin resolución acreditada"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar o alterar una verificación explícita"
+          }
+        ]
+      }
+    },
+    "modelo": {
+      "elementos": [
+        {
+          "id": "e:objetivos.sysml#RequirementUsage@81",
+          "metatipo": "RequirementUsage",
+          "nombre": "alcance",
+          "nombre_cualificado": "Objetivos::alcance",
+          "propietario_id": "e:objetivos.sysml#Package@0",
+          "ambito_id": "a:objetivos.sysml#Package@0",
+          "archivo": "objetivos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 5,
+            "desplazamiento": 81,
+            "longitud": 20
+          },
+          "integridad": "completa",
+          "tipo_escrito_referencia_id": null
+        }
+      ],
+      "relaciones": [],
+      "referencias": [],
+      "busquedas": [
+        {
+          "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@81",
+          "forma": "verificaciones",
+          "ambito_id": "a:revision",
+          "estado": "incompleta",
+          "metodo": "emf_verify_fuente_manifest_0.4.0",
+          "archivos_consultados": [
+            "ensayos.sysml",
+            "flota.sysml",
+            "objetivos.sysml"
+          ],
+          "dependencias_consultadas": [
+            "dep:import:0",
+            "dep:import:1",
+            "dep:import:3",
+            "dep:manifest:0"
+          ],
+          "candidatos": [],
+          "diagnosticos_relevantes": [
+            "diag:missing:2",
+            "diag:pilot:0"
+          ],
+          "pruebas": {
+            "archivos_verificados": [
+              "ensayos.sysml",
+              "flota.sysml",
+              "objetivos.sysml"
+            ],
+            "dependencias_resueltas": [
+              "dep:import:0",
+              "dep:import:1"
+            ],
+            "ambitos_recorridos": [
+              "a:revision",
+              "a:ensayos.sysml#Package@0",
+              "a:ensayos.sysml#VerificationCaseUsage@121",
+              "a:ensayos.sysml#RequirementUsage@164",
+              "a:ensayos.sysml#RequirementUsage@173",
+              "a:ensayos.sysml#VerificationCaseUsage@194",
+              "a:ensayos.sysml#RequirementUsage@236",
+              "a:ensayos.sysml#RequirementUsage@245",
+              "a:ensayos.sysml#VerificationCaseUsage@265",
+              "a:ensayos.sysml#RequirementUsage@308",
+              "a:flota.sysml#Package@0",
+              "a:flota.sysml#PartDefinition@87",
+              "a:flota.sysml#AttributeUsage@115",
+              "a:flota.sysml#PartUsage@146",
+              "a:flota.sysml#PartUsage@174",
+              "a:flota.sysml#PartUsage@204",
+              "a:flota.sysml#PartUsage@226",
+              "a:flota.sysml#ConnectionUsage@256",
+              "a:flota.sysml#PartUsage@306",
+              "a:flota.sysml#PartDefinition@336",
+              "a:flota.sysml#AttributeUsage@353",
+              "a:objetivos.sysml#Package@0",
+              "a:objetivos.sysml#RequirementUsage@24",
+              "a:objetivos.sysml#RequirementUsage@53",
+              "a:objetivos.sysml#RequirementUsage@81"
+            ]
+          },
+          "bloqueos": [
+            {
+              "causa": "archivo_ausente",
+              "id": "a:archivo:modulos.sysml",
+              "detalle": "modulos.sysml puede contener una verificación del requisito"
+            },
+            {
+              "causa": "forma_no_certificada",
+              "id": null,
+              "detalle": "La revisión o sus construcciones no permiten cerrar la búsqueda de verify"
+            },
+            {
+              "causa": "importacion_pendiente",
+              "id": "dep:import:3",
+              "detalle": "Dependencia dep:import:3 sin resolución acreditada"
+            },
+            {
+              "causa": "importacion_pendiente",
+              "id": "dep:manifest:0",
+              "detalle": "Dependencia dep:manifest:0 sin resolución acreditada"
+            },
+            {
+              "causa": "diagnostico",
+              "id": "diag:pilot:0",
+              "detalle": "El error puede ocultar o alterar una verificación explícita"
+            }
+          ]
+        }
+      ],
+      "diagnosticos": [
+        {
+          "id": "diag:missing:2",
+          "origen": "entrada",
+          "codigo": "ARCHIVO_AUSENTE",
+          "clase": "dependencia",
+          "severidad": "error",
+          "mensaje": "modulos.sysml está declarado pero no se entregó",
+          "archivo": "modulos.sysml",
+          "posicion": null,
+          "afectaciones": [
+            {
+              "clase": "ambito",
+              "id": "a:archivo:modulos.sysml",
+              "certeza": "directa",
+              "metodo": "dependencia"
+            }
+          ]
+        },
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Namespace 'Modulos'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 3,
+            "columna": 20,
+            "desplazamiento": 71,
+            "longitud": 7
+          },
+          "afectaciones": [
+            {
+              "clase": "ambito",
+              "id": "a:archivo:flota.sysml",
+              "certeza": "posible",
+              "metodo": "indeterminada"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "respuesta": {
+    "version_esquema": "1.0.0",
+    "origen": "contenido_generado",
+    "id_ejecucion": "modulos_ausentes",
+    "revision_id": "sha256:d472454d92b1dd46390c9b83c85d6e368df53b0d9e9246e328391a4d94ede9cc",
+    "hallazgo_id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+    "tipo": "explicacion",
+    "modelo_ia": "qwen3.5:9b-text-q4",
+    "preguntas": {
+      "que_se_detecto": "T02: Falta un archivo que puede contener el vínculo",
+      "evidencia": "{\"elementos_ids\":[\"e:objetivos.sysml#RequirementUsage@81\"],\"relaciones_ids\":[],\"referencias_ids\":[],\"busquedas_ids\":[\"b:verify:req:e:objetivos.sysml#RequirementUsage@81\"],\"diagnosticos_ids\":[\"diag:missing:2\",\"diag:pilot:0\"],\"parametros\":{\"requisito_sujeto\":\"Objetivos::alcance\"},\"valores\":{\"vinculos_resueltos_observados\":0,\"extremos_resueltos\":[],\"candidatos_examinados\":[]}}",
+      "importancia": [
+        {
+          "pregunta": "importancia",
+          "categoria": "hipotesis",
+          "texto": "La ausencia del archivo modulos.sysml impide confirmar si existe un vínculo explícito de verificación para el requisito Objetivos::alcance, lo que podría resultar en una cobertura de trazabilidad insuficiente si el archivo contenía dicha evidencia.",
+          "referencias": [
+            {
+              "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Objetivos::alcance",
+              "estado": "contrastada",
+              "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_cualificado": "Objetivos::alcance"
+            }
+          ]
+        }
+      ],
+      "abordaje": [
+        {
+          "pregunta": "abordaje",
+          "categoria": "propuesta",
+          "texto": "Solicitar la entrega del archivo modulos.sysml o corregir el inventario de archivos si su declaración fue errónea, y repetir el análisis de trazabilidad una vez resueltas las dependencias pendientes.",
+          "referencias": [
+            {
+              "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Objetivos::alcance",
+              "estado": "contrastada",
+              "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_cualificado": "Objetivos::alcance"
+            }
+          ]
+        }
+      ]
+    },
+    "hechos": [
+      {
+        "fuente": "hallazgo",
+        "texto": "T02: Falta un archivo que puede contener el vínculo"
+      },
+      {
+        "fuente": "resultado",
+        "texto": "La comprobación res:T02:e:objetivos.sysml#RequirementUsage@81 tiene estado no_evaluable."
+      },
+      {
+        "fuente": "modelo_adaptado",
+        "texto": "Elemento Objetivos::alcance (RequirementUsage), ID e:objetivos.sysml#RequirementUsage@81."
+      }
+    ],
+    "entradas": [
+      {
+        "pregunta": "importancia",
+        "categoria": "hipotesis",
+        "texto": "La ausencia del archivo modulos.sysml impide confirmar si existe un vínculo explícito de verificación para el requisito Objetivos::alcance, lo que podría resultar en una cobertura de trazabilidad insuficiente si el archivo contenía dicha evidencia.",
+        "referencias": [
+          {
+            "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Objetivos::alcance",
+            "estado": "contrastada",
+            "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_cualificado": "Objetivos::alcance"
+          }
+        ]
+      },
+      {
+        "pregunta": "abordaje",
+        "categoria": "propuesta",
+        "texto": "Solicitar la entrega del archivo modulos.sysml o corregir el inventario de archivos si su declaración fue errónea, y repetir el análisis de trazabilidad una vez resueltas las dependencias pendientes.",
+        "referencias": [
+          {
+            "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Objetivos::alcance",
+            "estado": "contrastada",
+            "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_cualificado": "Objetivos::alcance"
+          }
+        ]
+      }
+    ]
+  }
+}

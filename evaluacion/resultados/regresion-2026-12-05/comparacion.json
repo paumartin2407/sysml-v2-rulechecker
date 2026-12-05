@@ -1,0 +1,3522 @@
+{
+  "fecha": "2026-12-05T16:09:45.468Z",
+  "commit_evaluado": "ee9120f0507c958cb27d276619ee9a3046ad554a",
+  "referencia": {
+    "fecha": "2026-12-05",
+    "etiquetador": "Codex (propuesta técnica previa a la ejecución final)",
+    "revision_independiente": false
+  },
+  "equipo": {
+    "cpu": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "memoria_gb": 31,
+    "plataforma": "win32 x64",
+    "node": "v24.12.0",
+    "java": "openjdk version \"21.0.13\" 2026-10-20 LTS"
+  },
+  "resumen": {
+    "revisiones": 15,
+    "etiquetas": 53,
+    "coinciden": 53,
+    "discrepan": 0,
+    "fallos_internos": 0,
+    "por_regla": {
+      "E01": {
+        "etiquetas": 5,
+        "coinciden": 5,
+        "discrepan": 0
+      },
+      "E02": {
+        "etiquetas": 4,
+        "coinciden": 4,
+        "discrepan": 0
+      },
+      "E03": {
+        "etiquetas": 5,
+        "coinciden": 5,
+        "discrepan": 0
+      },
+      "E04": {
+        "etiquetas": 5,
+        "coinciden": 5,
+        "discrepan": 0
+      },
+      "E05": {
+        "etiquetas": 4,
+        "coinciden": 4,
+        "discrepan": 0
+      },
+      "T01": {
+        "etiquetas": 6,
+        "coinciden": 6,
+        "discrepan": 0
+      },
+      "T02": {
+        "etiquetas": 6,
+        "coinciden": 6,
+        "discrepan": 0
+      },
+      "T03": {
+        "etiquetas": 4,
+        "coinciden": 4,
+        "discrepan": 0
+      },
+      "P01": {
+        "etiquetas": 7,
+        "coinciden": 7,
+        "discrepan": 0
+      },
+      "P02": {
+        "etiquetas": 7,
+        "coinciden": 7,
+        "discrepan": 0
+      }
+    }
+  },
+  "medidas_subconjunto_etiquetado": {
+    "defectos_distintos": 14,
+    "tp": 14,
+    "fn": 0,
+    "fp": 0,
+    "sensibilidad": 1,
+    "proporcion_avisos_falsos": 0,
+    "alcance": "Solo contextos etiquetados con estado esperado concluyente; no se extrapola al modelo completo."
+  },
+  "duraciones_ms": {
+    "total": 235059,
+    "media": 15671,
+    "minimo": 15186,
+    "maximo": 16108
+  },
+  "etiquetas": [
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e01",
+      "regla": "E01",
+      "contexto": "flota.sysml:tipo escrito de Flota::Vehiculo::rotor, Rotor",
+      "dato_esperado": "Modulos::Rotor declarado e importado",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E01:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Rotor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@22"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e02",
+      "regla": "E02",
+      "contexto": "flota.sysml:connection bus",
+      "dato_esperado": "origen rotor y destino sensor escritos",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E02:r:flota.sysml#ConnectionUsage@256",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146",
+          "e:flota.sysml#PartUsage@174"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "origen",
+              "presente": true,
+              "referencia_id": "ref:flota.sysml#ConnectionUsage@256:origen",
+              "destino_id": "e:flota.sysml#PartUsage@146",
+              "metatipo": "PartUsage"
+            },
+            {
+              "rol": "destino",
+              "presente": true,
+              "referencia_id": "ref:flota.sysml#ConnectionUsage@256:destino",
+              "destino_id": "e:flota.sysml#PartUsage@174",
+              "metatipo": "PartUsage"
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e03",
+      "regla": "E03",
+      "contexto": "flota.sysml:connection bus, rol destino sensor",
+      "dato_esperado": "sensor es PartUsage resuelto",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E03:ref:flota.sysml#ConnectionUsage@256:destino:destino",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@174"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": "PartUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e04",
+      "regla": "E04",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+      "dato_esperado": "un solo PartUsage rotor en el propietario Vehiculo",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E04:e:flota.sysml#PartUsage@146",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "rotor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@146",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 6,
+                "columna": 9,
+                "desplazamiento": 146,
+                "longitud": 19
+              }
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e04-na",
+      "regla": "E04",
+      "contexto": "flota.sysml:paquete raíz Flota",
+      "dato_esperado": "el paquete raíz carece de propietario sujeto a unicidad",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E04:e:flota.sysml#Package@0",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#Package@0"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e05",
+      "regla": "E05",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor : Rotor",
+      "dato_esperado": "tipo Rotor resuelto en Modulos",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E05:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146",
+          "e:modulos.sysml#PartDefinition@22"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Rotor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "destino_id": "e:modulos.sysml#PartDefinition@22",
+          "destino_biblioteca": null,
+          "metatipo_destino": "PartDefinition",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@22"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-e05-na",
+      "regla": "E05",
+      "contexto": "flota.sysml:Flota::Vehiculo::reserva",
+      "dato_esperado": "part sin tipo escrito",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E05:e:flota.sysml#PartUsage@204",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "sin_tipo_escrito",
+        "descripcion": "El uso no contiene un tipo escrito admitido"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t01-si",
+      "regla": "T01",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "satisfy estabilidad by aeronave explícito y resuelto",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:flota.sysml#PartUsage@306"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "metatipo": "RequirementUsage"
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "componente",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+              "destino_id": "e:flota.sysml#PartUsage@306",
+              "metatipo": "PartUsage"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#SatisfyRequirementUsage@84"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t01-no",
+      "regla": "T01",
+      "contexto": "objetivos.sysml:Objetivos::aterrizaje",
+      "dato_esperado": "no hay satisfy para aterrizaje en la revisión completa",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "sin-satisfaccion-aterrizaje",
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@53",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "sin_vinculo_explicito",
+        "descripcion": "No se encontró un vínculo explícito en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Objetivos::aterrizaje"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t01-na",
+      "regla": "T01",
+      "contexto": "objetivos.sysml:Objetivos::alcance",
+      "dato_esperado": "alcance no figura en politicas.T01",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@81",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t02-si",
+      "regla": "T02",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "pruebaEstabilidad contiene verify estabilidad explícito",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_resueltos": [
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "caso_verificacion",
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "referencia_id": null
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t02-no",
+      "regla": "T02",
+      "contexto": "objetivos.sysml:Objetivos::alcance",
+      "dato_esperado": "no hay verify alcance en la revisión completa",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "sin-verificacion-alcance",
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "sin_verificacion_explicita",
+        "descripcion": "No se encontró una verificación explícita en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t02-na",
+      "regla": "T02",
+      "contexto": "objetivos.sysml:Objetivos::aterrizaje",
+      "dato_esperado": "aterrizaje no figura en politicas.T02",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@53",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t03-si",
+      "regla": "T03",
+      "contexto": "ensayos.sysml:Ensayos::pruebaEstabilidad",
+      "dato_esperado": "el caso contiene verify estabilidad resuelto",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@121",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@121",
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Ensayos::pruebaEstabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "caso_verificacion",
+              "referencia_id": null,
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "metatipo": "VerificationCaseUsage"
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "metatipo": "RequirementUsage"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t03-no",
+      "regla": "T03",
+      "contexto": "ensayos.sysml:Ensayos::pruebaSinObjetivo",
+      "dato_esperado": "objective vacío en el caso sujeto a política",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "caso-sin-objetivo",
+      "resultado_id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@265",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "sin_vinculo_explicito",
+        "descripcion": "No se encontró un vínculo explícito en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Ensayos::pruebaSinObjetivo"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-t03-na",
+      "regla": "T03",
+      "contexto": "ensayos.sysml:Ensayos::pruebaAterrizaje",
+      "dato_esperado": "pruebaAterrizaje no figura en politicas.T03",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@194",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T03"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@194"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Ensayos::pruebaEstabilidad",
+            "Ensayos::pruebaSinObjetivo"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-p01-si",
+      "regla": "P01",
+      "contexto": "flota.sysml:Flota::Carga",
+      "dato_esperado": "atributo propio volumen presente",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@336",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@336",
+          "e:flota.sysml#AttributeUsage@353"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Carga",
+          "atributos": [
+            "volumen"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "volumen"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-p01-no",
+      "regla": "P01",
+      "contexto": "flota.sysml:Flota::Vehiculo",
+      "dato_esperado": "peso presente; autonomía requerida ausente",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "sin-atributo-autonomia",
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@87",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "atributo_ausente",
+        "descripcion": "Faltan atributos propios: autonomia"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "peso"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-p01-na",
+      "regla": "P01",
+      "contexto": "modulos.sysml:Modulos::Rotor",
+      "dato_esperado": "la definición Rotor no figura en politicas.P01",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:P01:e:modulos.sysml#PartDefinition@22",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "fuera_politica",
+        "descripcion": "La definición no figura en la política P01"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:modulos.sysml#PartDefinition@22"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-p02-si",
+      "regla": "P02",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+      "dato_esperado": "bus conecta rotor con sensor",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@146",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 1
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-p02-no",
+      "regla": "P02",
+      "contexto": "flota.sysml:Flota::Vehiculo::reserva",
+      "dato_esperado": "reserva no participa en ninguna conexión propia",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "reserva-aislada",
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@204",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "sin_conexion",
+        "descripcion": "No se encontró conexión explícita propia"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "base",
+      "etiqueta_id": "base-p02-na",
+      "regla": "P02",
+      "contexto": "flota.sysml:Flota::Vehiculo::camara",
+      "dato_esperado": "camara no figura en politicas.P02",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": null,
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@226",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "fuera_politica",
+        "descripcion": "El componente no figura en la política P02"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@226"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "requisito_roto",
+      "etiqueta_id": "requisito-roto-e01",
+      "regla": "E01",
+      "contexto": "ensayos.sysml:satisfy requisitoFantasma by aeronave, rol requisito",
+      "dato_esperado": "no existe requisito visible requisitoFantasma y el nombre escrito recibe diagnóstico de enlace",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "referencia-requisito-rota",
+      "resultado_id": "res:E01:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "destino_invalido",
+        "descripcion": "La referencia no tiene destino visible en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "requisitoFantasma"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'requisitoFantasma'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 13,
+            "desplazamiento": 92,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "requisito_roto",
+      "etiqueta_id": "requisito-roto-t01",
+      "regla": "T01",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "satisfacción candidata con requisito no resuelto",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "referencia-requisito-rota",
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "vinculo_indeterminado",
+        "descripcion": "No se puede cerrar la búsqueda de vínculos explícitos"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:flota.sysml#PartUsage@306"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0",
+          "diag:pilot:1",
+          "diag:pilot:2"
+        ],
+        "parametros": {
+          "sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+              "destino_id": null,
+              "metatipo": null
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "componente",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+              "destino_id": "e:flota.sysml#PartUsage@306",
+              "metatipo": "PartUsage"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#SatisfyRequirementUsage@84"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0",
+          "diag:pilot:1",
+          "diag:pilot:2"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar o alterar una satisfacción explícita"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:1",
+            "detalle": "El error puede ocultar o alterar una satisfacción explícita"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:2",
+            "detalle": "El error puede ocultar o alterar una satisfacción explícita"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+            "detalle": "Un satisfy observado carece de requisito resuelto"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'requisitoFantasma'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 13,
+            "desplazamiento": 92,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+          ]
+        },
+        {
+          "id": "diag:pilot:1",
+          "origen": "analizador",
+          "codigo": "validateSatisfyRequirementUsageReference",
+          "clase": "otro",
+          "severidad": "error",
+          "mensaje": "Must reference a requirement.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 13,
+            "desplazamiento": 92,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "e:ensayos.sysml#Package@0"
+          ]
+        },
+        {
+          "id": "diag:pilot:2",
+          "origen": "analizador",
+          "codigo": "validateAssertConstraintUsageReference",
+          "clase": "otro",
+          "severidad": "error",
+          "mensaje": "Must reference a constraint.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 13,
+            "desplazamiento": 92,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "e:ensayos.sysml#Package@0"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "tipo_invalido",
+      "etiqueta_id": "tipo-invalido-e05",
+      "regla": "E05",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor : RotorAusente",
+      "dato_esperado": "RotorAusente no existe en el ámbito importado",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "tipo-rotor-roto",
+      "resultado_id": "res:E05:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "destino_invalido",
+        "descripcion": "El tipo escrito no tiene destino visible en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "texto_escrito": "RotorAusente"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "destino_id": null,
+          "destino_biblioteca": null,
+          "metatipo_destino": null,
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Type 'RotorAusente'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 6,
+            "columna": 22,
+            "desplazamiento": 159,
+            "longitud": 12
+          },
+          "afectaciones_ids": [
+            "ref:tipo:flota.sysml#PartUsage@146:1"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "tipo_invalido",
+      "etiqueta_id": "tipo-invalido-e01",
+      "regla": "E01",
+      "contexto": "flota.sysml:tipo escrito RotorAusente de rotor",
+      "dato_esperado": "misma referencia de tipo escrita sin destino visible",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "tipo-rotor-roto",
+      "resultado_id": "res:E01:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "destino_invalido",
+        "descripcion": "La referencia no tiene destino visible en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "RotorAusente"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Type 'RotorAusente'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 6,
+            "columna": 22,
+            "desplazamiento": 159,
+            "longitud": 12
+          },
+          "afectaciones_ids": [
+            "ref:tipo:flota.sysml#PartUsage@146:1"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "tipo_invalido",
+      "etiqueta_id": "tipo-invalido-p01",
+      "regla": "P01",
+      "contexto": "flota.sysml:Flota::Carga",
+      "dato_esperado": "el error de tipo en rotor no afecta al atributo volumen de Carga",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@343",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@343",
+          "e:flota.sysml#AttributeUsage@360"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Carga",
+          "atributos": [
+            "volumen"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "volumen"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "modulos_ausentes",
+      "etiqueta_id": "modulos-ausentes-e01",
+      "regla": "E01",
+      "contexto": "flota.sysml:tipo Rotor de rotor",
+      "dato_esperado": "modulos.sysml se declara ausente y puede aportar Rotor",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "dependencia-modulos-ausente",
+      "resultado_id": "res:E01:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "dependencia_ausente",
+        "descripcion": "Falta una dependencia que puede aportar el destino"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Rotor"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:1",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Type 'Rotor'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 6,
+            "columna": 22,
+            "desplazamiento": 159,
+            "longitud": 5
+          },
+          "afectaciones_ids": [
+            "ref:tipo:flota.sysml#PartUsage@146:1"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "modulos_ausentes",
+      "etiqueta_id": "modulos-ausentes-e05",
+      "regla": "E05",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor : Rotor",
+      "dato_esperado": "no se puede decidir resolución del tipo sin Modulos",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "dependencia-modulos-ausente",
+      "resultado_id": "res:E05:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "dependencia_ausente",
+        "descripcion": "No hay un destino único acreditado para el tipo escrito"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "parametros": {
+          "texto_escrito": "Rotor"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "destino_id": null,
+          "destino_biblioteca": null,
+          "metatipo_destino": null,
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:1"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "Dependencia esperada ausente"
+          },
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "Dependencia declarada ausente"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Otro error en el cierre de la referencia"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:1",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Type 'Rotor'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 6,
+            "columna": 22,
+            "desplazamiento": 159,
+            "longitud": 5
+          },
+          "afectaciones_ids": [
+            "ref:tipo:flota.sysml#PartUsage@146:1"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "modulos_ausentes",
+      "etiqueta_id": "modulos-ausentes-t02-si",
+      "regla": "T02",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "verify estabilidad explícito observado fuera de la dependencia ausente",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_resueltos": [
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "caso_verificacion",
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "referencia_id": null
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "modulos_ausentes",
+      "etiqueta_id": "modulos-ausentes-t02-no",
+      "regla": "T02",
+      "contexto": "objetivos.sysml:Objetivos::alcance",
+      "dato_esperado": "la revisión global tiene una dependencia ausente y no acredita ausencia exhaustiva de vínculos",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "dependencia-modulos-ausente",
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "archivo_esperado_ausente",
+        "descripcion": "Falta un archivo que puede contener el vínculo"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:2",
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:2",
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:modulos.sysml",
+            "detalle": "modulos.sysml puede contener una verificación del requisito"
+          },
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "La revisión o sus construcciones no permiten cerrar la búsqueda de verify"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:import:3",
+            "detalle": "Dependencia dep:import:3 sin resolución acreditada"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:manifest:0",
+            "detalle": "Dependencia dep:manifest:0 sin resolución acreditada"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar o alterar una verificación explícita"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:missing:2",
+          "origen": "entrada",
+          "codigo": "ARCHIVO_AUSENTE",
+          "clase": "dependencia",
+          "severidad": "error",
+          "mensaje": "modulos.sysml está declarado pero no se entregó",
+          "archivo": "modulos.sysml",
+          "posicion": null,
+          "afectaciones_ids": [
+            "a:archivo:modulos.sysml"
+          ]
+        },
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Namespace 'Modulos'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 3,
+            "columna": 20,
+            "desplazamiento": 71,
+            "longitud": 7
+          },
+          "afectaciones_ids": [
+            "a:archivo:flota.sysml"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_vacia",
+      "etiqueta_id": "conexion-vacia-e02",
+      "regla": "E02",
+      "contexto": "flota.sysml:connection bus",
+      "dato_esperado": "relación interpretada sin origen ni destino obligatorios",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "conexion-sin-extremos",
+      "resultado_id": "res:E02:r:flota.sysml#ConnectionUsage@256",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "extremo_ausente",
+        "descripcion": "Falta un rol obligatorio de la relación"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "origen",
+              "presente": false,
+              "referencia_id": null,
+              "destino_id": null,
+              "metatipo": null
+            },
+            {
+              "rol": "destino",
+              "presente": false,
+              "referencia_id": null,
+              "destino_id": null,
+              "metatipo": null
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "validateConnectorRelatedFeatures",
+          "clase": "otro",
+          "severidad": "error",
+          "mensaje": "Must have at least two related elements",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 9,
+            "desplazamiento": 256,
+            "longitud": 15
+          },
+          "afectaciones_ids": [
+            "e:flota.sysml#ConnectionUsage@256"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_vacia",
+      "etiqueta_id": "conexion-vacia-e03",
+      "regla": "E03",
+      "contexto": "flota.sysml:connection bus, rol origen ausente",
+      "dato_esperado": "no hay extremo al que aplicar categoría",
+      "estado_esperado": "no_aplicable",
+      "defecto_origen_id": "conexion-sin-extremos",
+      "resultado_id": "res:E03:r:flota.sysml#ConnectionUsage@256:origen",
+      "estado_observado": "no_aplicable",
+      "motivo_observado": {
+        "codigo": "extremo_ausente",
+        "descripcion": "No hay extremo al que aplicar la tabla de categorías"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:origen",
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "origen",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": null,
+          "roles_sin_referencia": [
+            "origen",
+            "destino"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "no_requerida",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:origen",
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "validateConnectorRelatedFeatures",
+          "clase": "otro",
+          "severidad": "error",
+          "mensaje": "Must have at least two related elements",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 9,
+            "desplazamiento": 256,
+            "longitud": 15
+          },
+          "afectaciones_ids": [
+            "e:flota.sysml#ConnectionUsage@256"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_categoria",
+      "etiqueta_id": "conexion-categoria-e02",
+      "regla": "E02",
+      "contexto": "flota.sysml:connection bus",
+      "dato_esperado": "ambos roles están escritos",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:E02:r:flota.sysml#ConnectionUsage@256",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146",
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "origen",
+              "presente": true,
+              "referencia_id": "ref:flota.sysml#ConnectionUsage@256:origen",
+              "destino_id": "e:flota.sysml#PartUsage@146",
+              "metatipo": "PartUsage"
+            },
+            {
+              "rol": "destino",
+              "presente": true,
+              "referencia_id": "ref:flota.sysml#ConnectionUsage@256:destino",
+              "destino_id": "e:flota.sysml#AttributeUsage@115",
+              "metatipo": "AttributeUsage"
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_categoria",
+      "etiqueta_id": "conexion-categoria-e03",
+      "regla": "E03",
+      "contexto": "flota.sysml:connection bus, rol destino peso",
+      "dato_esperado": "peso resuelve AttributeUsage y el rol exige PartUsage",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "conexion-destino-atributo",
+      "resultado_id": "res:E03:ref:flota.sysml#ConnectionUsage@256:destino:destino",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "categoria_incorrecta",
+        "descripcion": "El metatipo semántico del extremo no coincide con la categoría permitida"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": "AttributeUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_sin_resolver",
+      "etiqueta_id": "conexion-sin-resolver-e03",
+      "regla": "E03",
+      "contexto": "flota.sysml:connection bus, rol destino miembroFantasma",
+      "dato_esperado": "el extremo escrito no tiene destino semántico acreditado",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "conexion-destino-roto",
+      "resultado_id": "res:E03:ref:flota.sysml#ConnectionUsage@256:destino:destino",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "extremo_indeterminado",
+        "descripcion": "No se puede acreditar el destino y su categoría"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": null,
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Diagnóstico de enlace que afecta a este extremo"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:flota.sysml#ConnectionUsage@256:destino",
+            "detalle": "Destino del rol no acreditado en el modelo"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'miembroFantasma'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 41,
+            "desplazamiento": 288,
+            "longitud": 15
+          },
+          "afectaciones_ids": [
+            "ref:flota.sysml#ConnectionUsage@256:destino"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_sin_resolver",
+      "etiqueta_id": "conexion-sin-resolver-p02",
+      "regla": "P02",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+      "dato_esperado": "la conexión candidata de rotor tiene destino sin resolver",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "conexion-destino-roto",
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@146",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "conexion_indeterminada",
+        "descripcion": "No se puede cerrar la búsqueda de conexiones"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "r:flota.sysml#ConnectionUsage@256",
+            "detalle": "Conexión parcial o extremo no resuelto"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'miembroFantasma'.",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 41,
+            "desplazamiento": 288,
+            "longitud": 15
+          },
+          "afectaciones_ids": [
+            "ref:flota.sysml#ConnectionUsage@256:destino"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_sintaxis",
+      "etiqueta_id": "conexion-sintaxis-e02",
+      "regla": "E02",
+      "contexto": "flota.sysml:connection bus connect rotor to ;",
+      "dato_esperado": "la recuperación sintáctica puede haber perdido el destino",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "conexion-sintaxis",
+      "resultado_id": "res:E02:r:flota.sysml#ConnectionUsage@256",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "relacion_parcial",
+        "descripcion": "No se puede determinar la integridad de la relación"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0",
+          "diag:pilot:1"
+        ],
+        "parametros": {},
+        "valores": {
+          "integridad": "parcial",
+          "roles": [
+            {
+              "rol": "origen",
+              "presente": false,
+              "referencia_id": null,
+              "destino_id": null,
+              "metatipo": null
+            },
+            {
+              "rol": "destino",
+              "presente": false,
+              "referencia_id": null,
+              "destino_id": null,
+              "metatipo": null
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "Relación parcialmente recuperada o sin fuente atribuible"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Diagnóstico que puede afectar a la interpretación de la relación"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "clase": "sintaxis",
+          "severidad": "error",
+          "mensaje": "no viable alternative at input ';'",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 41,
+            "desplazamiento": 288,
+            "longitud": 1
+          },
+          "afectaciones_ids": [
+            "r:flota.sysml#ConnectionUsage@256"
+          ]
+        },
+        {
+          "id": "diag:pilot:1",
+          "origen": "analizador",
+          "codigo": "validateConnectorRelatedFeatures",
+          "clase": "otro",
+          "severidad": "error",
+          "mensaje": "Must have at least two related elements",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 9,
+            "desplazamiento": 256,
+            "longitud": 33
+          },
+          "afectaciones_ids": [
+            "e:flota.sysml#ConnectionUsage@256"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "conexion_sintaxis",
+      "etiqueta_id": "conexion-sintaxis-e03",
+      "regla": "E03",
+      "contexto": "flota.sysml:connection bus, rol destino",
+      "dato_esperado": "no hay destino fiable tras error sintáctico",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "conexion-sintaxis",
+      "resultado_id": "res:E03:r:flota.sysml#ConnectionUsage@256:destino",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "extremo_indeterminado",
+        "descripcion": "No se puede acreditar el destino y su categoría"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:origen",
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0",
+          "diag:pilot:1"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": null,
+          "roles_sin_referencia": [
+            "origen",
+            "destino"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:origen",
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "Relación parcialmente recuperada o sin fuente atribuible"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Diagnóstico que puede afectar a la interpretación de la relación"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": null,
+            "detalle": "Destino del rol no acreditado en el modelo"
+          },
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "Relación parcialmente recuperada o sin fuente atribuible"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Diagnóstico que puede afectar a la interpretación de la relación"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": null,
+            "detalle": "Destino del rol no acreditado en el modelo"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "clase": "sintaxis",
+          "severidad": "error",
+          "mensaje": "no viable alternative at input ';'",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 41,
+            "desplazamiento": 288,
+            "longitud": 1
+          },
+          "afectaciones_ids": [
+            "r:flota.sysml#ConnectionUsage@256"
+          ]
+        },
+        {
+          "id": "diag:pilot:1",
+          "origen": "analizador",
+          "codigo": "validateConnectorRelatedFeatures",
+          "clase": "otro",
+          "severidad": "error",
+          "mensaje": "Must have at least two related elements",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 10,
+            "columna": 9,
+            "desplazamiento": 256,
+            "longitud": 33
+          },
+          "afectaciones_ids": [
+            "e:flota.sysml#ConnectionUsage@256"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": "El resultado E03 del rol destino se atribuye a la conexiÃ³n parcial y cita su bloqueo."
+    },
+    {
+      "caso": "componente_duplicado",
+      "etiqueta_id": "componente-duplicado-e04",
+      "regla": "E04",
+      "contexto": "flota.sysml:dos PartUsage Flota::Vehiculo::sensor",
+      "dato_esperado": "dos miembros sensor de igual categoría y propietario",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "sensor-duplicado",
+      "resultado_id": "res:E04:e:flota.sysml#PartUsage@174",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "nombre_duplicado",
+        "descripcion": "Hay declaraciones directas con igual nombre y categoría"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@174",
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "sensor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@174",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 7,
+                "columna": 9,
+                "desplazamiento": 174,
+                "longitud": 21
+              }
+            },
+            {
+              "id": "e:flota.sysml#PartUsage@204",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 8,
+                "columna": 9,
+                "desplazamiento": 204,
+                "longitud": 21
+              }
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": "La segunda declaraciÃƒÂ³n sensor tambiÃƒÂ©n recibe incumple; ambas representan un defecto de origen."
+    },
+    {
+      "caso": "componente_duplicado",
+      "etiqueta_id": "componente-duplicado-p02",
+      "regla": "P02",
+      "contexto": "flota.sysml:Flota::Vehiculo::sensor",
+      "dato_esperado": "la política P02 no identifica un componente único sensor",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "sensor-duplicado",
+      "resultado_id": "res:P02:politica:P02:0:1",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "componente_politica_ambiguo",
+        "descripcion": "La política P02 identifica 2 componentes directos: sensor"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@174",
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": [
+          {
+            "causa": "atribucion_indeterminada",
+            "id": null,
+            "detalle": "La política P02 identifica 2 componentes directos: sensor"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "atributo_sintaxis",
+      "etiqueta_id": "atributo-sintaxis-e04",
+      "regla": "E04",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+      "dato_esperado": "error de miembro directo dentro de Vehiculo puede ocultar otra declaración",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "atributo-sintaxis",
+      "resultado_id": "res:E04:e:flota.sysml#PartUsage@142",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "unicidad_indeterminada",
+        "descripcion": "No se puede certificar la enumeración de declaraciones directas"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@142"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "rotor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@142",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 6,
+                "columna": 9,
+                "desplazamiento": 142,
+                "longitud": 19
+              }
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar una declaración directa"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "clase": "sintaxis",
+          "severidad": "error",
+          "mensaje": "no viable alternative at input ';'",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 24,
+            "desplazamiento": 130,
+            "longitud": 1
+          },
+          "afectaciones_ids": [
+            "a:archivo:flota.sysml"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "atributo_sintaxis",
+      "etiqueta_id": "atributo-sintaxis-p01",
+      "regla": "P01",
+      "contexto": "flota.sysml:Flota::Vehiculo",
+      "dato_esperado": "attribute peso : ; tiene error sintáctico dentro de la definición",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "atributo-sintaxis",
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@87",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "atributos_indeterminados",
+        "descripcion": "No se puede cerrar la búsqueda de atributos propios"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "peso"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "clase": "sintaxis",
+          "severidad": "error",
+          "mensaje": "no viable alternative at input ';'",
+          "archivo": "flota.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 24,
+            "desplazamiento": 130,
+            "longitud": 1
+          },
+          "afectaciones_ids": [
+            "a:archivo:flota.sysml"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "atributo_sintaxis",
+      "etiqueta_id": "atributo-sintaxis-p01-independiente",
+      "regla": "P01",
+      "contexto": "flota.sysml:Flota::Carga",
+      "dato_esperado": "Carga conserva volumen fuera del propietario con error",
+      "estado_esperado": "cumple",
+      "defecto_origen_id": null,
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@332",
+      "estado_observado": "cumple",
+      "motivo_observado": null,
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@332",
+          "e:flota.sysml#AttributeUsage@349"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Carga",
+          "atributos": [
+            "volumen"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "volumen"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "sin_satisfaccion",
+      "etiqueta_id": "sin-satisfaccion-t01",
+      "regla": "T01",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "se retiró satisfy estabilidad en revisión completa",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "satisfaccion-retirada",
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "sin_vinculo_explicito",
+        "descripcion": "No se encontró un vínculo explícito en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "verificacion_rota",
+      "etiqueta_id": "verificacion-rota-e01",
+      "regla": "E01",
+      "contexto": "ensayos.sysml:verify requisitoFantasma",
+      "dato_esperado": "requisito escrito sin destino visible y diagnóstico atribuible",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "referencia-verify-rota",
+      "resultado_id": "res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "destino_invalido",
+        "descripcion": "La referencia no tiene destino visible en el ámbito certificado"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "requisitoFantasma"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'requisitoFantasma'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 57,
+            "desplazamiento": 173,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "verificacion_rota",
+      "etiqueta_id": "verificacion-rota-t02",
+      "regla": "T02",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "objetivo verify roto puede afectar a estabilidad",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "referencia-verify-rota",
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "vinculo_indeterminado",
+        "descripcion": "Un error o una referencia pendiente puede afectar al vínculo"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar o alterar una verificación explícita"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+            "detalle": "Un verify observado carece de requisito resuelto"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'requisitoFantasma'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 57,
+            "desplazamiento": 173,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "verificacion_rota",
+      "etiqueta_id": "verificacion-rota-t03",
+      "regla": "T03",
+      "contexto": "ensayos.sysml:Ensayos::pruebaEstabilidad",
+      "dato_esperado": "el objetivo del caso no resuelve RequirementUsage",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "referencia-verify-rota",
+      "resultado_id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@121",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "vinculo_indeterminado",
+        "descripcion": "No se puede cerrar la búsqueda de vínculos explícitos"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "sujeto": "Ensayos::pruebaEstabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "caso_verificacion",
+              "referencia_id": null,
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "metatipo": "VerificationCaseUsage"
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+              "destino_id": null,
+              "metatipo": null
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede afectar a los objetivos del caso"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+            "detalle": "Objetivo propio sin requisito resuelto"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'requisitoFantasma'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 57,
+            "desplazamiento": 173,
+            "longitud": 17
+          },
+          "afectaciones_ids": [
+            "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "sin_conexion",
+      "etiqueta_id": "sin-conexion-p02",
+      "regla": "P02",
+      "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+      "dato_esperado": "sin conexiones propias de Vehiculo, rotor queda aislado",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "bus-retirado",
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@146",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "sin_conexion",
+        "descripcion": "No se encontró conexión explícita propia"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": null
+    },
+    {
+      "caso": "definicion_ambigua",
+      "etiqueta_id": "definicion-ambigua-e04",
+      "regla": "E04",
+      "contexto": "flota.sysml:dos PartDefinition Flota::Vehiculo",
+      "dato_esperado": "dos definiciones homónimas directas en Flota",
+      "estado_esperado": "incumple",
+      "defecto_origen_id": "vehiculo-duplicado",
+      "resultado_id": "res:E04:e:flota.sysml#PartDefinition@87",
+      "estado_observado": "incumple",
+      "motivo_observado": {
+        "codigo": "nombre_duplicado",
+        "descripcion": "Hay declaraciones directas con igual nombre y categoría"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#Package@0",
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartDefinition@385"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#Package@0",
+          "categoria": "PartDefinition",
+          "nombre": "Vehiculo"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartDefinition@87",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 4,
+                "columna": 5,
+                "desplazamiento": 87,
+                "longitud": 214
+              }
+            },
+            {
+              "id": "e:flota.sysml#PartDefinition@385",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 14,
+                "columna": 5,
+                "desplazamiento": 385,
+                "longitud": 37
+              }
+            }
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": "La segunda definiciÃƒÂ³n Vehiculo tambiÃƒÂ©n recibe incumple; ambas representan un defecto de origen."
+    },
+    {
+      "caso": "definicion_ambigua",
+      "etiqueta_id": "definicion-ambigua-p01",
+      "regla": "P01",
+      "contexto": "política Flota::Vehiculo",
+      "dato_esperado": "la política identifica dos PartDefinition",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "vehiculo-duplicado",
+      "resultado_id": "res:P01:politica:P01:0",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "definicion_politica_ambigua",
+        "descripcion": "La política P01 identifica 2 definiciones: Flota::Vehiculo"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartDefinition@385"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "candidatos": [
+            "e:flota.sysml#PartDefinition@87",
+            "e:flota.sysml#PartDefinition@385"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": [
+          {
+            "causa": "atribucion_indeterminada",
+            "id": null,
+            "detalle": "La política P01 identifica 2 definiciones: Flota::Vehiculo"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": "El contexto de polÃ­tica registra dos definiciones observadas con el mismo propietario y nombre."
+    },
+    {
+      "caso": "definicion_ambigua",
+      "etiqueta_id": "definicion-ambigua-p02",
+      "regla": "P02",
+      "contexto": "política Flota::Vehiculo",
+      "dato_esperado": "la política identifica dos PartDefinition",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "vehiculo-duplicado",
+      "resultado_id": "res:P02:politica:P02:0",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "definicion_politica_ambigua",
+        "descripcion": "La política P02 identifica 2 definiciones: Flota::Vehiculo"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartDefinition@385"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "candidatos": [
+            "e:flota.sysml#PartDefinition@87",
+            "e:flota.sysml#PartDefinition@385"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": [
+          {
+            "causa": "atribucion_indeterminada",
+            "id": null,
+            "detalle": "La política P02 identifica 2 definiciones: Flota::Vehiculo"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [],
+      "coincide": true,
+      "nota_atribucion": "El contexto de polÃ­tica registra dos definiciones observadas con el mismo propietario y nombre."
+    },
+    {
+      "caso": "flota_ausente",
+      "etiqueta_id": "flota-ausente-t01",
+      "regla": "T01",
+      "contexto": "objetivos.sysml:Objetivos::estabilidad",
+      "dato_esperado": "flota.sysml se declaró ausente y puede contener el satisfactor o vínculos adicionales",
+      "estado_esperado": "no_evaluable",
+      "defecto_origen_id": "dependencia-flota-ausente",
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@24",
+      "estado_observado": "no_evaluable",
+      "motivo_observado": {
+        "codigo": "vinculo_indeterminado",
+        "descripcion": "No se puede cerrar la búsqueda de vínculos explícitos"
+      },
+      "evidencia_observada": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1",
+          "diag:pilot:0",
+          "diag:pilot:1"
+        ],
+        "parametros": {
+          "sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+              "destino_id": null,
+              "metatipo": null
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "componente",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+              "destino_id": null,
+              "metatipo": null
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#SatisfyRequirementUsage@84"
+          ]
+        }
+      },
+      "cobertura_observada": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "diagnosticos_ids": [
+          "diag:missing:1",
+          "diag:pilot:0",
+          "diag:pilot:1"
+        ],
+        "bloqueos": [
+          {
+            "causa": "archivo_ausente",
+            "id": "a:archivo:flota.sysml",
+            "detalle": "flota.sysml puede contener una satisfacción del requisito"
+          },
+          {
+            "causa": "forma_no_certificada",
+            "id": null,
+            "detalle": "La revisión o sus construcciones no permiten cerrar la búsqueda de satisfy"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:import:0",
+            "detalle": "Dependencia dep:import:0 sin resolución acreditada"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:manifest:0",
+            "detalle": "Dependencia dep:manifest:0 sin resolución acreditada"
+          },
+          {
+            "causa": "importacion_pendiente",
+            "id": "dep:manifest:1",
+            "detalle": "Dependencia dep:manifest:1 sin resolución acreditada"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "El error puede ocultar o alterar una satisfacción explícita"
+          },
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:1",
+            "detalle": "El error puede ocultar o alterar una satisfacción explícita"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+            "detalle": "Un satisfy observado carece de requisito resuelto"
+          }
+        ]
+      },
+      "diagnosticos_atribuidos": [
+        {
+          "id": "diag:missing:1",
+          "origen": "entrada",
+          "codigo": "ARCHIVO_AUSENTE",
+          "clase": "dependencia",
+          "severidad": "error",
+          "mensaje": "flota.sysml está declarado pero no se entregó",
+          "archivo": "flota.sysml",
+          "posicion": null,
+          "afectaciones_ids": [
+            "a:archivo:flota.sysml"
+          ]
+        },
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Namespace 'Flota'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 2,
+            "columna": 20,
+            "desplazamiento": 37,
+            "longitud": 5
+          },
+          "afectaciones_ids": [
+            "a:archivo:ensayos.sysml"
+          ]
+        },
+        {
+          "id": "diag:pilot:1",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Element 'aeronave'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 28,
+            "desplazamiento": 107,
+            "longitud": 8
+          },
+          "afectaciones_ids": [
+            "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+          ]
+        }
+      ],
+      "coincide": true,
+      "nota_atribucion": null
+    }
+  ]
+}

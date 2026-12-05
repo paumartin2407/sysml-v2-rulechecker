@@ -1,0 +1,102 @@
+{
+  "modelo": "qwen3.5:9b-text-q4",
+  "proveedor": "ollama",
+  "caso": "base",
+  "regla": "T02",
+  "duracion_ayuda_ms": 5448,
+  "informe_sha256_antes": "222e13d722aee88e5ffdd626105c053f51b9568372a6ac5778fdac4f18c92ebd",
+  "informe_sha256_despues": "222e13d722aee88e5ffdd626105c053f51b9568372a6ac5778fdac4f18c92ebd",
+  "informe_sha256_tras_fallo": "222e13d722aee88e5ffdd626105c053f51b9568372a6ac5778fdac4f18c92ebd",
+  "fallo_ia_http": 503,
+  "fallo_ia_codigo": "IA_NO_DISPONIBLE",
+  "hallazgo_id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+  "ayuda": {
+    "version_esquema": "1.0.0",
+    "origen": "contenido_generado",
+    "id_ejecucion": "4c7deb2d-b65a-4ed3-b596-9bb59baca54c",
+    "revision_id": "sha256:2e42b9b2a349138bb240b9fea7780fa4416d69971de69f18609c43ded9e4971e",
+    "hallazgo_id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+    "tipo": "sugerencia",
+    "modelo_ia": "qwen3.5:9b-text-q4",
+    "preguntas": {
+      "que_se_detecto": "T02: No se encontró una verificación explícita en el ámbito certificado",
+      "evidencia": "{\"elementos_ids\":[\"e:objetivos.sysml#RequirementUsage@81\"],\"relaciones_ids\":[],\"referencias_ids\":[],\"busquedas_ids\":[\"b:verify:req:e:objetivos.sysml#RequirementUsage@81\"],\"diagnosticos_ids\":[],\"parametros\":{\"requisito_sujeto\":\"Objetivos::alcance\"},\"valores\":{\"vinculos_resueltos_observados\":0,\"extremos_resueltos\":[],\"candidatos_examinados\":[]}}",
+      "importancia": [
+        {
+          "pregunta": "importancia",
+          "categoria": "hipotesis",
+          "texto": "La ausencia de un vínculo explícito entre el requisito 'Objetivos::alcance' y un caso de verificación sugiere una posible brecha en la trazabilidad formal, aunque no implica que el requisito no haya sido validado en la realidad.",
+          "referencias": [
+            {
+              "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Objetivos::alcance",
+              "estado": "contrastada",
+              "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_cualificado": "Objetivos::alcance"
+            }
+          ]
+        }
+      ],
+      "abordaje": [
+        {
+          "pregunta": "abordaje",
+          "categoria": "propuesta",
+          "texto": "Se propone establecer un vínculo explícito de tipo 'verify' entre el requisito 'Objetivos::alcance' y un caso de verificación existente que cubra su funcionalidad, o crear un nuevo caso de verificación si ninguno de los existentes es aplicable.",
+          "referencias": [
+            {
+              "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Objetivos::alcance",
+              "estado": "contrastada",
+              "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_cualificado": "Objetivos::alcance"
+            }
+          ]
+        }
+      ]
+    },
+    "hechos": [
+      {
+        "fuente": "hallazgo",
+        "texto": "T02: No se encontró una verificación explícita en el ámbito certificado"
+      },
+      {
+        "fuente": "resultado",
+        "texto": "La comprobación res:T02:e:objetivos.sysml#RequirementUsage@81 tiene estado incumple."
+      },
+      {
+        "fuente": "modelo_adaptado",
+        "texto": "Elemento Objetivos::alcance (RequirementUsage), ID e:objetivos.sysml#RequirementUsage@81."
+      }
+    ],
+    "entradas": [
+      {
+        "pregunta": "importancia",
+        "categoria": "hipotesis",
+        "texto": "La ausencia de un vínculo explícito entre el requisito 'Objetivos::alcance' y un caso de verificación sugiere una posible brecha en la trazabilidad formal, aunque no implica que el requisito no haya sido validado en la realidad.",
+        "referencias": [
+          {
+            "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Objetivos::alcance",
+            "estado": "contrastada",
+            "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_cualificado": "Objetivos::alcance"
+          }
+        ]
+      },
+      {
+        "pregunta": "abordaje",
+        "categoria": "propuesta",
+        "texto": "Se propone establecer un vínculo explícito de tipo 'verify' entre el requisito 'Objetivos::alcance' y un caso de verificación existente que cubra su funcionalidad, o crear un nuevo caso de verificación si ninguno de los existentes es aplicable.",
+        "referencias": [
+          {
+            "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Objetivos::alcance",
+            "estado": "contrastada",
+            "elemento_id": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_cualificado": "Objetivos::alcance"
+          }
+        ]
+      }
+    ]
+  }
+}

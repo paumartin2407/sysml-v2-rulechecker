@@ -1,0 +1,418 @@
+{
+  "caso": "base",
+  "regla": "T02",
+  "estado": "incumple",
+  "tipo": "sugerencia",
+  "modelo": "qwen3.5:4b-q4_K_M",
+  "duracion_ms": 65318,
+  "informe_intacto": true,
+  "proceso": {
+    "name": "qwen3.5:4b-q4_K_M",
+    "model": "qwen3.5:4b-q4_K_M",
+    "size": 3140495604,
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-05T13:22:41.3698836+01:00",
+    "size_vram": 3140495604,
+    "context_length": 4096,
+    "runner": "llamacpp"
+  },
+  "contexto_enviado": {
+    "revision_id": "sha256:2e42b9b2a349138bb240b9fea7780fa4416d69971de69f18609c43ded9e4971e",
+    "id_ejecucion": "base",
+    "tipo": "sugerencia",
+    "hallazgo": {
+      "id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "diagnostico_id": null,
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "severidad": "advertencia",
+      "mensaje": "No se encontró una verificación explícita en el ámbito certificado",
+      "condiciones_aplicacion": "Regla T02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 81,
+        "longitud": 20
+      },
+      "defecto_origen_id": null
+    },
+    "regla": {
+      "id": "T02",
+      "nombre": "Verificación explícita de requisitos",
+      "condicion": "Cumple con al menos un caso de verificación admitido; incumple con recuento cero y búsqueda global exhaustiva.",
+      "ambito": "Cada RequirementUsage nombrado en la política; la ausencia se busca en toda la revisión admitida."
+    },
+    "resultado": {
+      "id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "sin_verificacion_explicita",
+        "descripcion": "No se encontró una verificación explícita en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    "configuracion_efectiva": {
+      "version_esquema": "1.0.0",
+      "nombre": "corpus-dron-reservado",
+      "reglas_activas": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "T01": true,
+        "T02": true,
+        "T03": true,
+        "P01": true,
+        "P02": true
+      },
+      "politicas": {
+        "T01": [
+          "Objetivos::estabilidad",
+          "Objetivos::aterrizaje"
+        ],
+        "T02": [
+          "Objetivos::estabilidad",
+          "Objetivos::alcance"
+        ],
+        "T03": [
+          "Ensayos::pruebaEstabilidad",
+          "Ensayos::pruebaSinObjetivo"
+        ],
+        "P01": [
+          {
+            "definicion": "Flota::Vehiculo",
+            "atributos": [
+              "peso",
+              "autonomia"
+            ]
+          },
+          {
+            "definicion": "Flota::Carga",
+            "atributos": [
+              "volumen"
+            ]
+          }
+        ],
+        "P02": [
+          {
+            "definicion": "Flota::Vehiculo",
+            "componentes": [
+              "rotor",
+              "sensor",
+              "reserva"
+            ]
+          }
+        ]
+      }
+    },
+    "cobertura": {
+      "informe": "completa",
+      "comprobacion": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    "modelo": {
+      "elementos": [
+        {
+          "id": "e:objetivos.sysml#RequirementUsage@81",
+          "metatipo": "RequirementUsage",
+          "nombre": "alcance",
+          "nombre_cualificado": "Objetivos::alcance",
+          "propietario_id": "e:objetivos.sysml#Package@0",
+          "ambito_id": "a:objetivos.sysml#Package@0",
+          "archivo": "objetivos.sysml",
+          "posicion": {
+            "linea": 4,
+            "columna": 5,
+            "desplazamiento": 81,
+            "longitud": 20
+          },
+          "integridad": "completa",
+          "tipo_escrito_referencia_id": null
+        }
+      ],
+      "relaciones": [],
+      "referencias": [],
+      "busquedas": [
+        {
+          "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@81",
+          "forma": "verificaciones",
+          "ambito_id": "a:revision",
+          "estado": "exhaustiva",
+          "metodo": "emf_verify_fuente_manifest_0.4.0",
+          "archivos_consultados": [
+            "ensayos.sysml",
+            "flota.sysml",
+            "modulos.sysml",
+            "objetivos.sysml"
+          ],
+          "dependencias_consultadas": [
+            "dep:import:0",
+            "dep:import:1",
+            "dep:import:3"
+          ],
+          "candidatos": [],
+          "diagnosticos_relevantes": [],
+          "pruebas": {
+            "archivos_verificados": [
+              "ensayos.sysml",
+              "flota.sysml",
+              "modulos.sysml",
+              "objetivos.sysml"
+            ],
+            "dependencias_resueltas": [
+              "dep:import:0",
+              "dep:import:1",
+              "dep:import:3"
+            ],
+            "ambitos_recorridos": [
+              "a:revision",
+              "a:ensayos.sysml#Package@0",
+              "a:ensayos.sysml#VerificationCaseUsage@121",
+              "a:ensayos.sysml#RequirementUsage@164",
+              "a:ensayos.sysml#RequirementUsage@173",
+              "a:ensayos.sysml#VerificationCaseUsage@194",
+              "a:ensayos.sysml#RequirementUsage@236",
+              "a:ensayos.sysml#RequirementUsage@245",
+              "a:ensayos.sysml#VerificationCaseUsage@265",
+              "a:ensayos.sysml#RequirementUsage@308",
+              "a:flota.sysml#Package@0",
+              "a:flota.sysml#PartDefinition@87",
+              "a:flota.sysml#AttributeUsage@115",
+              "a:flota.sysml#PartUsage@146",
+              "a:flota.sysml#PartUsage@174",
+              "a:flota.sysml#PartUsage@204",
+              "a:flota.sysml#PartUsage@226",
+              "a:flota.sysml#ConnectionUsage@256",
+              "a:flota.sysml#PartUsage@306",
+              "a:flota.sysml#PartDefinition@336",
+              "a:flota.sysml#AttributeUsage@353",
+              "a:modulos.sysml#Package@0",
+              "a:modulos.sysml#PartDefinition@22",
+              "a:modulos.sysml#PartDefinition@42",
+              "a:objetivos.sysml#Package@0",
+              "a:objetivos.sysml#RequirementUsage@24",
+              "a:objetivos.sysml#RequirementUsage@53",
+              "a:objetivos.sysml#RequirementUsage@81"
+            ]
+          },
+          "bloqueos": []
+        }
+      ],
+      "diagnosticos": []
+    }
+  },
+  "respuesta": {
+    "version_esquema": "1.0.0",
+    "origen": "contenido_generado",
+    "id_ejecucion": "base",
+    "revision_id": "sha256:2e42b9b2a349138bb240b9fea7780fa4416d69971de69f18609c43ded9e4971e",
+    "hallazgo_id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+    "tipo": "sugerencia",
+    "modelo_ia": "qwen3.5:4b-q4_K_M",
+    "preguntas": {
+      "que_se_detecto": "T02: No se encontró una verificación explícita en el ámbito certificado",
+      "evidencia": "{\"elementos_ids\":[\"e:objetivos.sysml#RequirementUsage@81\"],\"relaciones_ids\":[],\"referencias_ids\":[],\"busquedas_ids\":[\"b:verify:req:e:objetivos.sysml#RequirementUsage@81\"],\"diagnosticos_ids\":[],\"parametros\":{\"requisito_sujeto\":\"Objetivos::alcance\"},\"valores\":{\"vinculos_resueltos_observados\":0,\"extremos_resueltos\":[],\"candidatos_examinados\":[]}}",
+      "importancia": [
+        {
+          "pregunta": "importancia",
+          "categoria": "hipotesis",
+          "texto": "La ausencia de una verificación explícita para el requisito 'Objetivos::alcance' podría indicar un riesgo de trazabilidad incompleta, ya que la regla T02 exige que cada uso de requisito esté respaldado por al menos un caso de verificación admitido. Sin embargo, dado que no se encontraron vínculos resueltos ni candidatos examinados en el diagnóstico, es una hipótesis si existe una conexión implícita o si la verificación se realizó fuera del ámbito certificado revisado.",
+          "referencias": [
+            {
+              "id_sugerido": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Verificación explícita de requisitos",
+              "estado": "no_contrastada",
+              "elemento_id": null,
+              "nombre_cualificado": null
+            }
+          ]
+        },
+        {
+          "pregunta": "importancia",
+          "categoria": "informacion_insuficiente",
+          "texto": "No se puede determinar si la falta de verificación es un error del modelo o una omisión intencional, ya que el diagnóstico muestra cero vínculos resueltos observados y candidatos examinados vacíos. Faltaría saber si existen casos de verificación en archivos como 'ensayos.sysml' que no están vinculados explícitamente a este requisito.",
+          "referencias": [
+            {
+              "id_sugerido": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Verificación explícita de requisitos",
+              "estado": "no_contrastada",
+              "elemento_id": null,
+              "nombre_cualificado": null
+            }
+          ]
+        }
+      ],
+      "abordaje": [
+        {
+          "pregunta": "abordaje",
+          "categoria": "hipotesis",
+          "texto": "Proporcionar una conexión explícita desde el requisito 'Objetivos::alcance' a un caso de verificación existente en los archivos consultados (por ejemplo, 'ensayos.sysml') resolvería la condición de incumplimiento de la regla T02. Esto se puede comprobar visualmente en el editor SysML añadiendo una relación de uso o referencia.",
+          "referencias": [
+            {
+              "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "alcance",
+              "estado": "no_contrastada",
+              "elemento_id": null,
+              "nombre_cualificado": null
+            }
+          ]
+        },
+        {
+          "pregunta": "abordaje",
+          "categoria": "hipotesis",
+          "texto": "Crear un nuevo caso de verificación en 'ensayos.sysml' que especifique los criterios para validar el alcance podría ser necesario si no existe uno existente, aunque esto depende de la disponibilidad de casos de prueba documentados.",
+          "referencias": [
+            {
+              "id_sugerido": "b:verify:req:e:objetivos.sysml#RequirementUsage@81",
+              "nombre_sugerido": "Verificación de requisito",
+              "estado": "no_contrastada",
+              "elemento_id": null,
+              "nombre_cualificado": null
+            }
+          ]
+        }
+      ]
+    },
+    "hechos": [
+      {
+        "fuente": "hallazgo",
+        "texto": "T02: No se encontró una verificación explícita en el ámbito certificado"
+      },
+      {
+        "fuente": "resultado",
+        "texto": "La comprobación res:T02:e:objetivos.sysml#RequirementUsage@81 tiene estado incumple."
+      },
+      {
+        "fuente": "modelo_adaptado",
+        "texto": "Elemento Objetivos::alcance (RequirementUsage), ID e:objetivos.sysml#RequirementUsage@81."
+      }
+    ],
+    "entradas": [
+      {
+        "pregunta": "importancia",
+        "categoria": "hipotesis",
+        "texto": "La ausencia de una verificación explícita para el requisito 'Objetivos::alcance' podría indicar un riesgo de trazabilidad incompleta, ya que la regla T02 exige que cada uso de requisito esté respaldado por al menos un caso de verificación admitido. Sin embargo, dado que no se encontraron vínculos resueltos ni candidatos examinados en el diagnóstico, es una hipótesis si existe una conexión implícita o si la verificación se realizó fuera del ámbito certificado revisado.",
+        "referencias": [
+          {
+            "id_sugerido": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Verificación explícita de requisitos",
+            "estado": "no_contrastada",
+            "elemento_id": null,
+            "nombre_cualificado": null
+          }
+        ]
+      },
+      {
+        "pregunta": "importancia",
+        "categoria": "informacion_insuficiente",
+        "texto": "No se puede determinar si la falta de verificación es un error del modelo o una omisión intencional, ya que el diagnóstico muestra cero vínculos resueltos observados y candidatos examinados vacíos. Faltaría saber si existen casos de verificación en archivos como 'ensayos.sysml' que no están vinculados explícitamente a este requisito.",
+        "referencias": [
+          {
+            "id_sugerido": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Verificación explícita de requisitos",
+            "estado": "no_contrastada",
+            "elemento_id": null,
+            "nombre_cualificado": null
+          }
+        ]
+      },
+      {
+        "pregunta": "abordaje",
+        "categoria": "hipotesis",
+        "texto": "Proporcionar una conexión explícita desde el requisito 'Objetivos::alcance' a un caso de verificación existente en los archivos consultados (por ejemplo, 'ensayos.sysml') resolvería la condición de incumplimiento de la regla T02. Esto se puede comprobar visualmente en el editor SysML añadiendo una relación de uso o referencia.",
+        "referencias": [
+          {
+            "id_sugerido": "e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "alcance",
+            "estado": "no_contrastada",
+            "elemento_id": null,
+            "nombre_cualificado": null
+          }
+        ]
+      },
+      {
+        "pregunta": "abordaje",
+        "categoria": "hipotesis",
+        "texto": "Crear un nuevo caso de verificación en 'ensayos.sysml' que especifique los criterios para validar el alcance podría ser necesario si no existe uno existente, aunque esto depende de la disponibilidad de casos de prueba documentados.",
+        "referencias": [
+          {
+            "id_sugerido": "b:verify:req:e:objetivos.sysml#RequirementUsage@81",
+            "nombre_sugerido": "Verificación de requisito",
+            "estado": "no_contrastada",
+            "elemento_id": null,
+            "nombre_cualificado": null
+          }
+        ]
+      }
+    ]
+  }
+}

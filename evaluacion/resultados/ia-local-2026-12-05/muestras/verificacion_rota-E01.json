@@ -1,0 +1,337 @@
+{
+  "caso": "verificacion_rota",
+  "regla": "E01",
+  "estado": "incumple",
+  "tipo": "explicacion",
+  "modelo": "qwen3.5:9b-text-q4",
+  "duracion_ms": 3510,
+  "informe_intacto": true,
+  "proceso": {
+    "name": "qwen3.5:9b-text-q4",
+    "model": "qwen3.5:9b-text-q4",
+    "size": 5346185707,
+    "digest": "43a432ac6f81212781c58b9fddc40568bd6efdb5c3c7292f1ccf2eb603d4d6e9",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-12-05T17:07:38.8126174+01:00",
+    "size_vram": 5346185707,
+    "context_length": 4096,
+    "runner": "llamacpp"
+  },
+  "contexto_enviado": {
+    "revision_id": "sha256:46d82112d82925185a70287d13ccf763b2847f28cc5dcdb25c9d2ff04274e086",
+    "id_ejecucion": "verificacion_rota",
+    "tipo": "explicacion",
+    "hallazgo": {
+      "id": "hallazgo:res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "resultado_id": "res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "diagnostico_id": null,
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "severidad": "error",
+      "mensaje": "La referencia no tiene destino visible en el ámbito certificado",
+      "condiciones_aplicacion": "Regla E01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "requisitoFantasma"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 57,
+        "desplazamiento": 173,
+        "longitud": 17
+      },
+      "defecto_origen_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+    },
+    "regla": {
+      "id": "E01",
+      "nombre": "Resolución de referencias escritas",
+      "condicion": "Cumple si el destino semántico coincide con un candidato visible único; incumple si un diagnóstico directo y una búsqueda exhaustiva sin candidatos demuestran destino inválido.",
+      "ambito": "Cada referencia escrita y su cierre visible: un paquete raíz por archivo, miembros directos e importaciones simples de paquetes; nombres simples o Paquete::miembro."
+    },
+    "resultado": {
+      "id": "res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "destino_invalido",
+        "descripcion": "La referencia no tiene destino visible en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "requisitoFantasma"
+        },
+        "valores": {
+          "estado": "no_resuelta",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      }
+    },
+    "configuracion_efectiva": {
+      "version_esquema": "1.0.0",
+      "nombre": "corpus-dron-reservado",
+      "reglas_activas": {
+        "E01": true,
+        "E02": true,
+        "E03": true,
+        "E04": true,
+        "E05": true,
+        "T01": true,
+        "T02": true,
+        "T03": true,
+        "P01": true,
+        "P02": true
+      },
+      "politicas": {
+        "T01": [
+          "Objetivos::estabilidad",
+          "Objetivos::aterrizaje"
+        ],
+        "T02": [
+          "Objetivos::estabilidad",
+          "Objetivos::alcance"
+        ],
+        "T03": [
+          "Ensayos::pruebaEstabilidad",
+          "Ensayos::pruebaSinObjetivo"
+        ],
+        "P01": [
+          {
+            "definicion": "Flota::Vehiculo",
+            "atributos": [
+              "peso",
+              "autonomia"
+            ]
+          },
+          {
+            "definicion": "Flota::Carga",
+            "atributos": [
+              "volumen"
+            ]
+          }
+        ],
+        "P02": [
+          {
+            "definicion": "Flota::Vehiculo",
+            "componentes": [
+              "rotor",
+              "sensor",
+              "reserva"
+            ]
+          }
+        ]
+      }
+    },
+    "cobertura": {
+      "informe": "parcial",
+      "comprobacion": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": []
+      }
+    },
+    "modelo": {
+      "elementos": [],
+      "relaciones": [],
+      "referencias": [
+        {
+          "id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+          "clase": "extremo",
+          "origen_clase": "relacion",
+          "origen_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+          "rol": "requisito",
+          "texto_escrito": "requisitoFantasma",
+          "estado": "no_resuelta",
+          "destino_id": null,
+          "destino_biblioteca": null,
+          "causa": "destino_invalido_demostrado",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 57,
+            "desplazamiento": 173,
+            "longitud": 17
+          },
+          "diagnosticos_ids": [
+            "diag:pilot:0"
+          ]
+        }
+      ],
+      "busquedas": [
+        {
+          "id": "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+          "forma": "resolucion_referencia",
+          "ambito_id": "a:ensayos.sysml#Package@0",
+          "estado": "exhaustiva",
+          "metodo": "cierre_emf_importaciones_simples_0.3.0",
+          "archivos_consultados": [
+            "ensayos.sysml",
+            "flota.sysml",
+            "objetivos.sysml"
+          ],
+          "dependencias_consultadas": [
+            "dep:import:0",
+            "dep:import:1"
+          ],
+          "candidatos": [],
+          "candidatos_biblioteca": [],
+          "diagnosticos_relevantes": [],
+          "pruebas": {
+            "archivos_verificados": [
+              "ensayos.sysml",
+              "flota.sysml",
+              "objetivos.sysml"
+            ],
+            "dependencias_resueltas": [
+              "dep:import:0",
+              "dep:import:1"
+            ],
+            "ambitos_recorridos": [
+              "a:ensayos.sysml#Package@0",
+              "a:flota.sysml#Package@0",
+              "a:objetivos.sysml#Package@0"
+            ]
+          },
+          "bloqueos": []
+        }
+      ],
+      "diagnosticos": [
+        {
+          "id": "diag:pilot:0",
+          "origen": "analizador",
+          "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "clase": "enlace",
+          "severidad": "error",
+          "mensaje": "Couldn't resolve reference to Feature 'requisitoFantasma'.",
+          "archivo": "ensayos.sysml",
+          "posicion": {
+            "linea": 5,
+            "columna": 57,
+            "desplazamiento": 173,
+            "longitud": 17
+          },
+          "afectaciones": [
+            {
+              "clase": "referencia",
+              "id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+              "certeza": "directa",
+              "metodo": "rango_fuente"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "respuesta": {
+    "version_esquema": "1.0.0",
+    "origen": "contenido_generado",
+    "id_ejecucion": "verificacion_rota",
+    "revision_id": "sha256:46d82112d82925185a70287d13ccf763b2847f28cc5dcdb25c9d2ff04274e086",
+    "hallazgo_id": "hallazgo:res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+    "tipo": "explicacion",
+    "modelo_ia": "qwen3.5:9b-text-q4",
+    "preguntas": {
+      "que_se_detecto": "E01: La referencia no tiene destino visible en el ámbito certificado",
+      "evidencia": "{\"elementos_ids\":[],\"relaciones_ids\":[],\"referencias_ids\":[\"ref:ensayos.sysml#RequirementVerificationMembership@166:requisito\"],\"busquedas_ids\":[\"b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito\"],\"diagnosticos_ids\":[\"diag:pilot:0\"],\"parametros\":{\"clase\":\"extremo\",\"texto_escrito\":\"requisitoFantasma\"},\"valores\":{\"estado\":\"no_resuelta\",\"candidatos_visibles\":[],\"candidatos_biblioteca\":[]}}",
+      "importancia": [
+        {
+          "pregunta": "importancia",
+          "categoria": "hipotesis",
+          "texto": "El caso de verificación no puede atribuirse al requisito pretendido debido a la ausencia de un destino visible para la referencia escrita.",
+          "referencias": []
+        }
+      ],
+      "abordaje": [
+        {
+          "pregunta": "abordaje",
+          "categoria": "propuesta",
+          "texto": "Revisar el nombre del requisito pretendido y corregir la referencia o completar la importación si procede.",
+          "referencias": []
+        }
+      ]
+    },
+    "hechos": [
+      {
+        "fuente": "hallazgo",
+        "texto": "E01: La referencia no tiene destino visible en el ámbito certificado"
+      },
+      {
+        "fuente": "resultado",
+        "texto": "La comprobación res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito tiene estado incumple."
+      }
+    ],
+    "entradas": [
+      {
+        "pregunta": "importancia",
+        "categoria": "hipotesis",
+        "texto": "El caso de verificación no puede atribuirse al requisito pretendido debido a la ausencia de un destino visible para la referencia escrita.",
+        "referencias": []
+      },
+      {
+        "pregunta": "abordaje",
+        "categoria": "propuesta",
+        "texto": "Revisar el nombre del requisito pretendido y corregir la referencia o completar la importación si procede.",
+        "referencias": []
+      }
+    ]
+  }
+}

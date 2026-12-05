@@ -1,0 +1,11 @@
+{
+  "modelo": "qwen3.5:9b-q4_K_M",
+  "resultados": [
+    {
+      "caso": "base",
+      "estado": "fallo",
+      "duracion_ms": 180023,
+      "mensaje": "El servicio de IA no está disponible en este momento"
+    }
+  ]
+}

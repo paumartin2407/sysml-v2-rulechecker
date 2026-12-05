@@ -1,0 +1,5132 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "ejecucion",
+  "ejecucion": {
+    "id": "run:68d42326dbe6",
+    "inicio_utc": "2026-12-05T16:07:32Z",
+    "fin_utc": "2026-12-05T16:07:32Z",
+    "estado": "finalizada",
+    "revision_id": "sha256:68d42326dbe6911cfa51d1d4823a08df4b640c5c7e8b33c69b6f121ab82713ae",
+    "manifiesto_sha256": "d83d3e46b24149dec2ab1125cd5c3f5ab63f68d85288b811d283c3bf846b3038",
+    "versiones": {
+      "analizador": "piloto-sysml-v2/2026-08/0.62.0",
+      "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+      "adaptador": "0.5.0",
+      "motor": "0.5.0",
+      "catalogo": "1.0.0"
+    }
+  },
+  "configuracion_efectiva": {
+    "version_esquema": "1.0.0",
+    "nombre": "corpus-dron-reservado",
+    "reglas_activas": {
+      "E01": true,
+      "E02": true,
+      "E03": true,
+      "E04": true,
+      "E05": true,
+      "T01": true,
+      "T02": true,
+      "T03": true,
+      "P01": true,
+      "P02": true
+    },
+    "politicas": {
+      "T01": [
+        "Objetivos::estabilidad",
+        "Objetivos::aterrizaje"
+      ],
+      "T02": [
+        "Objetivos::estabilidad",
+        "Objetivos::alcance"
+      ],
+      "T03": [
+        "Ensayos::pruebaEstabilidad",
+        "Ensayos::pruebaSinObjetivo"
+      ],
+      "P01": [
+        {
+          "definicion": "Flota::Vehiculo",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        {
+          "definicion": "Flota::Carga",
+          "atributos": [
+            "volumen"
+          ]
+        }
+      ],
+      "P02": [
+        {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        }
+      ]
+    }
+  },
+  "contextos": [
+    {
+      "id": "c:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "clase": "referencia",
+      "id_local": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 13,
+        "desplazamiento": 92,
+        "longitud": 11
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "clase": "referencia",
+      "id_local": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 28,
+        "desplazamiento": 107,
+        "longitud": 8
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "clase": "referencia",
+      "id_local": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 57,
+        "desplazamiento": 173,
+        "longitud": 11
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "clase": "referencia",
+      "id_local": "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 56,
+        "desplazamiento": 245,
+        "longitud": 10
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "clase": "referencia",
+      "id_local": "ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 26,
+        "desplazamiento": 132,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:flota.sysml#PartUsage@146:1",
+      "clase": "referencia",
+      "id_local": "ref:tipo:flota.sysml#PartUsage@146:1",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 22,
+        "desplazamiento": 159,
+        "longitud": 5
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:flota.sysml#PartUsage@174:2",
+      "clase": "referencia",
+      "id_local": "ref:tipo:flota.sysml#PartUsage@174:2",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 23,
+        "desplazamiento": 188,
+        "longitud": 6
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:flota.sysml#PartUsage@226:3",
+      "clase": "referencia",
+      "id_local": "ref:tipo:flota.sysml#PartUsage@226:3",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 23,
+        "desplazamiento": 240,
+        "longitud": 6
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:flota.sysml#PartUsage@315:4",
+      "clase": "referencia",
+      "id_local": "ref:tipo:flota.sysml#PartUsage@315:4",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 12,
+        "columna": 21,
+        "desplazamiento": 331,
+        "longitud": 8
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:tipo:flota.sysml#AttributeUsage@362:5",
+      "clase": "referencia",
+      "id_local": "ref:tipo:flota.sysml#AttributeUsage@362:5",
+      "id_persistente": null,
+      "tipo": "tipo_escrito",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 13,
+        "columna": 42,
+        "desplazamiento": 382,
+        "longitud": 4
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#Package@0",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#Package@0",
+      "id_persistente": null,
+      "tipo": "Package",
+      "nombre": "Ensayos",
+      "nombre_cualificado": "Ensayos",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 315
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#VerificationCaseUsage@121",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#VerificationCaseUsage@121",
+      "id_persistente": null,
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaEstabilidad",
+      "nombre_cualificado": "Ensayos::pruebaEstabilidad",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 121,
+        "longitud": 68
+      },
+      "relaciones_ids": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ]
+    },
+    {
+      "id": "c:e:ensayos.sysml#RequirementUsage@164",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#RequirementUsage@164",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaEstabilidad::obj",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 48,
+        "desplazamiento": 164,
+        "longitud": 23
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#RequirementUsage@173",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#RequirementUsage@173",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaEstabilidad::obj::estabilidad",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 57,
+        "desplazamiento": 173,
+        "longitud": 12
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#VerificationCaseUsage@194",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#VerificationCaseUsage@194",
+      "id_persistente": null,
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaAterrizaje",
+      "nombre_cualificado": "Ensayos::pruebaAterrizaje",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 194,
+        "longitud": 66
+      },
+      "relaciones_ids": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ]
+    },
+    {
+      "id": "c:e:ensayos.sysml#RequirementUsage@236",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#RequirementUsage@236",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaAterrizaje::obj",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 47,
+        "desplazamiento": 236,
+        "longitud": 22
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#RequirementUsage@245",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#RequirementUsage@245",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaAterrizaje::obj::aterrizaje",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 56,
+        "desplazamiento": 245,
+        "longitud": 11
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#VerificationCaseUsage@265",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#VerificationCaseUsage@265",
+      "id_persistente": null,
+      "tipo": "VerificationCaseUsage",
+      "nombre": "pruebaSinObjetivo",
+      "nombre_cualificado": "Ensayos::pruebaSinObjetivo",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "desplazamiento": 265,
+        "longitud": 48
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:ensayos.sysml#RequirementUsage@308",
+      "clase": "elemento",
+      "id_local": "e:ensayos.sysml#RequirementUsage@308",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaSinObjetivo::obj",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 48,
+        "desplazamiento": 308,
+        "longitud": 3
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#Package@0",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#Package@0",
+      "id_persistente": null,
+      "tipo": "Package",
+      "nombre": "Flota",
+      "nombre_cualificado": "Flota",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 391
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#PartDefinition@87",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartDefinition@87",
+      "id_persistente": null,
+      "tipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Flota::Vehiculo",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 87,
+        "longitud": 223
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#AttributeUsage@115",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#AttributeUsage@115",
+      "id_persistente": null,
+      "tipo": "AttributeUsage",
+      "nombre": "peso",
+      "nombre_cualificado": "Flota::Vehiculo::peso",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 9,
+        "desplazamiento": 115,
+        "longitud": 22
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#PartUsage@146",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartUsage@146",
+      "id_persistente": null,
+      "tipo": "PartUsage",
+      "nombre": "rotor",
+      "nombre_cualificado": "Flota::Vehiculo::rotor",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 146,
+        "longitud": 19
+      },
+      "relaciones_ids": [
+        "r:flota.sysml#ConnectionUsage@256"
+      ]
+    },
+    {
+      "id": "c:e:flota.sysml#PartUsage@174",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartUsage@174",
+      "id_persistente": null,
+      "tipo": "PartUsage",
+      "nombre": "sensor",
+      "nombre_cualificado": "Flota::Vehiculo::sensor",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 174,
+        "longitud": 21
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#PartUsage@204",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartUsage@204",
+      "id_persistente": null,
+      "tipo": "PartUsage",
+      "nombre": "reserva",
+      "nombre_cualificado": "Flota::Vehiculo::reserva",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "desplazamiento": 204,
+        "longitud": 13
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#PartUsage@226",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartUsage@226",
+      "id_persistente": null,
+      "tipo": "PartUsage",
+      "nombre": "camara",
+      "nombre_cualificado": "Flota::Vehiculo::camara",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 9,
+        "desplazamiento": 226,
+        "longitud": 21
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#ConnectionUsage@256",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#ConnectionUsage@256",
+      "id_persistente": null,
+      "tipo": "ConnectionUsage",
+      "nombre": "bus",
+      "nombre_cualificado": "Flota::Vehiculo::bus",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 9,
+        "desplazamiento": 256,
+        "longitud": 48
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#PartUsage@315",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartUsage@315",
+      "id_persistente": null,
+      "tipo": "PartUsage",
+      "nombre": "aeronave",
+      "nombre_cualificado": "Flota::aeronave",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 12,
+        "columna": 5,
+        "desplazamiento": 315,
+        "longitud": 25
+      },
+      "relaciones_ids": [
+        "r:ensayos.sysml#SatisfyRequirementUsage@84"
+      ]
+    },
+    {
+      "id": "c:e:flota.sysml#PartDefinition@345",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#PartDefinition@345",
+      "id_persistente": null,
+      "tipo": "PartDefinition",
+      "nombre": "Carga",
+      "nombre_cualificado": "Flota::Carga",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 13,
+        "columna": 5,
+        "desplazamiento": 345,
+        "longitud": 44
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:flota.sysml#AttributeUsage@362",
+      "clase": "elemento",
+      "id_local": "e:flota.sysml#AttributeUsage@362",
+      "id_persistente": null,
+      "tipo": "AttributeUsage",
+      "nombre": "volumen",
+      "nombre_cualificado": "Flota::Carga::volumen",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 13,
+        "columna": 22,
+        "desplazamiento": 362,
+        "longitud": 25
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:modulos.sysml#Package@0",
+      "clase": "elemento",
+      "id_local": "e:modulos.sysml#Package@0",
+      "id_persistente": null,
+      "tipo": "Package",
+      "nombre": "Modulos",
+      "nombre_cualificado": "Modulos",
+      "archivo": "modulos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 60
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:modulos.sysml#PartDefinition@22",
+      "clase": "elemento",
+      "id_local": "e:modulos.sysml#PartDefinition@22",
+      "id_persistente": null,
+      "tipo": "PartDefinition",
+      "nombre": "Rotor",
+      "nombre_cualificado": "Modulos::Rotor",
+      "archivo": "modulos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 22,
+        "longitud": 15
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:modulos.sysml#PartDefinition@42",
+      "clase": "elemento",
+      "id_local": "e:modulos.sysml#PartDefinition@42",
+      "id_persistente": null,
+      "tipo": "PartDefinition",
+      "nombre": "Sensor",
+      "nombre_cualificado": "Modulos::Sensor",
+      "archivo": "modulos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 42,
+        "longitud": 16
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:objetivos.sysml#Package@0",
+      "clase": "elemento",
+      "id_local": "e:objetivos.sysml#Package@0",
+      "id_persistente": null,
+      "tipo": "Package",
+      "nombre": "Objetivos",
+      "nombre_cualificado": "Objetivos",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 103
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:e:objetivos.sysml#RequirementUsage@24",
+      "clase": "elemento",
+      "id_local": "e:objetivos.sysml#RequirementUsage@24",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "estabilidad",
+      "nombre_cualificado": "Objetivos::estabilidad",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 24,
+        "longitud": 24
+      },
+      "relaciones_ids": [
+        "r:ensayos.sysml#SatisfyRequirementUsage@84",
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ]
+    },
+    {
+      "id": "c:e:objetivos.sysml#RequirementUsage@53",
+      "clase": "elemento",
+      "id_local": "e:objetivos.sysml#RequirementUsage@53",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "aterrizaje",
+      "nombre_cualificado": "Objetivos::aterrizaje",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 53,
+        "longitud": 23
+      },
+      "relaciones_ids": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ]
+    },
+    {
+      "id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "clase": "elemento",
+      "id_local": "e:objetivos.sysml#RequirementUsage@81",
+      "id_persistente": null,
+      "tipo": "RequirementUsage",
+      "nombre": "alcance",
+      "nombre_cualificado": "Objetivos::alcance",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 81,
+        "longitud": 20
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "clase": "relacion",
+      "id_local": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "id_persistente": null,
+      "tipo": "SatisfyRequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 84,
+        "longitud": 32
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:r:ensayos.sysml#RequirementVerificationMembership@166",
+      "clase": "relacion",
+      "id_local": "r:ensayos.sysml#RequirementVerificationMembership@166",
+      "id_persistente": null,
+      "tipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 50,
+        "desplazamiento": 166,
+        "longitud": 19
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:r:ensayos.sysml#RequirementVerificationMembership@238",
+      "clase": "relacion",
+      "id_local": "r:ensayos.sysml#RequirementVerificationMembership@238",
+      "id_persistente": null,
+      "tipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 49,
+        "desplazamiento": 238,
+        "longitud": 18
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:r:flota.sysml#ConnectionUsage@256",
+      "clase": "relacion",
+      "id_local": "r:flota.sysml#ConnectionUsage@256",
+      "id_persistente": null,
+      "tipo": "ConnectionUsage",
+      "nombre": "bus",
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 9,
+        "desplazamiento": 256,
+        "longitud": 48
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:flota.sysml#ConnectionUsage@256:origen",
+      "clase": "referencia",
+      "id_local": "ref:flota.sysml#ConnectionUsage@256:origen",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 32,
+        "desplazamiento": 279,
+        "longitud": 5
+      },
+      "relaciones_ids": []
+    },
+    {
+      "id": "c:ref:flota.sysml#ConnectionUsage@256:destino",
+      "clase": "referencia",
+      "id_local": "ref:flota.sysml#ConnectionUsage@256:destino",
+      "id_persistente": null,
+      "tipo": "extremo",
+      "nombre": null,
+      "nombre_cualificado": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 41,
+        "desplazamiento": 288,
+        "longitud": 15
+      },
+      "relaciones_ids": []
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res:E01:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "estabilidad"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:objetivos.sysml#RequirementUsage@24"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "aeronave"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:flota.sysml#PartUsage@315"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "estabilidad"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:objetivos.sysml#RequirementUsage@24"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "extremo",
+          "texto_escrito": "aterrizaje"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:objetivos.sysml#RequirementUsage@53"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#AttributeUsage@115:0"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@115:0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "resuelta_biblioteca",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@115:0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:flota.sysml#PartUsage@146:1",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Rotor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@22"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:flota.sysml#PartUsage@174:2",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@174:2",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@174:2"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@174:2"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Sensor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@42"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@174:2"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:flota.sysml#PartUsage@226:3",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@226:3",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@226:3"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@226:3"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Sensor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@42"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@226:3"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:flota.sysml#PartUsage@315:4",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@315:4",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@315:4"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@315:4"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Vehiculo"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "candidatos_visibles": [
+            "e:flota.sysml#PartDefinition@87"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@315:4"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E01:ref:tipo:flota.sysml#AttributeUsage@362:5",
+      "regla": "E01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#AttributeUsage@362:5",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#AttributeUsage@362:5"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@362:5"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "clase": "tipo_escrito",
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "resuelta_biblioteca",
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@362:5"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#Package@0",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#Package@0",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#Package@0"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#VerificationCaseUsage@121",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@121",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#Package@0",
+          "e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:ensayos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:ensayos.sysml#Package@0",
+          "categoria": "VerificationCaseUsage",
+          "nombre": "pruebaEstabilidad"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "archivo": "ensayos.sysml",
+              "posicion": {
+                "linea": 5,
+                "columna": 5,
+                "desplazamiento": 121,
+                "longitud": 68
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:ensayos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#RequirementUsage@164",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@164",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@164"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#RequirementUsage@173",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@173",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@173"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#VerificationCaseUsage@194",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@194",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#Package@0",
+          "e:ensayos.sysml#VerificationCaseUsage@194"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:ensayos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:ensayos.sysml#Package@0",
+          "categoria": "VerificationCaseUsage",
+          "nombre": "pruebaAterrizaje"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:ensayos.sysml#VerificationCaseUsage@194",
+              "archivo": "ensayos.sysml",
+              "posicion": {
+                "linea": 6,
+                "columna": 5,
+                "desplazamiento": 194,
+                "longitud": 66
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:ensayos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#RequirementUsage@236",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@236",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@236"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#RequirementUsage@245",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@245",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@245"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#VerificationCaseUsage@265",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@265",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#Package@0",
+          "e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:ensayos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:ensayos.sysml#Package@0",
+          "categoria": "VerificationCaseUsage",
+          "nombre": "pruebaSinObjetivo"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:ensayos.sysml#VerificationCaseUsage@265",
+              "archivo": "ensayos.sysml",
+              "posicion": {
+                "linea": 7,
+                "columna": 5,
+                "desplazamiento": 265,
+                "longitud": 48
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:ensayos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:ensayos.sysml#RequirementUsage@308",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@308",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@308"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#Package@0",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#Package@0",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#Package@0"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartDefinition@87",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartDefinition@87",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#Package@0",
+          "e:flota.sysml#PartDefinition@87"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#Package@0",
+          "categoria": "PartDefinition",
+          "nombre": "Vehiculo"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartDefinition@87",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 4,
+                "columna": 5,
+                "desplazamiento": 87,
+                "longitud": 223
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#AttributeUsage@115",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#AttributeUsage@115",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "AttributeUsage",
+          "nombre": "peso"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#AttributeUsage@115",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 5,
+                "columna": 9,
+                "desplazamiento": 115,
+                "longitud": 22
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartUsage@146",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@146",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "rotor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@146",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 6,
+                "columna": 9,
+                "desplazamiento": 146,
+                "longitud": 19
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartUsage@174",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@174",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@174"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "sensor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@174",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 7,
+                "columna": 9,
+                "desplazamiento": 174,
+                "longitud": 21
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartUsage@204",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@204",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "reserva"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@204",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 8,
+                "columna": 9,
+                "desplazamiento": 204,
+                "longitud": 13
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartUsage@226",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@226",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@226"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "PartUsage",
+          "nombre": "camara"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@226",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 9,
+                "columna": 9,
+                "desplazamiento": 226,
+                "longitud": 21
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#ConnectionUsage@256",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#ConnectionUsage@256",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#ConnectionUsage@256"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@87",
+          "categoria": "ConnectionUsage",
+          "nombre": "bus"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#ConnectionUsage@256",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 10,
+                "columna": 9,
+                "desplazamiento": 256,
+                "longitud": 48
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartUsage@315",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@315",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#Package@0",
+          "e:flota.sysml#PartUsage@315"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#Package@0",
+          "categoria": "PartUsage",
+          "nombre": "aeronave"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartUsage@315",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 12,
+                "columna": 5,
+                "desplazamiento": 315,
+                "longitud": 25
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#PartDefinition@345",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartDefinition@345",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#Package@0",
+          "e:flota.sysml#PartDefinition@345"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#Package@0",
+          "categoria": "PartDefinition",
+          "nombre": "Carga"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#PartDefinition@345",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 13,
+                "columna": 5,
+                "desplazamiento": 345,
+                "longitud": 44
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:flota.sysml#AttributeUsage@362",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#AttributeUsage@362",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@345",
+          "e:flota.sysml#AttributeUsage@362"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@345"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:flota.sysml#PartDefinition@345",
+          "categoria": "AttributeUsage",
+          "nombre": "volumen"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:flota.sysml#AttributeUsage@362",
+              "archivo": "flota.sysml",
+              "posicion": {
+                "linea": 13,
+                "columna": 22,
+                "desplazamiento": 362,
+                "longitud": 25
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:flota.sysml#PartDefinition@345"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:modulos.sysml#Package@0",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modulos.sysml#Package@0",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:modulos.sysml#Package@0"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:modulos.sysml#PartDefinition@22",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modulos.sysml#PartDefinition@22",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:modulos.sysml#Package@0",
+          "e:modulos.sysml#PartDefinition@22"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:modulos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:modulos.sysml#Package@0",
+          "categoria": "PartDefinition",
+          "nombre": "Rotor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:modulos.sysml#PartDefinition@22",
+              "archivo": "modulos.sysml",
+              "posicion": {
+                "linea": 2,
+                "columna": 5,
+                "desplazamiento": 22,
+                "longitud": 15
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:modulos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:modulos.sysml#PartDefinition@42",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modulos.sysml#PartDefinition@42",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:modulos.sysml#Package@0",
+          "e:modulos.sysml#PartDefinition@42"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:modulos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:modulos.sysml#Package@0",
+          "categoria": "PartDefinition",
+          "nombre": "Sensor"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:modulos.sysml#PartDefinition@42",
+              "archivo": "modulos.sysml",
+              "posicion": {
+                "linea": 3,
+                "columna": 5,
+                "desplazamiento": 42,
+                "longitud": 16
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:modulos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:objetivos.sysml#Package@0",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#Package@0",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La declaración queda fuera de la política de unicidad"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#Package@0"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:objetivos.sysml#RequirementUsage@24",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@24",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#Package@0",
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:objetivos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:objetivos.sysml#Package@0",
+          "categoria": "RequirementUsage",
+          "nombre": "estabilidad"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:objetivos.sysml#RequirementUsage@24",
+              "archivo": "objetivos.sysml",
+              "posicion": {
+                "linea": 2,
+                "columna": 5,
+                "desplazamiento": 24,
+                "longitud": 24
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:objetivos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:objetivos.sysml#RequirementUsage@53",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@53",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#Package@0",
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:objetivos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:objetivos.sysml#Package@0",
+          "categoria": "RequirementUsage",
+          "nombre": "aterrizaje"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:objetivos.sysml#RequirementUsage@53",
+              "archivo": "objetivos.sysml",
+              "posicion": {
+                "linea": 3,
+                "columna": 5,
+                "desplazamiento": 53,
+                "longitud": 23
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:objetivos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E04:e:objetivos.sysml#RequirementUsage@81",
+      "regla": "E04",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#Package@0",
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:directas:e:objetivos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "propietario_id": "e:objetivos.sysml#Package@0",
+          "categoria": "RequirementUsage",
+          "nombre": "alcance"
+        },
+        "valores": {
+          "declaraciones": [
+            {
+              "id": "e:objetivos.sysml#RequirementUsage@81",
+              "archivo": "objetivos.sysml",
+              "posicion": {
+                "linea": 4,
+                "columna": 5,
+                "desplazamiento": 81,
+                "longitud": 20
+              }
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:directas:e:objetivos.sysml#Package@0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#AttributeUsage@115:0"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@115:0"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "resuelta_biblioteca",
+          "destino_id": null,
+          "destino_biblioteca": "ScalarValues::Real",
+          "metatipo_destino": null,
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@115:0"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:ref:tipo:flota.sysml#PartUsage@146:1",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@146:1",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146",
+          "e:modulos.sysml#PartDefinition@22"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Rotor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "destino_id": "e:modulos.sysml#PartDefinition@22",
+          "destino_biblioteca": null,
+          "metatipo_destino": "PartDefinition",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@22"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:ref:tipo:flota.sysml#PartUsage@174:2",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@174:2",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@174",
+          "e:modulos.sysml#PartDefinition@42"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@174:2"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@174:2"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Sensor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "destino_id": "e:modulos.sysml#PartDefinition@42",
+          "destino_biblioteca": null,
+          "metatipo_destino": "PartDefinition",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@42"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@174:2"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:ref:tipo:flota.sysml#PartUsage@226:3",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@226:3",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@226",
+          "e:modulos.sysml#PartDefinition@42"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@226:3"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@226:3"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Sensor"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "destino_id": "e:modulos.sysml#PartDefinition@42",
+          "destino_biblioteca": null,
+          "metatipo_destino": "PartDefinition",
+          "candidatos_visibles": [
+            "e:modulos.sysml#PartDefinition@42"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@226:3"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:ref:tipo:flota.sysml#PartUsage@315:4",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#PartUsage@315:4",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@315",
+          "e:flota.sysml#PartDefinition@87"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#PartUsage@315:4"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@315:4"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Vehiculo"
+        },
+        "valores": {
+          "estado": "resuelta_modelo",
+          "destino_id": "e:flota.sysml#PartDefinition@87",
+          "destino_biblioteca": null,
+          "metatipo_destino": "PartDefinition",
+          "candidatos_visibles": [
+            "e:flota.sysml#PartDefinition@87"
+          ],
+          "candidatos_biblioteca": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#PartUsage@315:4"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:ref:tipo:flota.sysml#AttributeUsage@362:5",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:tipo:flota.sysml#AttributeUsage@362:5",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#AttributeUsage@362"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [
+          "ref:tipo:flota.sysml#AttributeUsage@362:5"
+        ],
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@362:5"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "texto_escrito": "Real"
+        },
+        "valores": {
+          "estado": "resuelta_biblioteca",
+          "destino_id": null,
+          "destino_biblioteca": "ScalarValues::Real",
+          "metatipo_destino": null,
+          "candidatos_visibles": [],
+          "candidatos_biblioteca": [
+            "ScalarValues::Real"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:resolver:ref:tipo:flota.sysml#AttributeUsage@362:5"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E05:e:flota.sysml#PartUsage@204",
+      "regla": "E05",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@204",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "sin_tipo_escrito",
+        "descripcion": "El uso no contiene un tipo escrito admitido"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:objetivos.sysml#RequirementUsage@24",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@24",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:flota.sysml#PartUsage@315"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "metatipo": "RequirementUsage"
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+              "rol": "componente",
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+              "destino_id": "e:flota.sysml#PartUsage@315",
+              "metatipo": "PartUsage"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#SatisfyRequirementUsage@84"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:objetivos.sysml#RequirementUsage@53",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@53",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "sin_vinculo_explicito",
+        "descripcion": "No se encontró un vínculo explícito en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Objetivos::aterrizaje"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:ensayos.sysml#RequirementUsage@164",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@164",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@164"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:ensayos.sysml#RequirementUsage@173",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@173",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@173"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:ensayos.sysml#RequirementUsage@236",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@236",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@236"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:ensayos.sysml#RequirementUsage@245",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@245",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@245"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:ensayos.sysml#RequirementUsage@308",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@308",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@308"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T01:e:objetivos.sysml#RequirementUsage@81",
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::aterrizaje"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@121",
+      "regla": "T03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@121",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@121",
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Ensayos::pruebaEstabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_observados": [
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "caso_verificacion",
+              "referencia_id": null,
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "metatipo": "VerificationCaseUsage"
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "requisito",
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "metatipo": "RequirementUsage"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@265",
+      "regla": "T03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@265",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "sin_vinculo_explicito",
+        "descripcion": "No se encontró un vínculo explícito en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Ensayos::pruebaSinObjetivo"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@194",
+      "regla": "T03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@194",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El elemento no figura en la política T03"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@194"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujetos": [
+            "Ensayos::pruebaEstabilidad",
+            "Ensayos::pruebaSinObjetivo"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E02:r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "regla": "E02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:flota.sysml#PartUsage@315"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [
+          "b:e02:r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "requisito",
+              "presente": true,
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "metatipo": "RequirementUsage"
+            },
+            {
+              "rol": "componente",
+              "presente": true,
+              "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+              "destino_id": "e:flota.sysml#PartUsage@315",
+              "metatipo": "PartUsage"
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito:requisito",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "requisito",
+          "metatipo_permitido": "RequirementUsage",
+          "metatipo_observado": "RequirementUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente:componente",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@315"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#SatisfyRequirementUsage@84"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "componente",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": "PartUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:componente"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E02:r:ensayos.sysml#RequirementVerificationMembership@166",
+      "regla": "E02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:r:ensayos.sysml#RequirementVerificationMembership@166",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@121",
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:e02:r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "caso_verificacion",
+              "presente": true,
+              "referencia_id": null,
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "metatipo": "VerificationCaseUsage"
+            },
+            {
+              "rol": "requisito",
+              "presente": true,
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "metatipo": "RequirementUsage"
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:r:ensayos.sysml#RequirementVerificationMembership@166:caso_verificacion",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:r:ensayos.sysml#RequirementVerificationMembership@166",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:caso_verificacion"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "caso_verificacion",
+          "metatipo_permitido": "VerificationCaseUsage",
+          "metatipo_observado": "VerificationCaseUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:caso_verificacion"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito:requisito",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "requisito",
+          "metatipo_permitido": "RequirementUsage",
+          "metatipo_observado": "RequirementUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E02:r:ensayos.sysml#RequirementVerificationMembership@238",
+      "regla": "E02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:r:ensayos.sysml#RequirementVerificationMembership@238",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@194",
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@238"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "busquedas_ids": [
+          "b:e02:r:ensayos.sysml#RequirementVerificationMembership@238"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "caso_verificacion",
+              "presente": true,
+              "referencia_id": null,
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@194",
+              "metatipo": "VerificationCaseUsage"
+            },
+            {
+              "rol": "requisito",
+              "presente": true,
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@53",
+              "metatipo": "RequirementUsage"
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:ensayos.sysml#RequirementVerificationMembership@238"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:r:ensayos.sysml#RequirementVerificationMembership@238:caso_verificacion",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:r:ensayos.sysml#RequirementVerificationMembership@238",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@194"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@238"
+        ],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:caso_verificacion"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "caso_verificacion",
+          "metatipo_permitido": "VerificationCaseUsage",
+          "metatipo_observado": "VerificationCaseUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:caso_verificacion"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito:requisito",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@238"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {
+          "rol": "requisito",
+          "metatipo_permitido": "RequirementUsage",
+          "metatipo_observado": "RequirementUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:requisito"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E02:r:flota.sysml#ConnectionUsage@256",
+      "regla": "E02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:r:flota.sysml#ConnectionUsage@256",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "integridad": "completa",
+          "roles": [
+            {
+              "rol": "origen",
+              "presente": true,
+              "referencia_id": "ref:flota.sysml#ConnectionUsage@256:origen",
+              "destino_id": "e:flota.sysml#PartUsage@146",
+              "metatipo": "PartUsage"
+            },
+            {
+              "rol": "destino",
+              "presente": true,
+              "referencia_id": "ref:flota.sysml#ConnectionUsage@256:destino",
+              "destino_id": null,
+              "metatipo": null
+            }
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e02:r:flota.sysml#ConnectionUsage@256"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:ref:flota.sysml#ConnectionUsage@256:origen:origen",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:flota.sysml#ConnectionUsage@256:origen",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:origen"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "origen",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": "PartUsage",
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:origen"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:E03:ref:flota.sysml#ConnectionUsage@256:destino:destino",
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:ref:flota.sysml#ConnectionUsage@256:destino",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "extremo_indeterminado",
+        "descripcion": "No se puede acreditar el destino y su categoría"
+      },
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": null,
+          "roles_sin_referencia": []
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Diagnóstico de enlace que afecta a este extremo"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:flota.sysml#ConnectionUsage@256:destino",
+            "detalle": "Destino del rol no acreditado en el modelo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:T02:e:objetivos.sysml#RequirementUsage@24",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@24",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@24",
+          "e:ensayos.sysml#VerificationCaseUsage@121"
+        ],
+        "relaciones_ids": [
+          "r:ensayos.sysml#RequirementVerificationMembership@166"
+        ],
+        "referencias_ids": [
+          "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+        ],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::estabilidad"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 1,
+          "extremos_resueltos": [
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "caso_verificacion",
+              "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+              "referencia_id": null
+            },
+            {
+              "relacion_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+              "rol": "requisito",
+              "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+              "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito"
+            }
+          ],
+          "candidatos_examinados": [
+            "r:ensayos.sysml#RequirementVerificationMembership@166"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "estado": "incumple",
+      "motivo": {
+        "codigo": "sin_verificacion_explicita",
+        "descripcion": "No se encontró una verificación explícita en el ámbito certificado"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:ensayos.sysml#RequirementUsage@164",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@164",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@164"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:ensayos.sysml#RequirementUsage@173",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@173",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@173"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:ensayos.sysml#RequirementUsage@236",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@236",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@236"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:ensayos.sysml#RequirementUsage@245",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@245",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@245"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:ensayos.sysml#RequirementUsage@308",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:ensayos.sysml#RequirementUsage@308",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#RequirementUsage@308"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:T02:e:objetivos.sysml#RequirementUsage@53",
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@53",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El requisito no figura en la política T02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisitos_sujetos": [
+            "Objetivos::estabilidad",
+            "Objetivos::alcance"
+          ]
+        },
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:P01:e:flota.sysml#PartDefinition@87",
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartDefinition@87",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "atributos_indeterminados",
+        "descripcion": "No se puede cerrar la búsqueda de atributos propios"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "peso"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:P01:e:flota.sysml#PartDefinition@345",
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartDefinition@345",
+      "estado": "cumple",
+      "motivo": null,
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@345",
+          "e:flota.sysml#AttributeUsage@362"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "definicion": "Flota::Carga",
+          "atributos": [
+            "volumen"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "volumen"
+          ]
+        }
+      },
+      "cobertura": {
+        "estado": "suficiente",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:P01:e:modulos.sysml#PartDefinition@22",
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modulos.sysml#PartDefinition@22",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La definición no figura en la política P01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:modulos.sysml#PartDefinition@22"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:P01:e:modulos.sysml#PartDefinition@42",
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:modulos.sysml#PartDefinition@42",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "La definición no figura en la política P01"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:modulos.sysml#PartDefinition@42"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    },
+    {
+      "id": "res:P02:e:flota.sysml#PartUsage@146",
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@146",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "conexion_indeterminada",
+        "descripcion": "No se puede cerrar la búsqueda de conexiones"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "r:flota.sysml#ConnectionUsage@256",
+            "detalle": "Conexión parcial o extremo no resuelto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:P02:e:flota.sysml#PartUsage@174",
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@174",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "conexion_indeterminada",
+        "descripcion": "No se puede cerrar la búsqueda de conexiones"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@174"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "r:flota.sysml#ConnectionUsage@256",
+            "detalle": "Conexión parcial o extremo no resuelto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:P02:e:flota.sysml#PartUsage@204",
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@204",
+      "estado": "no_evaluable",
+      "motivo": {
+        "codigo": "conexion_indeterminada",
+        "descripcion": "No se puede cerrar la búsqueda de conexiones"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "cobertura": {
+        "estado": "insuficiente",
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "r:flota.sysml#ConnectionUsage@256",
+            "detalle": "Conexión parcial o extremo no resuelto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res:P02:e:flota.sysml#PartUsage@226",
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "contexto_id": "c:e:flota.sysml#PartUsage@226",
+      "estado": "no_aplicable",
+      "motivo": {
+        "codigo": "fuera_politica",
+        "descripcion": "El componente no figura en la política P02"
+      },
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@226"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "parametros": {},
+        "valores": {}
+      },
+      "cobertura": {
+        "estado": "no_requerida",
+        "busquedas_ids": [],
+        "diagnosticos_ids": [],
+        "bloqueos": []
+      }
+    }
+  ],
+  "reglas_no_seleccionadas": [],
+  "hallazgos": [
+    {
+      "id": "hallazgo:res:T01:e:objetivos.sysml#RequirementUsage@53",
+      "resultado_id": "res:T01:e:objetivos.sysml#RequirementUsage@53",
+      "diagnostico_id": null,
+      "regla": "T01",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@53",
+      "severidad": "advertencia",
+      "mensaje": "No se encontró un vínculo explícito en el ámbito certificado",
+      "condiciones_aplicacion": "Regla T01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Objetivos::aterrizaje"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 53,
+        "longitud": 23
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:T03:e:ensayos.sysml#VerificationCaseUsage@265",
+      "resultado_id": "res:T03:e:ensayos.sysml#VerificationCaseUsage@265",
+      "diagnostico_id": null,
+      "regla": "T03",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:ensayos.sysml#VerificationCaseUsage@265",
+      "severidad": "advertencia",
+      "mensaje": "No se encontró un vínculo explícito en el ámbito certificado",
+      "condiciones_aplicacion": "Regla T03 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "sujeto": "Ensayos::pruebaSinObjetivo"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_observados": [],
+          "candidatos_examinados": []
+        }
+      },
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "desplazamiento": 265,
+        "longitud": 48
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:E03:ref:flota.sysml#ConnectionUsage@256:destino:destino",
+      "resultado_id": "res:E03:ref:flota.sysml#ConnectionUsage@256:destino:destino",
+      "diagnostico_id": null,
+      "regla": "E03",
+      "version_regla": "1.0.0",
+      "categoria": "estructura",
+      "contexto_id": "c:ref:flota.sysml#ConnectionUsage@256:destino",
+      "severidad": "informacion",
+      "mensaje": "No se puede acreditar el destino y su categoría",
+      "condiciones_aplicacion": "Regla E03 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:e03:r:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {},
+        "valores": {
+          "rol": "destino",
+          "metatipo_permitido": "PartUsage",
+          "metatipo_observado": null,
+          "roles_sin_referencia": []
+        }
+      },
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 41,
+        "desplazamiento": 288,
+        "longitud": 15
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "resultado_id": "res:T02:e:objetivos.sysml#RequirementUsage@81",
+      "diagnostico_id": null,
+      "regla": "T02",
+      "version_regla": "1.0.0",
+      "categoria": "trazabilidad",
+      "contexto_id": "c:e:objetivos.sysml#RequirementUsage@81",
+      "severidad": "advertencia",
+      "mensaje": "No se encontró una verificación explícita en el ámbito certificado",
+      "condiciones_aplicacion": "Regla T02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:verify:req:e:objetivos.sysml#RequirementUsage@81"
+        ],
+        "diagnosticos_ids": [],
+        "parametros": {
+          "requisito_sujeto": "Objetivos::alcance"
+        },
+        "valores": {
+          "vinculos_resueltos_observados": 0,
+          "extremos_resueltos": [],
+          "candidatos_examinados": []
+        }
+      },
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 81,
+        "longitud": 20
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:P01:e:flota.sysml#PartDefinition@87",
+      "resultado_id": "res:P01:e:flota.sysml#PartDefinition@87",
+      "diagnostico_id": null,
+      "regla": "P01",
+      "version_regla": "1.0.0",
+      "categoria": "propiedades",
+      "contexto_id": "c:e:flota.sysml#PartDefinition@87",
+      "severidad": "informacion",
+      "mensaje": "No se puede cerrar la búsqueda de atributos propios",
+      "condiciones_aplicacion": "Regla P01 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#AttributeUsage@115"
+        ],
+        "relaciones_ids": [],
+        "referencias_ids": [],
+        "busquedas_ids": [
+          "b:atributos_propios:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "atributos": [
+            "peso",
+            "autonomia"
+          ]
+        },
+        "valores": {
+          "atributos_observados": [
+            "peso"
+          ]
+        }
+      },
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 87,
+        "longitud": 223
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:P02:e:flota.sysml#PartUsage@146",
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@146",
+      "diagnostico_id": null,
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "categoria": "propiedades",
+      "contexto_id": "c:e:flota.sysml#PartUsage@146",
+      "severidad": "informacion",
+      "mensaje": "No se puede cerrar la búsqueda de conexiones",
+      "condiciones_aplicacion": "Regla P02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@146"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 146,
+        "longitud": 19
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:P02:e:flota.sysml#PartUsage@174",
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@174",
+      "diagnostico_id": null,
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "categoria": "propiedades",
+      "contexto_id": "c:e:flota.sysml#PartUsage@174",
+      "severidad": "informacion",
+      "mensaje": "No se puede cerrar la búsqueda de conexiones",
+      "condiciones_aplicacion": "Regla P02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@174"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 174,
+        "longitud": 21
+      },
+      "defecto_origen_id": null
+    },
+    {
+      "id": "hallazgo:res:P02:e:flota.sysml#PartUsage@204",
+      "resultado_id": "res:P02:e:flota.sysml#PartUsage@204",
+      "diagnostico_id": null,
+      "regla": "P02",
+      "version_regla": "1.0.0",
+      "categoria": "propiedades",
+      "contexto_id": "c:e:flota.sysml#PartUsage@204",
+      "severidad": "informacion",
+      "mensaje": "No se puede cerrar la búsqueda de conexiones",
+      "condiciones_aplicacion": "Regla P02 seleccionada y contexto incluido en su política",
+      "evidencia": {
+        "elementos_ids": [
+          "e:flota.sysml#PartDefinition@87",
+          "e:flota.sysml#PartUsage@204"
+        ],
+        "relaciones_ids": [
+          "r:flota.sysml#ConnectionUsage@256"
+        ],
+        "referencias_ids": [
+          "ref:flota.sysml#ConnectionUsage@256:origen",
+          "ref:flota.sysml#ConnectionUsage@256:destino"
+        ],
+        "busquedas_ids": [
+          "b:conexiones:e:flota.sysml#PartDefinition@87"
+        ],
+        "diagnosticos_ids": [
+          "diag:pilot:0"
+        ],
+        "parametros": {
+          "definicion": "Flota::Vehiculo",
+          "componentes": [
+            "rotor",
+            "sensor",
+            "reserva"
+          ]
+        },
+        "valores": {
+          "conexiones_observadas": 0
+        }
+      },
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "desplazamiento": 204,
+        "longitud": 13
+      },
+      "defecto_origen_id": null
+    }
+  ],
+  "diagnosticos_entrada": [
+    {
+      "id": "diag:pilot:0",
+      "origen": "analizador",
+      "codigo": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+      "clase": "enlace",
+      "severidad": "error",
+      "mensaje": "Couldn't resolve reference to Feature 'miembroFantasma'.",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 41,
+        "desplazamiento": 288,
+        "longitud": 15
+      },
+      "afectaciones_ids": [
+        "ref:flota.sysml#ConnectionUsage@256:destino"
+      ]
+    }
+  ],
+  "fallos": [],
+  "cobertura": {
+    "estado": "parcial",
+    "archivos": [
+      {
+        "ruta": "ensayos.sysml",
+        "estado": "presente",
+        "sha256": "bd886b468b937dd94e34df70ca2d0d577f8c305538b255d7b1b48f27bd41e39b"
+      },
+      {
+        "ruta": "flota.sysml",
+        "estado": "presente",
+        "sha256": "85251e1df405d8ca41cd2f38ab78b3ef4f9eebe15b7e1838166fb1c9fa99c076"
+      },
+      {
+        "ruta": "modulos.sysml",
+        "estado": "presente",
+        "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+      },
+      {
+        "ruta": "objetivos.sysml",
+        "estado": "presente",
+        "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+      }
+    ],
+    "busquedas": [
+      {
+        "id": "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:flota.sysml#AttributeUsage@115:0",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@174:2",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@226:3",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@315:4",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:resolver:ref:tipo:flota.sysml#AttributeUsage@362:5",
+        "forma": "resolucion_referencia",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:ensayos.sysml#Package@0",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:flota.sysml#Package@0",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:flota.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:flota.sysml#PartDefinition@87",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:flota.sysml#PartDefinition@87",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:flota.sysml#PartDefinition@345",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:flota.sysml#PartDefinition@345",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:modulos.sysml#Package@0",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:modulos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:modulos.sysml#PartDefinition@22",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:modulos.sysml#PartDefinition@22",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:modulos.sysml#PartDefinition@42",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:modulos.sysml#PartDefinition@42",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:directas:e:objetivos.sysml#Package@0",
+        "forma": "declaraciones_directas",
+        "ambito_id": "a:objetivos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e02:r:ensayos.sysml#SatisfyRequirementUsage@84",
+        "forma": "satisfacciones",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+        "forma": "satisfacciones",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+        "forma": "satisfacciones",
+        "ambito_id": "a:ensayos.sysml#Package@0",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e02:r:ensayos.sysml#RequirementVerificationMembership@166",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:caso_verificacion",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e02:r:ensayos.sysml#RequirementVerificationMembership@238",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:caso_verificacion",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e02:r:flota.sysml#ConnectionUsage@256",
+        "forma": "conexiones",
+        "ambito_id": "a:flota.sysml#PartDefinition@87",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:flota.sysml#ConnectionUsage@256:origen",
+        "forma": "conexiones",
+        "ambito_id": "a:flota.sysml#PartDefinition@87",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:e03:r:flota.sysml#ConnectionUsage@256:destino",
+        "forma": "conexiones",
+        "ambito_id": "a:flota.sysml#PartDefinition@87",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Diagnóstico de enlace que afecta a este extremo"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:flota.sysml#ConnectionUsage@256:destino",
+            "detalle": "Destino del rol no acreditado en el modelo"
+          }
+        ]
+      },
+      {
+        "id": "b:atributos_propios:e:flota.sysml#PartDefinition@87",
+        "forma": "atributos_propios",
+        "ambito_id": "a:flota.sysml#PartDefinition@87",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          }
+        ]
+      },
+      {
+        "id": "b:conexiones:e:flota.sysml#PartDefinition@87",
+        "forma": "conexiones",
+        "ambito_id": "a:flota.sysml#PartDefinition@87",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede ocultar un miembro propio"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "r:flota.sysml#ConnectionUsage@256",
+            "detalle": "Conexión parcial o extremo no resuelto"
+          }
+        ]
+      },
+      {
+        "id": "b:atributos_propios:e:flota.sysml#PartDefinition@345",
+        "forma": "atributos_propios",
+        "ambito_id": "a:flota.sysml#PartDefinition@345",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:conexiones:e:flota.sysml#PartDefinition@345",
+        "forma": "conexiones",
+        "ambito_id": "a:flota.sysml#PartDefinition@345",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:atributos_propios:e:modulos.sysml#PartDefinition@22",
+        "forma": "atributos_propios",
+        "ambito_id": "a:modulos.sysml#PartDefinition@22",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:conexiones:e:modulos.sysml#PartDefinition@22",
+        "forma": "conexiones",
+        "ambito_id": "a:modulos.sysml#PartDefinition@22",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:atributos_propios:e:modulos.sysml#PartDefinition@42",
+        "forma": "atributos_propios",
+        "ambito_id": "a:modulos.sysml#PartDefinition@42",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:conexiones:e:modulos.sysml#PartDefinition@42",
+        "forma": "conexiones",
+        "ambito_id": "a:modulos.sysml#PartDefinition@42",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:revision",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "indeterminada",
+        "bloqueos": [
+          {
+            "causa": "diagnostico",
+            "id": "diag:pilot:0",
+            "detalle": "Error que puede afectar a vínculos"
+          },
+          {
+            "causa": "atribucion_indeterminada",
+            "id": "ref:flota.sysml#ConnectionUsage@256:destino",
+            "detalle": "Referencia sin destino semántico acreditado"
+          }
+        ]
+      },
+      {
+        "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@164",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@173",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@236",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@245",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@308",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@24",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@53",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@81",
+        "forma": "verificaciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@164",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@173",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@236",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@245",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@308",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:satisfy:req:e:objetivos.sysml#RequirementUsage@81",
+        "forma": "satisfacciones",
+        "ambito_id": "a:revision",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@121",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@194",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      },
+      {
+        "id": "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265",
+        "forma": "verificaciones",
+        "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@265",
+        "estado": "exhaustiva",
+        "bloqueos": []
+      }
+    ],
+    "fragmentos": [],
+    "limites": [
+      "Subconjunto certificado: paquete raíz, importación de espacio de nombres simple, verify explícito, atributo propio"
+    ]
+  },
+  "resumen": {
+    "estados": {
+      "cumple": 49,
+      "incumple": 3,
+      "no_evaluable": 5,
+      "no_aplicable": 26
+    },
+    "hallazgos": 8,
+    "fallos": 0,
+    "reglas_no_seleccionadas": 0,
+    "por_regla": [
+      {
+        "regla": "E01",
+        "estados": {
+          "cumple": 10,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E02",
+        "estados": {
+          "cumple": 4,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E03",
+        "estados": {
+          "cumple": 7,
+          "incumple": 0,
+          "no_evaluable": 1,
+          "no_aplicable": 0
+        }
+      },
+      {
+        "regla": "E04",
+        "estados": {
+          "cumple": 18,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 9
+        }
+      },
+      {
+        "regla": "E05",
+        "estados": {
+          "cumple": 6,
+          "incumple": 0,
+          "no_evaluable": 0,
+          "no_aplicable": 1
+        }
+      },
+      {
+        "regla": "T01",
+        "estados": {
+          "cumple": 1,
+          "incumple": 1,
+          "no_evaluable": 0,
+          "no_aplicable": 6
+        }
+      },
+      {
+        "regla": "T02",
+        "estados": {
+          "cumple": 1,
+          "incumple": 1,
+          "no_evaluable": 0,
+          "no_aplicable": 6
+        }
+      },
+      {
+        "regla": "T03",
+        "estados": {
+          "cumple": 1,
+          "incumple": 1,
+          "no_evaluable": 0,
+          "no_aplicable": 1
+        }
+      },
+      {
+        "regla": "P01",
+        "estados": {
+          "cumple": 1,
+          "incumple": 0,
+          "no_evaluable": 1,
+          "no_aplicable": 2
+        }
+      },
+      {
+        "regla": "P02",
+        "estados": {
+          "cumple": 0,
+          "incumple": 0,
+          "no_evaluable": 3,
+          "no_aplicable": 1
+        }
+      }
+    ]
+  }
+}
