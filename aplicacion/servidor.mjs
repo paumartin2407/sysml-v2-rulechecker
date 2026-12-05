@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderInicio, renderResultado } from './vistas.mjs';
 import { archivoSysmlValido, idEjecucionValido, reconocerRuta, rutas } from './rutas.mjs';
@@ -15,6 +15,7 @@ const validator=join(root,'contratos','validar.mjs');
 const language=JSON.parse(readFileSync(join(root,'config','lenguaje.json'),'utf8')).perfil;
 const defaultProfile=JSON.parse(readFileSync(join(root,'motor','controles-e01-completa','base','perfil.json'),'utf8'));
 const clientScript=readFileSync(join(root,'aplicacion','app.js'));
+const resultsScriptPath=join(root,'aplicacion','resultados.js');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const readJson=path=>JSON.parse(readFileSync(path,'utf8'));
 const bodyLimit=25_000_000;
@@ -109,6 +110,16 @@ function validate(kind,path){
   return result.status===0&&!result.error;
 }
 
+function listExecutions(dataDir){
+  const entries=readdirSync(dataDir,{withFileTypes:true}).filter(item=>item.isDirectory()&&idEjecucionValido(item.name));
+  return entries.filter(item=>existsSync(join(dataDir,item.name,'respuesta.json'))).map(item=>{
+    const dir=join(dataDir,item.name),response=readJson(join(dir,'respuesta.json'));
+    const report=response.estado==='informe'?readJson(join(dir,'salida','informe.json')):null;
+    const profile=readJson(join(dir,'perfil.json'));
+    return fichaEjecucion(item.name,response,report,profile);
+  }).sort((a,b)=>a.id_ejecucion.localeCompare(b.id_ejecucion));
+}
+
 function localFailure(id){
   return {version_esquema:'1.0.0',id_solicitud:id,estado:'fallida',ejecucion_estado:null,artefactos:null,
     error:{codigo:'ANALISIS_FALLIDO',etapa:'adaptador',mensaje:'La aplicación no recibió una respuesta o artefactos válidos del proceso local'}};
@@ -160,23 +171,29 @@ function readBody(req){
 
 const options=parseArgs(process.argv.slice(2));
 mkdirSync(options.datos,{recursive:true});
+const profilePath=join(options.datos,'perfil-actual.json');
+if(!existsSync(profilePath)) writeFileSync(profilePath,`${JSON.stringify(defaultProfile,null,2)}\n`,{flag:'wx'});
+if(!validate('perfil',profilePath)) throw new Error('El perfil guardado no es válido');
 let busy=false;
 const server=createServer(async(req,res)=>{
   try{
     const route=reconocerRuta(req.method,req.url);
-    if(route.tipo==='inicio') return send(res,200,renderInicio(defaultProfile,language));
+    if(route.tipo==='inicio') return send(res,200,renderInicio(readJson(profilePath),language,listExecutions(options.datos)));
     if(route.tipo==='formulario_script') return send(res,200,clientScript,'text/javascript; charset=utf-8');
-    if(route.tipo==='leer_perfil') return sendJson(res,200,defaultProfile);
-    if(route.tipo==='listar_ejecuciones'){
-      const entries=readdirSync(options.datos,{withFileTypes:true}).filter(item=>item.isDirectory()&&idEjecucionValido(item.name));
-      const list=entries.filter(item=>existsSync(join(options.datos,item.name,'respuesta.json'))).map(item=>{
-        const dir=join(options.datos,item.name),response=readJson(join(dir,'respuesta.json'));
-        const report=response.estado==='informe'?readJson(join(dir,'salida','informe.json')):null;
-        const profile=readJson(join(dir,'perfil.json'));
-        return fichaEjecucion(item.name,response,report,profile);
-      }).sort((a,b)=>a.id_ejecucion.localeCompare(b.id_ejecucion));
-      return sendJson(res,200,{ejecuciones:list});
+    if(route.tipo==='resultados_script'&&existsSync(resultsScriptPath))
+      return send(res,200,readFileSync(resultsScriptPath),'text/javascript; charset=utf-8');
+    if(route.tipo==='leer_perfil') return sendJson(res,200,readJson(profilePath));
+    if(route.tipo==='guardar_perfil'){
+      if(!req.headers['content-type']?.startsWith('application/json')) return sendJson(res,415,{mensaje:'Se requiere JSON'});
+      const profile=await readBody(req),temp=join(options.datos,`.perfil-${randomUUID()}.json`);
+      try{
+        writeFileSync(temp,`${JSON.stringify(profile,null,2)}\n`,{flag:'wx'});
+        if(!validate('perfil',temp)) return sendJson(res,400,{codigo:'PERFIL_INVALIDO',mensaje:'El perfil no satisface el esquema o sus dominios'});
+        renameSync(temp,profilePath);
+        return sendJson(res,200,profile);
+      }finally{if(existsSync(temp)) unlinkSync(temp);}
     }
+    if(route.tipo==='listar_ejecuciones') return sendJson(res,200,{ejecuciones:listExecutions(options.datos)});
     if(route.tipo==='analisis'){
       if(busy) return sendJson(res,409,{mensaje:'Ya hay un análisis en curso'});
       if(!req.headers['content-type']?.startsWith('application/json')) return sendJson(res,415,{mensaje:'Se requiere JSON'});
@@ -207,8 +224,19 @@ const server=createServer(async(req,res)=>{
         readJson(join(dir,'perfil.json')),readJson(join(dir,'revision','revision.json'))));
       return send(res,200,renderResultado(route.id,response,model,report));
     }
+    if(route.tipo==='fuente'){
+      const dir=join(options.datos,route.id),manifestPath=join(dir,'revision','revision.json');
+      if(!existsSync(join(dir,'respuesta.json'))) return sendJson(res,404,{mensaje:'No existe esa ejecución'});
+      const manifest=readJson(manifestPath),entry=manifest.archivos.find(item=>item.ruta===route.archivo);
+      if(!entry||entry.estado!=='presente') return sendJson(res,404,{mensaje:'El archivo no está presente en esta revisión'});
+      const revisionDir=join(dir,'revision'),file=join(revisionDir,...route.archivo.split('/'));
+      const realRoot=realpathSync(revisionDir),realFile=realpathSync(file),relativeFile=relative(realRoot,realFile);
+      if(relativeFile==='..'||relativeFile.startsWith(`..${sep}`)||isAbsolute(relativeFile))
+        return sendJson(res,400,{codigo:'PARAMETROS_INVALIDOS',mensaje:'El archivo sale de la revisión'});
+      return send(res,200,readFileSync(realFile),'text/plain; charset=utf-8');
+    }
     if(route.tipo==='solicitud_invalida') return sendJson(res,400,{codigo:'PARAMETROS_INVALIDOS',mensaje:'Parámetros de ruta inválidos'});
-    if(['guardar_perfil','comparacion','informe_html','fuente','resultados_script'].includes(route.tipo))
+    if(['comparacion','informe_html','resultados_script'].includes(route.tipo))
       return sendJson(res,501,{codigo:'PENDIENTE_IMPLEMENTACION',mensaje:'Esta ruta está reservada en el contrato de la aplicación'});
     return send(res,404,'Página no encontrada','text/plain; charset=utf-8');
   }catch(error){
