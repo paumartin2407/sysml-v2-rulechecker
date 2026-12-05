@@ -28,8 +28,12 @@ export function normalizarReferencias({raw,caseDir,elements,scopeForOwner,librar
       const role=rawRef.rol==='requisito_verificado'?'requisito':rawRef.rol;
       const index=roleGroup[rawRef.rol],written=match?.[index]??null;
       const position=written&&r.posicion?lineColumn(r.archivo,r.posicion.desplazamiento+match.indices[index][0],written.length):null;
-      const target=rawRef.destino!==r.id && rawElements.has(rawRef.destino)?eid(rawRef.destino):null;
-      const status=target?'resuelta_modelo':rawRef.estado==='no_representada'?'fuera_representacion':'no_resuelta';
+      // El piloto puede devolver un RequirementUsage sintético como destino de
+      // un verify roto. El diagnóstico de enlace sobre el token prevalece.
+      const linkingError=position&&raw.diagnosticos.some(d=>d.codigo?.endsWith('.Linking')&&d.archivo===r.archivo&&
+        d.posicion?.desplazamiento===position.desplazamiento&&d.posicion?.longitud===position.longitud);
+      const target=!linkingError&&rawRef.destino!==r.id&&rawElements.has(rawRef.destino)?eid(rawRef.destino):null;
+      const status=target?'resuelta_modelo':linkingError?'no_resuelta':rawRef.estado==='no_representada'?'fuera_representacion':'no_resuelta';
       const ref={id:`ref:${r.id}:${role}`,clase:'extremo',origen_clase:'relacion',origen_id:rid(r.id),rol:role,
         texto_escrito:written,estado:status,destino_id:target,destino_biblioteca:null,causa:target?null:'indeterminada',
         archivo:r.archivo,posicion:position,diagnosticos_ids:[]};

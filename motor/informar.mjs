@@ -97,11 +97,8 @@ if(!stopped) for(const relation of model.relaciones){
     add('E02',relation,'relacion',state,reason,evidence(roleData.map(x=>x.destino_id).filter(Boolean),[relation.id],roleData.map(x=>x.referencia_id).filter(Boolean),[search.id],localDiagIds,{},
       {integridad:relation.integridad,roles:roleData}),[search.id],search.diagnosticos_relevantes,state==='no_evaluable'?search.bloqueos:[]);
   });
-  let relationContextUsed=false;
   if(profile.reglas_activas.E03) for(const role of roleData){
     const roleRef=refs.get(role.referencia_id),source=roleRef??relation;
-    if(!roleRef&&relationContextUsed)continue;
-    if(!roleRef)relationContextUsed=true;
     check('E03',source,roleRef?'referencia':'relacion',()=>{
     const certificate=model.busquedas.find(b=>b.id===`b:e03:${relation.id}:${role.rol}`);
     if(!certificate)throw new Error(`Sin certificado E03 para ${relation.id}/${role.rol}`);

@@ -16,6 +16,8 @@ El informe es autocontenido para la interfaz: incluye revisión y manifiesto de 
 | `reglas_no_seleccionadas` | Lista de reglas desactivadas en la copia del perfil. No se convierte en resultados favorables ni cuenta entre los cuatro estados. |
 | `fallos` | Errores internos por etapa, regla y contexto cuando se conocen. Una comprobación interrumpida por fallo no recibe resultado. Los diagnósticos del modelo figuran en `diagnosticos_entrada`. |
 
+E03 comprueba cada rol de una relación. Cuando faltan las referencias de dos roles, ambos resultados pueden compartir el contexto de la relación; `evidencia.valores.rol` los distingue para validar y comparar comprobaciones.
+
 Cada `incumple` genera al menos un hallazgo con severidad correspondiente a la ficha de la regla; cada `no_evaluable` genera un hallazgo **informativo**. El hallazgo conserva categoría, mensaje, condiciones de aplicación, posición disponible, evidencia y vínculo a su resultado o al diagnóstico de entrada. `defecto_origen_id` permite reconocer un mismo defecto observado por varias reglas, por ejemplo una referencia común a E01 y E05. Un resultado `cumple` o `no_aplicable` sigue consultable aunque no genere hallazgo.
 
 La evidencia referencia IDs del modelo adaptado para elementos, relaciones, referencias, búsquedas y diagnósticos; `parametros` conserva la política aplicada y `valores` los datos usados, como un recuento. La cobertura de cada resultado indica si esos datos bastaron. La cobertura general conserva archivos presentes o ausentes, búsquedas y bloqueos, fragmentos fuera de alcance y límites comunicables. El resumen cuenta **comprobaciones**, hallazgos, fallos y reglas no seleccionadas por separado, con desglose por regla.

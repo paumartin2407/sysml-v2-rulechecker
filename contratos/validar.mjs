@@ -427,7 +427,12 @@ function validateReport(path) {
       throw new Error(`Versión de regla distinta del catálogo: ${result.id}`);
     }
     if (!profile.reglas_activas[result.regla]) throw new Error(`Resultado de regla no seleccionada: ${result.regla}`);
-    const pair = `${result.regla}\0${result.contexto_id}`;
+    // E03 comprueba cada rol por separado. Ambos roles pueden carecer de
+    // referencia extraída y compartir el contexto de la relación.
+    const role = result.regla === 'E03' ? result.evidencia.valores?.rol : '';
+    if(result.regla === 'E03' && !['origen','destino','requisito','componente','caso_verificacion'].includes(role))
+      throw new Error(`Rol E03 ausente o inválido: ${result.id}`);
+    const pair = `${result.regla}\0${result.contexto_id}\0${role}`;
     if (pairs.has(pair)) throw new Error(`Comprobación duplicada: ${pair}`);
     pairs.add(pair);
     evidenceCheck(result.evidencia, result.id);

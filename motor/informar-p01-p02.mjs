@@ -1,9 +1,18 @@
 ﻿export function informarP01P02({rule,model,profile,add,evidence}) {
   const elements=new Map(model.elementos.map(e=>[e.id,e])), refs=new Map(model.referencias.map(r=>[r.id,r]));
   const policies=profile.politicas[rule], defs=model.elementos.filter(e=>e.metatipo==='PartDefinition');
+  const matchesDefinition=(policy,definition)=>{
+    const segments=policy.definicion.split('::'),simple=segments.at(-1),parent=segments.slice(0,-1).join('::');
+    return definition.nombre_cualificado===policy.definicion||
+      definition.nombre===simple&&elements.get(definition.propietario_id)?.nombre_cualificado===parent;
+  };
+  const ambiguousOwners=new Set();
   for(const [index,policy] of policies.entries()) {
-    const matches=defs.filter(e=>e.nombre_cualificado===policy.definicion);
+    // Un homónimo puede perder su nombre cualificado en el piloto. La
+    // identidad del propietario y el nombre escrito siguen siendo observables.
+    const matches=defs.filter(e=>matchesDefinition(policy,e));
     if(matches.length!==1) {
+      if(matches.length>1)for(const match of matches)ambiguousOwners.add(match.id);
       const source={id:`politica:${rule}:${index}`,clase:'politica',nombre:policy.definicion,nombre_cualificado:policy.definicion,archivo:null,posicion:null};
       const detail=`La política ${rule} identifica ${matches.length} definiciones: ${policy.definicion}`;
       const diagnostics=model.diagnosticos.filter(d=>d.origen==='analizador'&&d.severidad==='error').map(d=>d.id);
@@ -37,9 +46,9 @@
       add(rule,component,'elemento',state,why,evidence([owner.id,component.id],observed.map(r=>r.id),referenceIds,searches,diagnostics,policy,{conexiones_observadas:linked.length}),searches,diagnostics,state==='no_evaluable'?search.bloqueos:[]);
     }
   }
-  if(rule==='P01') for(const owner of defs.filter(e=>!policies.some(p=>p.definicion===e.nombre_cualificado))) add(rule,owner,'elemento','no_aplicable',['fuera_politica','La definición no figura en la política P01'],evidence([owner.id],[],[],[],[],{},{}));
+  if(rule==='P01') for(const owner of defs.filter(e=>!policies.some(p=>matchesDefinition(p,e)))) add(rule,owner,'elemento','no_aplicable',['fuera_politica','La definición no figura en la política P01'],evidence([owner.id],[],[],[],[],{},{}));
   if(rule==='P02') for(const component of model.elementos.filter(e=>e.metatipo==='PartUsage'&&elements.get(e.propietario_id)?.metatipo==='PartDefinition')) {
     const owner=elements.get(component.propietario_id);
-    if(!policies.some(p=>p.definicion===owner.nombre_cualificado&&p.componentes.includes(component.nombre))) add(rule,component,'elemento','no_aplicable',['fuera_politica','El componente no figura en la política P02'],evidence([owner.id,component.id],[],[],[],[],{},{}));
+    if(!ambiguousOwners.has(owner.id)&&!policies.some(p=>matchesDefinition(p,owner)&&p.componentes.includes(component.nombre))) add(rule,component,'elemento','no_aplicable',['fuera_politica','El componente no figura en la política P02'],evidence([owner.id,component.id],[],[],[],[],{},{}));
   }
 }

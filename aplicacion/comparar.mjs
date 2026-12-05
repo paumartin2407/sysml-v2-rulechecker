@@ -37,7 +37,8 @@ function indice(ejecucion,side){
   const checks=new Map();
   for(const result of informe.resultados){
     const origin=identity.get(result.contexto_id);
-    const key=origin?`${result.regla}\0${result.version_regla}\0${origin}`:
+    const role=result.regla==='E03'?`\0${result.evidencia.valores?.rol??''}`:'';
+    const key=origin?`${result.regla}\0${result.version_regla}\0${origin}${role}`:
       `${side}:sin_identidad:${result.id}`;
     checks.set(key,{result,context:contextos.get(result.contexto_id),findings:hallazgos.get(result.id)??[],origin});
   }
