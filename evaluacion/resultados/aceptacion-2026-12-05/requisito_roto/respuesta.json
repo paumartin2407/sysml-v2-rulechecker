@@ -1,0 +1,11 @@
+{
+  "version_esquema": "1.0.0",
+  "id_solicitud": "52dbbe97-deb1-4ea6-a838-355156ac1dbb",
+  "estado": "informe",
+  "ejecucion_estado": "finalizada",
+  "artefactos": {
+    "modelo": "modelo-adaptado.json",
+    "informe": "informe.json"
+  },
+  "error": null
+}

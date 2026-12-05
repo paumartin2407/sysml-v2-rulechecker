@@ -1,0 +1,23 @@
+{
+  "commit": "d3a61e900bb495daafea48531340060dadb73758",
+  "corpus_sha256": "6e78b28db145b7aa14760e9e9a98a5dadf9da790e126ae9fb923477b85d0b951",
+  "comparacion": "C-REP: mismo modelo adaptado, configuración, estados, hallazgos, evidencia, diagnósticos y cobertura; se excluyen ID de ejecución y tiempos",
+  "casos": [
+    {
+      "caso": "base",
+      "revision_id": "sha256:2e42b9b2a349138bb240b9fea7780fa4416d69971de69f18609c43ded9e4971e",
+      "resultados": 83,
+      "primera_duracion_ms": 15906,
+      "segunda_duracion_ms": 13885,
+      "modelo_y_evidencia_iguales": true
+    },
+    {
+      "caso": "modulos_ausentes",
+      "revision_id": "sha256:d472454d92b1dd46390c9b83c85d6e368df53b0d9e9246e328391a4d94ede9cc",
+      "resultados": 78,
+      "primera_duracion_ms": 15430,
+      "segunda_duracion_ms": 13823,
+      "modelo_y_evidencia_iguales": true
+    }
+  ]
+}

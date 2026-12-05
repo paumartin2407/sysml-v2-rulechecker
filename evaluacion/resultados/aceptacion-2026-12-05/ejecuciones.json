@@ -1,0 +1,256 @@
+{
+  "fecha": "2026-12-05T11:33:58.482Z",
+  "commit": "d3a61e900bb495daafea48531340060dadb73758",
+  "node": "v24.12.0",
+  "java": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+  "plataforma": "win32 x64",
+  "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+  "lenguaje": {
+    "perfil": "prototipo_dron_2026_08",
+    "sysml": "2.1 Beta 2",
+    "kerml": "1.1 Beta 2",
+    "distribucion_biblioteca": "SysML-v2-Pilot-Implementation 2026-08",
+    "biblioteca_sha256_conjunto": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "piloto": {
+      "distribucion": "2026-08",
+      "jar": "0.62.0"
+    },
+    "toolkit_contraste": {
+      "version": "0.11.3",
+      "base_declarada": "SysML 2.0 / KerML 1.0",
+      "compatibilidad_con_perfil": "no_demostrada"
+    },
+    "alcance": "Solo las construcciones y bibliotecas verificadas en los casos; no se declara conformidad general"
+  },
+  "corpus_sha256": "6e78b28db145b7aa14760e9e9a98a5dadf9da790e126ae9fb923477b85d0b951",
+  "etiquetado_sha256": "2fd5ad9b963b787b74cc523492afe2deb56f3b35ab60cabe9acd9ac97d8930da",
+  "origen": "aplicacion-local-http",
+  "ia": "desactivada",
+  "casos": [
+    {
+      "id": "base",
+      "id_ejecucion": "a3a3ba94-a314-44ba-aeb2-5d8f533bbbc0",
+      "revision_id": "sha256:2e42b9b2a349138bb240b9fea7780fa4416d69971de69f18609c43ded9e4971e",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "completa",
+      "duracion_ms": 15906,
+      "resultados": 83,
+      "hallazgos": 5,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "d79753f7206572e9730302333d7e2bf0afed9f39f51a08e07bd925a4859a917f",
+        "informe": "5defd5a570855275c8ae40464dc9a85ab651f2085ae58d4f40165051021df884"
+      }
+    },
+    {
+      "id": "requisito_roto",
+      "id_ejecucion": "52dbbe97-deb1-4ea6-a838-355156ac1dbb",
+      "revision_id": "sha256:b8a2aae34e32eefaad95709d7d69c93e8443573957a01c45d12ae90cc6eb88c4",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15704,
+      "resultados": 83,
+      "hallazgos": 11,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "1c3d2fd55ab1b28932f8a8e286190fceb452035f6cc2d8f8e9a6cf117f079abf",
+        "informe": "b8f5cde37f117f2737f682fcabaa4044b9c6330c8a7952487f0dc1a4250e22b5"
+      }
+    },
+    {
+      "id": "tipo_invalido",
+      "id_ejecucion": "6671f818-dbca-44e0-a64c-6e092d449230",
+      "revision_id": "sha256:22b1fa38fab033f2018fd461434add20fb059314f0ff8226639817b47e16f4c7",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15876,
+      "resultados": 83,
+      "hallazgos": 13,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "c631d2002d753fb96f0065e1322cf1ec0bf72985454dd9a2d128e2fa3aed5f22",
+        "informe": "a3c497f5c13c5c747955cfcd74bd235ed8d557ee6c84340314f026a1658a2159"
+      }
+    },
+    {
+      "id": "modulos_ausentes",
+      "id_ejecucion": "73f1e726-f706-4cb1-9f7e-f765f2552f07",
+      "revision_id": "sha256:d472454d92b1dd46390c9b83c85d6e368df53b0d9e9246e328391a4d94ede9cc",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15430,
+      "resultados": 78,
+      "hallazgos": 26,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "1b59f860536025e2fb2537a42ae44f28df1281065754c8547f6d6c5010cd98f0",
+        "informe": "1042be8df21cb1c5695edd942a34454979353afa7f0dc2f153b2dee943839271"
+      }
+    },
+    {
+      "id": "conexion_vacia",
+      "id_ejecucion": "a5494f83-5a3e-4a91-9f18-ffc1cc17075f",
+      "revision_id": "sha256:ebe4377a6ae44fa998c3bce15b58840591c4d997ed1e3d89abc6c5b916a25978",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15535,
+      "resultados": 82,
+      "hallazgos": 14,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "811c231179da03a73bdbc4747dc2b844544b42d77ccf8fcf6fdd33959d208e1f",
+        "informe": "688b5e0320242c516413a162fd97cefbe708c3a7a36c16c0bf4ab5dc964a0df1"
+      }
+    },
+    {
+      "id": "conexion_categoria",
+      "id_ejecucion": "25dbf04e-863d-4bdd-b2fd-e8918a30cc4c",
+      "revision_id": "sha256:5de2f39527ffd2870301d61e87bf018fa2298ab55f5c2b0cb8c42d18b5df345e",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "completa",
+      "duracion_ms": 15432,
+      "resultados": 83,
+      "hallazgos": 8,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "290c2e741dce7d42e16aba2e0647b9e1a37e2f29ddf1e1bfdc217f24c8fab507",
+        "informe": "236957782686973ae553ea36a6cd434bcd80b42f48dda248e112597d9b18948f"
+      }
+    },
+    {
+      "id": "conexion_sin_resolver",
+      "id_ejecucion": "4fc55686-d87e-4474-b4b7-edc031e40ad5",
+      "revision_id": "sha256:68d42326dbe6911cfa51d1d4823a08df4b640c5c7e8b33c69b6f121ab82713ae",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15579,
+      "resultados": 83,
+      "hallazgos": 8,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "06a19c5419211d09f09bc64c9a63d948bb95440e016076ff733bc34a611a424f",
+        "informe": "0a351935c4dc088cf5a45d1c9977acda60babc880eb12aa3c347e332e7fdd3b9"
+      }
+    },
+    {
+      "id": "conexion_sintaxis",
+      "id_ejecucion": "1f06a059-ce87-48f1-bb7b-29bb90b2bcf9",
+      "revision_id": "sha256:0dee4652b02728bbdd5340405a947cb4619200ae7e717ff87cffa4e16529cd09",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15599,
+      "resultados": 82,
+      "hallazgos": 38,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "63bd160c6e89719bfa87f2a6723c1fbc9547550861731ed41b76222635d1d85c",
+        "informe": "66a856829ecc910126e8622783337fa8a7aad86df361862660a621508fc6cbdc"
+      }
+    },
+    {
+      "id": "componente_duplicado",
+      "id_ejecucion": "4d5de653-e85b-43ac-a4d9-66db39410757",
+      "revision_id": "sha256:b58075da8cb4f4b5d78f06ffbb035d0e98c7c73ad34dc6a28e02398b9e6d473b",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "completa",
+      "duracion_ms": 15784,
+      "resultados": 86,
+      "hallazgos": 8,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "bba77eaf88f751f21d1d002c54afafac3eccdff6ee3f6cd2466685370c5118a8",
+        "informe": "956a57f7253799e7f0f658e49883c86c92d1a056a97d630d0f09d2d7a027e810"
+      }
+    },
+    {
+      "id": "atributo_sintaxis",
+      "id_ejecucion": "028ebff3-bd4e-44bc-b280-8dd8bf11cec8",
+      "revision_id": "sha256:94b58548c2b533c346304600a5a4ca16eb43127dd1acf4359c4bafa9b272b640",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15404,
+      "resultados": 82,
+      "hallazgos": 33,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "89e8af8153b7daf744c02419e689bf7b3b88fcc0d8c659d329d4fd0c9169ad6d",
+        "informe": "a8be57e2e6523d4ed860bd8c7252705ff6a8e079c73b7a3d1e851fe7fe4b5251"
+      }
+    },
+    {
+      "id": "sin_satisfaccion",
+      "id_ejecucion": "7de8d5fb-1fb6-47eb-8c67-c41c9151e6a5",
+      "revision_id": "sha256:7346a127f386cb2a743caac713ca778880c3203daa536acbe78f75fe3df231e1",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "completa",
+      "duracion_ms": 15535,
+      "resultados": 78,
+      "hallazgos": 6,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "1e5dd70545c079dfcbb4dd6ab70d5c3e04fb4993527c9617212607c77de5f037",
+        "informe": "53bc55d1ff3848cde6ff69370986e44a0ef22f09ec129a18a8d36a8daee25838"
+      }
+    },
+    {
+      "id": "verificacion_rota",
+      "id_ejecucion": "f57e6825-9fda-4c94-9c4c-9b2038581c7e",
+      "revision_id": "sha256:46d82112d82925185a70287d13ccf763b2847f28cc5dcdb25c9d2ff04274e086",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15578,
+      "resultados": 83,
+      "hallazgos": 19,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "c3a92c59101f2851eaab6144f2db9a034656a662000ca3944160592275db5bfb",
+        "informe": "33447db0c57f9edf6f1ff1678d76ff5ad585b476bfdd7b12c388ae18964b422b"
+      }
+    },
+    {
+      "id": "sin_conexion",
+      "id_ejecucion": "765cfd8f-69a9-4a84-a656-6a1e81a9d363",
+      "revision_id": "sha256:44b88c76b6481a16655ab807fa279dba6e7d0bc7de0466c8e8a370a302fb32e0",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "completa",
+      "duracion_ms": 15809,
+      "resultados": 79,
+      "hallazgos": 7,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "b99733c63c6ba1cf8354db1706a9995235ccd415e679b5946e3eb40300013861",
+        "informe": "13717e373a909885e73d4fe88273a3f105ba54d3ee759e215713ba5590e15b0a"
+      }
+    },
+    {
+      "id": "definicion_ambigua",
+      "id_ejecucion": "e90c580d-f24b-4514-ad03-94ffa9ba23a5",
+      "revision_id": "sha256:333e37f80197ad3c1ed41bc7ffd34310460cfc87d8015d12dc987a209c4e175c",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15714,
+      "resultados": 87,
+      "hallazgos": 9,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "e3f9f209e0bd5347b567389c8075f1d4e9efb6e3a51819071f63fec0af4ee358",
+        "informe": "f3623dde072c2ab2cc116570798ba9ae1eb1211aafa30488e26e6fbcd784abec"
+      }
+    },
+    {
+      "id": "flota_ausente",
+      "id_ejecucion": "5fd4055e-9eb5-45f8-ad44-49f2f8881aae",
+      "revision_id": "sha256:caeba305950a1304fa43effa770135225c47c4d194553c5d45c2724b0cd30f3c",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 15414,
+      "resultados": 53,
+      "hallazgos": 20,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "8db8b1ffb534c126fbd67be7e0bdabadee35614e32f4698215252abc895e87e3",
+        "informe": "f4f2e5d18688bad35d99f4adc36579b4ee66f0b21c30fe81bb819ad259aaa6b5"
+      }
+    }
+  ]
+}

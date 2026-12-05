@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-12-05T11:42:21.699Z",
+  "commit": "d3a61e900bb495daafea48531340060dadb73758",
+  "node": "v24.12.0",
+  "java": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+  "plataforma": "win32 x64",
+  "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+  "lenguaje": {
+    "perfil": "prototipo_dron_2026_08",
+    "sysml": "2.1 Beta 2",
+    "kerml": "1.1 Beta 2",
+    "distribucion_biblioteca": "SysML-v2-Pilot-Implementation 2026-08",
+    "biblioteca_sha256_conjunto": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "piloto": {
+      "distribucion": "2026-08",
+      "jar": "0.62.0"
+    },
+    "toolkit_contraste": {
+      "version": "0.11.3",
+      "base_declarada": "SysML 2.0 / KerML 1.0",
+      "compatibilidad_con_perfil": "no_demostrada"
+    },
+    "alcance": "Solo las construcciones y bibliotecas verificadas en los casos; no se declara conformidad general"
+  },
+  "corpus_sha256": "6e78b28db145b7aa14760e9e9a98a5dadf9da790e126ae9fb923477b85d0b951",
+  "etiquetado_sha256": "2fd5ad9b963b787b74cc523492afe2deb56f3b35ab60cabe9acd9ac97d8930da",
+  "origen": "aplicacion-local-http",
+  "ia": "desactivada",
+  "casos": [
+    {
+      "id": "base",
+      "id_ejecucion": "a6f90769-5a51-4aac-aaf8-417daf5ee402",
+      "revision_id": "sha256:2e42b9b2a349138bb240b9fea7780fa4416d69971de69f18609c43ded9e4971e",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "completa",
+      "duracion_ms": 13885,
+      "resultados": 83,
+      "hallazgos": 5,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "d79753f7206572e9730302333d7e2bf0afed9f39f51a08e07bd925a4859a917f",
+        "informe": "c0d6a29bb4a2cc4017a37f7886dddb6390e7187698424e023b199b580b772424"
+      }
+    },
+    {
+      "id": "modulos_ausentes",
+      "id_ejecucion": "62cfe9af-1dd0-4587-953b-dad57f9d6c70",
+      "revision_id": "sha256:d472454d92b1dd46390c9b83c85d6e368df53b0d9e9246e328391a4d94ede9cc",
+      "ejecucion_estado": "finalizada",
+      "cobertura": "parcial",
+      "duracion_ms": 13823,
+      "resultados": 78,
+      "hallazgos": 26,
+      "fallos": 0,
+      "sha256": {
+        "modelo": "1b59f860536025e2fb2537a42ae44f28df1281065754c8547f6d6c5010cd98f0",
+        "informe": "764e93274e0b723a439e17fc9e76110d89177026cc37b923c0e08d8225d1cd73"
+      }
+    }
+  ]
+}

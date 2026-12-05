@@ -1,0 +1,3456 @@
+{
+  "version_esquema": "1.0.0",
+  "procedencia": "extraccion",
+  "revision": {
+    "id": "sha256:ebe4377a6ae44fa998c3bce15b58840591c4d997ed1e3d89abc6c5b916a25978",
+    "manifiesto_sha256": "17a83e06d7c2ba50b0769757056188ab1bd6479781de093d4ef6e389020af355",
+    "perfil_lenguaje": "prototipo_dron_2026_08",
+    "ambito_declarado_completo": true,
+    "archivos": [
+      {
+        "ruta": "ensayos.sysml",
+        "estado": "presente",
+        "sha256": "bd886b468b937dd94e34df70ca2d0d577f8c305538b255d7b1b48f27bd41e39b"
+      },
+      {
+        "ruta": "flota.sysml",
+        "estado": "presente",
+        "sha256": "7314a82429408be4bce0812f28f3a437ada34e8de97118ea95e83693033ec987"
+      },
+      {
+        "ruta": "modulos.sysml",
+        "estado": "presente",
+        "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+      },
+      {
+        "ruta": "objetivos.sysml",
+        "estado": "presente",
+        "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+      }
+    ]
+  },
+  "herramientas": {
+    "analizador": "piloto-sysml-v2",
+    "version_analizador": "2026-08/0.62.0",
+    "jar_sha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+    "biblioteca_sha256": "4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f",
+    "version_adaptador": "0.5.0"
+  },
+  "importacion": {
+    "estado": "parcial",
+    "biblioteca_cargada": true,
+    "elementos_utilizables": [
+      "e:ensayos.sysml#Package@0",
+      "e:ensayos.sysml#VerificationCaseUsage@121",
+      "e:ensayos.sysml#RequirementUsage@164",
+      "e:ensayos.sysml#RequirementUsage@173",
+      "e:ensayos.sysml#VerificationCaseUsage@194",
+      "e:ensayos.sysml#RequirementUsage@236",
+      "e:ensayos.sysml#RequirementUsage@245",
+      "e:ensayos.sysml#VerificationCaseUsage@265",
+      "e:ensayos.sysml#RequirementUsage@308",
+      "e:flota.sysml#Package@0",
+      "e:flota.sysml#PartDefinition@87",
+      "e:flota.sysml#AttributeUsage@115",
+      "e:flota.sysml#PartUsage@146",
+      "e:flota.sysml#PartUsage@174",
+      "e:flota.sysml#PartUsage@204",
+      "e:flota.sysml#PartUsage@226",
+      "e:flota.sysml#ConnectionUsage@256",
+      "e:flota.sysml#PartUsage@282",
+      "e:flota.sysml#PartDefinition@312",
+      "e:flota.sysml#AttributeUsage@329",
+      "e:modulos.sysml#Package@0",
+      "e:modulos.sysml#PartDefinition@22",
+      "e:modulos.sysml#PartDefinition@42",
+      "e:objetivos.sysml#Package@0",
+      "e:objetivos.sysml#RequirementUsage@24",
+      "e:objetivos.sysml#RequirementUsage@53",
+      "e:objetivos.sysml#RequirementUsage@81"
+    ]
+  },
+  "ambitos": [
+    {
+      "id": "a:revision",
+      "clase": "revision",
+      "padre_id": null,
+      "objeto_id": null,
+      "archivo": null
+    },
+    {
+      "id": "a:archivo:ensayos.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:archivo:flota.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:archivo:modulos.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "modulos.sysml"
+    },
+    {
+      "id": "a:archivo:objetivos.sysml",
+      "clase": "archivo",
+      "padre_id": "a:revision",
+      "objeto_id": null,
+      "archivo": "objetivos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:ensayos.sysml",
+      "objeto_id": "e:ensayos.sysml#Package@0",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#Package@0",
+      "objeto_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#RequirementUsage@164",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "objeto_id": "e:ensayos.sysml#RequirementUsage@164",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#RequirementUsage@173",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#RequirementUsage@164",
+      "objeto_id": "e:ensayos.sysml#RequirementUsage@173",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#Package@0",
+      "objeto_id": "e:ensayos.sysml#VerificationCaseUsage@194",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#RequirementUsage@236",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "objeto_id": "e:ensayos.sysml#RequirementUsage@236",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#RequirementUsage@245",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#RequirementUsage@236",
+      "objeto_id": "e:ensayos.sysml#RequirementUsage@245",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#VerificationCaseUsage@265",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#Package@0",
+      "objeto_id": "e:ensayos.sysml#VerificationCaseUsage@265",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:ensayos.sysml#RequirementUsage@308",
+      "clase": "propietario",
+      "padre_id": "a:ensayos.sysml#VerificationCaseUsage@265",
+      "objeto_id": "e:ensayos.sysml#RequirementUsage@308",
+      "archivo": "ensayos.sysml"
+    },
+    {
+      "id": "a:flota.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:flota.sysml",
+      "objeto_id": "e:flota.sysml#Package@0",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartDefinition@87",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#Package@0",
+      "objeto_id": "e:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#AttributeUsage@115",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@87",
+      "objeto_id": "e:flota.sysml#AttributeUsage@115",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartUsage@146",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@87",
+      "objeto_id": "e:flota.sysml#PartUsage@146",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartUsage@174",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@87",
+      "objeto_id": "e:flota.sysml#PartUsage@174",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartUsage@204",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@87",
+      "objeto_id": "e:flota.sysml#PartUsage@204",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartUsage@226",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@87",
+      "objeto_id": "e:flota.sysml#PartUsage@226",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#ConnectionUsage@256",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@87",
+      "objeto_id": "e:flota.sysml#ConnectionUsage@256",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartUsage@282",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#Package@0",
+      "objeto_id": "e:flota.sysml#PartUsage@282",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#PartDefinition@312",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#Package@0",
+      "objeto_id": "e:flota.sysml#PartDefinition@312",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:flota.sysml#AttributeUsage@329",
+      "clase": "propietario",
+      "padre_id": "a:flota.sysml#PartDefinition@312",
+      "objeto_id": "e:flota.sysml#AttributeUsage@329",
+      "archivo": "flota.sysml"
+    },
+    {
+      "id": "a:modulos.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:modulos.sysml",
+      "objeto_id": "e:modulos.sysml#Package@0",
+      "archivo": "modulos.sysml"
+    },
+    {
+      "id": "a:modulos.sysml#PartDefinition@22",
+      "clase": "propietario",
+      "padre_id": "a:modulos.sysml#Package@0",
+      "objeto_id": "e:modulos.sysml#PartDefinition@22",
+      "archivo": "modulos.sysml"
+    },
+    {
+      "id": "a:modulos.sysml#PartDefinition@42",
+      "clase": "propietario",
+      "padre_id": "a:modulos.sysml#Package@0",
+      "objeto_id": "e:modulos.sysml#PartDefinition@42",
+      "archivo": "modulos.sysml"
+    },
+    {
+      "id": "a:objetivos.sysml#Package@0",
+      "clase": "paquete",
+      "padre_id": "a:archivo:objetivos.sysml",
+      "objeto_id": "e:objetivos.sysml#Package@0",
+      "archivo": "objetivos.sysml"
+    },
+    {
+      "id": "a:objetivos.sysml#RequirementUsage@24",
+      "clase": "propietario",
+      "padre_id": "a:objetivos.sysml#Package@0",
+      "objeto_id": "e:objetivos.sysml#RequirementUsage@24",
+      "archivo": "objetivos.sysml"
+    },
+    {
+      "id": "a:objetivos.sysml#RequirementUsage@53",
+      "clase": "propietario",
+      "padre_id": "a:objetivos.sysml#Package@0",
+      "objeto_id": "e:objetivos.sysml#RequirementUsage@53",
+      "archivo": "objetivos.sysml"
+    },
+    {
+      "id": "a:objetivos.sysml#RequirementUsage@81",
+      "clase": "propietario",
+      "padre_id": "a:objetivos.sysml#Package@0",
+      "objeto_id": "e:objetivos.sysml#RequirementUsage@81",
+      "archivo": "objetivos.sysml"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "e:ensayos.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Ensayos",
+      "nombre_cualificado": "Ensayos",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:ensayos.sysml",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 315
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#VerificationCaseUsage@121",
+      "metatipo": "VerificationCaseUsage",
+      "nombre": "pruebaEstabilidad",
+      "nombre_cualificado": "Ensayos::pruebaEstabilidad",
+      "propietario_id": "e:ensayos.sysml#Package@0",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 5,
+        "desplazamiento": 121,
+        "longitud": 68
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#RequirementUsage@164",
+      "metatipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaEstabilidad::obj",
+      "propietario_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 48,
+        "desplazamiento": 164,
+        "longitud": 23
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#RequirementUsage@173",
+      "metatipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaEstabilidad::obj::estabilidad",
+      "propietario_id": "e:ensayos.sysml#RequirementUsage@164",
+      "ambito_id": "a:ensayos.sysml#RequirementUsage@164",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 57,
+        "desplazamiento": 173,
+        "longitud": 12
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#VerificationCaseUsage@194",
+      "metatipo": "VerificationCaseUsage",
+      "nombre": "pruebaAterrizaje",
+      "nombre_cualificado": "Ensayos::pruebaAterrizaje",
+      "propietario_id": "e:ensayos.sysml#Package@0",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 5,
+        "desplazamiento": 194,
+        "longitud": 66
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#RequirementUsage@236",
+      "metatipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaAterrizaje::obj",
+      "propietario_id": "e:ensayos.sysml#VerificationCaseUsage@194",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 47,
+        "desplazamiento": 236,
+        "longitud": 22
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#RequirementUsage@245",
+      "metatipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaAterrizaje::obj::aterrizaje",
+      "propietario_id": "e:ensayos.sysml#RequirementUsage@236",
+      "ambito_id": "a:ensayos.sysml#RequirementUsage@236",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 56,
+        "desplazamiento": 245,
+        "longitud": 11
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#VerificationCaseUsage@265",
+      "metatipo": "VerificationCaseUsage",
+      "nombre": "pruebaSinObjetivo",
+      "nombre_cualificado": "Ensayos::pruebaSinObjetivo",
+      "propietario_id": "e:ensayos.sysml#Package@0",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 5,
+        "desplazamiento": 265,
+        "longitud": 48
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:ensayos.sysml#RequirementUsage@308",
+      "metatipo": "RequirementUsage",
+      "nombre": null,
+      "nombre_cualificado": "Ensayos::pruebaSinObjetivo::obj",
+      "propietario_id": "e:ensayos.sysml#VerificationCaseUsage@265",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@265",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 48,
+        "desplazamiento": 308,
+        "longitud": 3
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:flota.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Flota",
+      "nombre_cualificado": "Flota",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:flota.sysml",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 358
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:flota.sysml#PartDefinition@87",
+      "metatipo": "PartDefinition",
+      "nombre": "Vehiculo",
+      "nombre_cualificado": "Flota::Vehiculo",
+      "propietario_id": "e:flota.sysml#Package@0",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 87,
+        "longitud": 190
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:flota.sysml#AttributeUsage@115",
+      "metatipo": "AttributeUsage",
+      "nombre": "peso",
+      "nombre_cualificado": "Flota::Vehiculo::peso",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 9,
+        "desplazamiento": 115,
+        "longitud": 22
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": "ref:tipo:flota.sysml#AttributeUsage@115:0"
+    },
+    {
+      "id": "e:flota.sysml#PartUsage@146",
+      "metatipo": "PartUsage",
+      "nombre": "rotor",
+      "nombre_cualificado": "Flota::Vehiculo::rotor",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 9,
+        "desplazamiento": 146,
+        "longitud": 19
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": "ref:tipo:flota.sysml#PartUsage@146:1"
+    },
+    {
+      "id": "e:flota.sysml#PartUsage@174",
+      "metatipo": "PartUsage",
+      "nombre": "sensor",
+      "nombre_cualificado": "Flota::Vehiculo::sensor",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 9,
+        "desplazamiento": 174,
+        "longitud": 21
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": "ref:tipo:flota.sysml#PartUsage@174:2"
+    },
+    {
+      "id": "e:flota.sysml#PartUsage@204",
+      "metatipo": "PartUsage",
+      "nombre": "reserva",
+      "nombre_cualificado": "Flota::Vehiculo::reserva",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 8,
+        "columna": 9,
+        "desplazamiento": 204,
+        "longitud": 13
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:flota.sysml#PartUsage@226",
+      "metatipo": "PartUsage",
+      "nombre": "camara",
+      "nombre_cualificado": "Flota::Vehiculo::camara",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 9,
+        "desplazamiento": 226,
+        "longitud": 21
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": "ref:tipo:flota.sysml#PartUsage@226:3"
+    },
+    {
+      "id": "e:flota.sysml#ConnectionUsage@256",
+      "metatipo": "ConnectionUsage",
+      "nombre": "bus",
+      "nombre_cualificado": "Flota::Vehiculo::bus",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 9,
+        "desplazamiento": 256,
+        "longitud": 15
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:flota.sysml#PartUsage@282",
+      "metatipo": "PartUsage",
+      "nombre": "aeronave",
+      "nombre_cualificado": "Flota::aeronave",
+      "propietario_id": "e:flota.sysml#Package@0",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 12,
+        "columna": 5,
+        "desplazamiento": 282,
+        "longitud": 25
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": "ref:tipo:flota.sysml#PartUsage@282:4"
+    },
+    {
+      "id": "e:flota.sysml#PartDefinition@312",
+      "metatipo": "PartDefinition",
+      "nombre": "Carga",
+      "nombre_cualificado": "Flota::Carga",
+      "propietario_id": "e:flota.sysml#Package@0",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 13,
+        "columna": 5,
+        "desplazamiento": 312,
+        "longitud": 44
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:flota.sysml#AttributeUsage@329",
+      "metatipo": "AttributeUsage",
+      "nombre": "volumen",
+      "nombre_cualificado": "Flota::Carga::volumen",
+      "propietario_id": "e:flota.sysml#PartDefinition@312",
+      "ambito_id": "a:flota.sysml#PartDefinition@312",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 13,
+        "columna": 22,
+        "desplazamiento": 329,
+        "longitud": 25
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": "ref:tipo:flota.sysml#AttributeUsage@329:5"
+    },
+    {
+      "id": "e:modulos.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Modulos",
+      "nombre_cualificado": "Modulos",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:modulos.sysml",
+      "archivo": "modulos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 60
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modulos.sysml#PartDefinition@22",
+      "metatipo": "PartDefinition",
+      "nombre": "Rotor",
+      "nombre_cualificado": "Modulos::Rotor",
+      "propietario_id": "e:modulos.sysml#Package@0",
+      "ambito_id": "a:modulos.sysml#Package@0",
+      "archivo": "modulos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 22,
+        "longitud": 15
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:modulos.sysml#PartDefinition@42",
+      "metatipo": "PartDefinition",
+      "nombre": "Sensor",
+      "nombre_cualificado": "Modulos::Sensor",
+      "propietario_id": "e:modulos.sysml#Package@0",
+      "ambito_id": "a:modulos.sysml#Package@0",
+      "archivo": "modulos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 42,
+        "longitud": 16
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:objetivos.sysml#Package@0",
+      "metatipo": "Package",
+      "nombre": "Objetivos",
+      "nombre_cualificado": "Objetivos",
+      "propietario_id": null,
+      "ambito_id": "a:archivo:objetivos.sysml",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 1,
+        "columna": 1,
+        "desplazamiento": 0,
+        "longitud": 103
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:objetivos.sysml#RequirementUsage@24",
+      "metatipo": "RequirementUsage",
+      "nombre": "estabilidad",
+      "nombre_cualificado": "Objetivos::estabilidad",
+      "propietario_id": "e:objetivos.sysml#Package@0",
+      "ambito_id": "a:objetivos.sysml#Package@0",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 24,
+        "longitud": 24
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:objetivos.sysml#RequirementUsage@53",
+      "metatipo": "RequirementUsage",
+      "nombre": "aterrizaje",
+      "nombre_cualificado": "Objetivos::aterrizaje",
+      "propietario_id": "e:objetivos.sysml#Package@0",
+      "ambito_id": "a:objetivos.sysml#Package@0",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 53,
+        "longitud": 23
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    },
+    {
+      "id": "e:objetivos.sysml#RequirementUsage@81",
+      "metatipo": "RequirementUsage",
+      "nombre": "alcance",
+      "nombre_cualificado": "Objetivos::alcance",
+      "propietario_id": "e:objetivos.sysml#Package@0",
+      "ambito_id": "a:objetivos.sysml#Package@0",
+      "archivo": "objetivos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 81,
+        "longitud": 20
+      },
+      "integridad": "completa",
+      "tipo_escrito_referencia_id": null
+    }
+  ],
+  "relaciones": [
+    {
+      "id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "clase": "satisfaccion",
+      "metatipo": "SatisfyRequirementUsage",
+      "nombre": null,
+      "propietario_id": "e:ensayos.sysml#Package@0",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 5,
+        "desplazamiento": 84,
+        "longitud": 32
+      },
+      "integridad": "completa",
+      "extremos": [
+        {
+          "rol": "requisito",
+          "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+          "destino_id": "e:objetivos.sysml#RequirementUsage@24"
+        },
+        {
+          "rol": "componente",
+          "referencia_id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+          "destino_id": "e:flota.sysml#PartUsage@282"
+        }
+      ]
+    },
+    {
+      "id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+      "clase": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "propietario_id": "e:ensayos.sysml#VerificationCaseUsage@121",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 50,
+        "desplazamiento": 166,
+        "longitud": 19
+      },
+      "integridad": "completa",
+      "extremos": [
+        {
+          "rol": "caso_verificacion",
+          "referencia_id": null,
+          "destino_id": "e:ensayos.sysml#VerificationCaseUsage@121"
+        },
+        {
+          "rol": "requisito",
+          "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+          "destino_id": "e:objetivos.sysml#RequirementUsage@24"
+        }
+      ]
+    },
+    {
+      "id": "r:ensayos.sysml#RequirementVerificationMembership@238",
+      "clase": "verificacion",
+      "metatipo": "RequirementVerificationMembership",
+      "nombre": null,
+      "propietario_id": "e:ensayos.sysml#VerificationCaseUsage@194",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 49,
+        "desplazamiento": 238,
+        "longitud": 18
+      },
+      "integridad": "completa",
+      "extremos": [
+        {
+          "rol": "caso_verificacion",
+          "referencia_id": null,
+          "destino_id": "e:ensayos.sysml#VerificationCaseUsage@194"
+        },
+        {
+          "rol": "requisito",
+          "referencia_id": "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+          "destino_id": "e:objetivos.sysml#RequirementUsage@53"
+        }
+      ]
+    },
+    {
+      "id": "r:flota.sysml#ConnectionUsage@256",
+      "clase": "conexion",
+      "metatipo": "ConnectionUsage",
+      "nombre": "bus",
+      "propietario_id": "e:flota.sysml#PartDefinition@87",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 9,
+        "desplazamiento": 256,
+        "longitud": 15
+      },
+      "integridad": "completa",
+      "extremos": []
+    }
+  ],
+  "referencias": [
+    {
+      "id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "rol": "requisito",
+      "texto_escrito": "estabilidad",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 13,
+        "desplazamiento": 92,
+        "longitud": 11
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "rol": "componente",
+      "texto_escrito": "aeronave",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:flota.sysml#PartUsage@282",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 4,
+        "columna": 28,
+        "desplazamiento": 107,
+        "longitud": 8
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:ensayos.sysml#RequirementVerificationMembership@166",
+      "rol": "requisito",
+      "texto_escrito": "estabilidad",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:objetivos.sysml#RequirementUsage@24",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 57,
+        "desplazamiento": 173,
+        "longitud": 11
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "clase": "extremo",
+      "origen_clase": "relacion",
+      "origen_id": "r:ensayos.sysml#RequirementVerificationMembership@238",
+      "rol": "requisito",
+      "texto_escrito": "aterrizaje",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:objetivos.sysml#RequirementUsage@53",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 56,
+        "desplazamiento": 245,
+        "longitud": 10
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "clase": "tipo_escrito",
+      "origen_clase": "elemento",
+      "origen_id": "e:flota.sysml#AttributeUsage@115",
+      "rol": "tipo",
+      "texto_escrito": "Real",
+      "estado": "resuelta_biblioteca",
+      "destino_id": null,
+      "destino_biblioteca": "ScalarValues::Real",
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 5,
+        "columna": 26,
+        "desplazamiento": 132,
+        "longitud": 4
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:tipo:flota.sysml#PartUsage@146:1",
+      "clase": "tipo_escrito",
+      "origen_clase": "elemento",
+      "origen_id": "e:flota.sysml#PartUsage@146",
+      "rol": "tipo",
+      "texto_escrito": "Rotor",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modulos.sysml#PartDefinition@22",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 6,
+        "columna": 22,
+        "desplazamiento": 159,
+        "longitud": 5
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:tipo:flota.sysml#PartUsage@174:2",
+      "clase": "tipo_escrito",
+      "origen_clase": "elemento",
+      "origen_id": "e:flota.sysml#PartUsage@174",
+      "rol": "tipo",
+      "texto_escrito": "Sensor",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modulos.sysml#PartDefinition@42",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 7,
+        "columna": 23,
+        "desplazamiento": 188,
+        "longitud": 6
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:tipo:flota.sysml#PartUsage@226:3",
+      "clase": "tipo_escrito",
+      "origen_clase": "elemento",
+      "origen_id": "e:flota.sysml#PartUsage@226",
+      "rol": "tipo",
+      "texto_escrito": "Sensor",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modulos.sysml#PartDefinition@42",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 9,
+        "columna": 23,
+        "desplazamiento": 240,
+        "longitud": 6
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:tipo:flota.sysml#PartUsage@282:4",
+      "clase": "tipo_escrito",
+      "origen_clase": "elemento",
+      "origen_id": "e:flota.sysml#PartUsage@282",
+      "rol": "tipo",
+      "texto_escrito": "Vehiculo",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:flota.sysml#PartDefinition@87",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 12,
+        "columna": 21,
+        "desplazamiento": 298,
+        "longitud": 8
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:tipo:flota.sysml#AttributeUsage@329:5",
+      "clase": "tipo_escrito",
+      "origen_clase": "elemento",
+      "origen_id": "e:flota.sysml#AttributeUsage@329",
+      "rol": "tipo",
+      "texto_escrito": "Real",
+      "estado": "resuelta_biblioteca",
+      "destino_id": null,
+      "destino_biblioteca": "ScalarValues::Real",
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 13,
+        "columna": 42,
+        "desplazamiento": 349,
+        "longitud": 4
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:0",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:ensayos.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "Flota::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:flota.sysml#Package@0",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 22,
+        "longitud": 24
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:1",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:ensayos.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "Objetivos::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:objetivos.sysml#Package@0",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "ensayos.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 51,
+        "longitud": 28
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:2",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:flota.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "ScalarValues::*",
+      "estado": "resuelta_biblioteca",
+      "destino_id": null,
+      "destino_biblioteca": "ScalarValues",
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 2,
+        "columna": 5,
+        "desplazamiento": 20,
+        "longitud": 31
+      },
+      "diagnosticos_ids": []
+    },
+    {
+      "id": "ref:import:3",
+      "clase": "importacion",
+      "origen_clase": "ambito",
+      "origen_id": "a:flota.sysml#Package@0",
+      "rol": "paquete",
+      "texto_escrito": "Modulos::*",
+      "estado": "resuelta_modelo",
+      "destino_id": "e:modulos.sysml#Package@0",
+      "destino_biblioteca": null,
+      "causa": null,
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 3,
+        "columna": 5,
+        "desplazamiento": 56,
+        "longitud": 26
+      },
+      "diagnosticos_ids": []
+    }
+  ],
+  "dependencias": [
+    {
+      "id": "dep:import:0",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:ensayos.sysml#Package@0",
+      "destino_ambito_id": "a:flota.sysml#Package@0",
+      "archivo_esperado": "flota.sysml",
+      "estado": "resuelta",
+      "visibilidad": "privada",
+      "referencia_id": "ref:import:0"
+    },
+    {
+      "id": "dep:import:1",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:ensayos.sysml#Package@0",
+      "destino_ambito_id": "a:objetivos.sysml#Package@0",
+      "archivo_esperado": "objetivos.sysml",
+      "estado": "resuelta",
+      "visibilidad": "privada",
+      "referencia_id": "ref:import:1"
+    },
+    {
+      "id": "dep:import:3",
+      "tipo": "importacion_paquete",
+      "origen_ambito_id": "a:flota.sysml#Package@0",
+      "destino_ambito_id": "a:modulos.sysml#Package@0",
+      "archivo_esperado": "modulos.sysml",
+      "estado": "resuelta",
+      "visibilidad": "privada",
+      "referencia_id": "ref:import:3"
+    }
+  ],
+  "diagnosticos": [
+    {
+      "id": "diag:pilot:0",
+      "origen": "analizador",
+      "codigo": "validateConnectorRelatedFeatures",
+      "clase": "otro",
+      "severidad": "error",
+      "mensaje": "Must have at least two related elements",
+      "archivo": "flota.sysml",
+      "posicion": {
+        "linea": 10,
+        "columna": 9,
+        "desplazamiento": 256,
+        "longitud": 15
+      },
+      "afectaciones": [
+        {
+          "clase": "elemento",
+          "id": "e:flota.sysml#ConnectionUsage@256",
+          "certeza": "directa",
+          "metodo": "rango_fuente"
+        }
+      ]
+    }
+  ],
+  "busquedas": [
+    {
+      "id": "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1"
+      ],
+      "candidatos": [
+        "e:objetivos.sysml#RequirementUsage@24"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1"
+        ],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0",
+          "a:flota.sysml#Package@0",
+          "a:objetivos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1"
+      ],
+      "candidatos": [
+        "e:flota.sysml#PartUsage@282"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1"
+        ],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0",
+          "a:flota.sysml#Package@0",
+          "a:objetivos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1"
+      ],
+      "candidatos": [
+        "e:objetivos.sysml#RequirementUsage@24"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1"
+        ],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0",
+          "a:flota.sysml#Package@0",
+          "a:objetivos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1"
+      ],
+      "candidatos": [
+        "e:objetivos.sysml#RequirementUsage@53"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1"
+        ],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0",
+          "a:flota.sysml#Package@0",
+          "a:objetivos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:tipo:flota.sysml#AttributeUsage@115:0",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "flota.sysml",
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "candidatos_biblioteca": [
+        "ScalarValues::Real"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml",
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0",
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@146:1",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "flota.sysml",
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "e:modulos.sysml#PartDefinition@22"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml",
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0",
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@174:2",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "flota.sysml",
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "e:modulos.sysml#PartDefinition@42"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml",
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0",
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@226:3",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "flota.sysml",
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "e:modulos.sysml#PartDefinition@42"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml",
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0",
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:tipo:flota.sysml#PartUsage@282:4",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "flota.sysml",
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "e:flota.sysml#PartDefinition@87"
+      ],
+      "candidatos_biblioteca": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml",
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0",
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:resolver:ref:tipo:flota.sysml#AttributeUsage@329:5",
+      "forma": "resolucion_referencia",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "cierre_emf_importaciones_simples_0.3.0",
+      "archivos_consultados": [
+        "flota.sysml",
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "candidatos_biblioteca": [
+        "ScalarValues::Real"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml",
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0",
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:ensayos.sysml#Package@0",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:ensayos.sysml#VerificationCaseUsage@121",
+        "e:ensayos.sysml#VerificationCaseUsage@194",
+        "e:ensayos.sysml#VerificationCaseUsage@265"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:flota.sysml#Package@0",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:flota.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:flota.sysml#PartDefinition@87",
+        "e:flota.sysml#PartUsage@282",
+        "e:flota.sysml#PartDefinition@312"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:flota.sysml#PartDefinition@87",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "estado": "indeterminada",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:flota.sysml#AttributeUsage@115",
+        "e:flota.sysml#PartUsage@146",
+        "e:flota.sysml#PartUsage@174",
+        "e:flota.sysml#PartUsage@204",
+        "e:flota.sysml#PartUsage@226",
+        "e:flota.sysml#ConnectionUsage@256"
+      ],
+      "diagnosticos_relevantes": [
+        "diag:pilot:0"
+      ],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@87"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "diagnostico",
+          "id": "diag:pilot:0",
+          "detalle": "El error puede ocultar una declaración directa"
+        }
+      ]
+    },
+    {
+      "id": "b:directas:e:flota.sysml#PartDefinition@312",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:flota.sysml#PartDefinition@312",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:flota.sysml#AttributeUsage@329"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@312"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:modulos.sysml#Package@0",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:modulos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:modulos.sysml#PartDefinition@22",
+        "e:modulos.sysml#PartDefinition@42"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:modulos.sysml#PartDefinition@22",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:modulos.sysml#PartDefinition@22",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#PartDefinition@22"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:modulos.sysml#PartDefinition@42",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:modulos.sysml#PartDefinition@42",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#PartDefinition@42"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:directas:e:objetivos.sysml#Package@0",
+      "forma": "declaraciones_directas",
+      "ambito_id": "a:objetivos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:objetivos.sysml#RequirementUsage@24",
+        "e:objetivos.sysml#RequirementUsage@53",
+        "e:objetivos.sysml#RequirementUsage@81"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:objetivos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e02:r:ensayos.sysml#SatisfyRequirementUsage@84",
+      "forma": "satisfacciones",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#SatisfyRequirementUsage@84"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:requisito",
+      "forma": "satisfacciones",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#SatisfyRequirementUsage@84"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:ensayos.sysml#SatisfyRequirementUsage@84:componente",
+      "forma": "satisfacciones",
+      "ambito_id": "a:ensayos.sysml#Package@0",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#SatisfyRequirementUsage@84"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#Package@0"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e02:r:ensayos.sysml#RequirementVerificationMembership@166",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@121"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:caso_verificacion",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@121"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@166:requisito",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@121"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e02:r:ensayos.sysml#RequirementVerificationMembership@238",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@194"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:caso_verificacion",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@194"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:ensayos.sysml#RequirementVerificationMembership@238:requisito",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@194"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e02:r:flota.sysml#ConnectionUsage@256",
+      "forma": "conexiones",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "estado": "exhaustiva",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:flota.sysml#ConnectionUsage@256"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@87"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:e03:r:flota.sysml#ConnectionUsage@256:origen",
+      "forma": "conexiones",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "estado": "indeterminada",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:flota.sysml#ConnectionUsage@256"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@87"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "atribucion_indeterminada",
+          "id": null,
+          "detalle": "Destino del rol no acreditado en el modelo"
+        }
+      ]
+    },
+    {
+      "id": "b:e03:r:flota.sysml#ConnectionUsage@256:destino",
+      "forma": "conexiones",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "estado": "indeterminada",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:flota.sysml#ConnectionUsage@256"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@87"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "atribucion_indeterminada",
+          "id": null,
+          "detalle": "Destino del rol no acreditado en el modelo"
+        }
+      ]
+    },
+    {
+      "id": "b:atributos_propios:e:flota.sysml#PartDefinition@87",
+      "forma": "atributos_propios",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:flota.sysml#AttributeUsage@115"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@87"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:conexiones:e:flota.sysml#PartDefinition@87",
+      "forma": "conexiones",
+      "ambito_id": "a:flota.sysml#PartDefinition@87",
+      "estado": "indeterminada",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:flota.sysml#ConnectionUsage@256"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@87"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "atribucion_indeterminada",
+          "id": "r:flota.sysml#ConnectionUsage@256",
+          "detalle": "Conexión parcial o extremo no resuelto"
+        }
+      ]
+    },
+    {
+      "id": "b:atributos_propios:e:flota.sysml#PartDefinition@312",
+      "forma": "atributos_propios",
+      "ambito_id": "a:flota.sysml#PartDefinition@312",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "e:flota.sysml#AttributeUsage@329"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@312"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:conexiones:e:flota.sysml#PartDefinition@312",
+      "forma": "conexiones",
+      "ambito_id": "a:flota.sysml#PartDefinition@312",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "flota.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "flota.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:flota.sysml#PartDefinition@312"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:atributos_propios:e:modulos.sysml#PartDefinition@22",
+      "forma": "atributos_propios",
+      "ambito_id": "a:modulos.sysml#PartDefinition@22",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#PartDefinition@22"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:conexiones:e:modulos.sysml#PartDefinition@22",
+      "forma": "conexiones",
+      "ambito_id": "a:modulos.sysml#PartDefinition@22",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#PartDefinition@22"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:atributos_propios:e:modulos.sysml#PartDefinition@42",
+      "forma": "atributos_propios",
+      "ambito_id": "a:modulos.sysml#PartDefinition@42",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#PartDefinition@42"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:conexiones:e:modulos.sysml#PartDefinition@42",
+      "forma": "conexiones",
+      "ambito_id": "a:modulos.sysml#PartDefinition@42",
+      "estado": "exhaustiva",
+      "metodo": "emf_propietario_fuente_0.5.0",
+      "archivos_consultados": [
+        "modulos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "modulos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:modulos.sysml#PartDefinition@42"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:revision",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "indeterminada",
+      "metodo": "emf_identidad_y_manifest_0.1.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166",
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ],
+      "diagnosticos_relevantes": [
+        "diag:pilot:0"
+      ],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": [
+        {
+          "causa": "diagnostico",
+          "id": "diag:pilot:0",
+          "detalle": "Error que puede afectar a vínculos"
+        }
+      ]
+    },
+    {
+      "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@164",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@173",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@236",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@245",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:ensayos.sysml#RequirementUsage@308",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@24",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@53",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:req:e:objetivos.sysml#RequirementUsage@81",
+      "forma": "verificaciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@164",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@173",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@236",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@245",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:ensayos.sysml#RequirementUsage@308",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:objetivos.sysml#RequirementUsage@24",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [
+        "r:ensayos.sysml#SatisfyRequirementUsage@84"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:objetivos.sysml#RequirementUsage@53",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:satisfy:req:e:objetivos.sysml#RequirementUsage@81",
+      "forma": "satisfacciones",
+      "ambito_id": "a:revision",
+      "estado": "exhaustiva",
+      "metodo": "emf_satisfy_fuente_manifest_0.4.0",
+      "archivos_consultados": [
+        "ensayos.sysml",
+        "flota.sysml",
+        "modulos.sysml",
+        "objetivos.sysml"
+      ],
+      "dependencias_consultadas": [
+        "dep:import:0",
+        "dep:import:1",
+        "dep:import:3"
+      ],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml",
+          "flota.sysml",
+          "modulos.sysml",
+          "objetivos.sysml"
+        ],
+        "dependencias_resueltas": [
+          "dep:import:0",
+          "dep:import:1",
+          "dep:import:3"
+        ],
+        "ambitos_recorridos": [
+          "a:revision",
+          "a:ensayos.sysml#Package@0",
+          "a:ensayos.sysml#VerificationCaseUsage@121",
+          "a:ensayos.sysml#RequirementUsage@164",
+          "a:ensayos.sysml#RequirementUsage@173",
+          "a:ensayos.sysml#VerificationCaseUsage@194",
+          "a:ensayos.sysml#RequirementUsage@236",
+          "a:ensayos.sysml#RequirementUsage@245",
+          "a:ensayos.sysml#VerificationCaseUsage@265",
+          "a:ensayos.sysml#RequirementUsage@308",
+          "a:flota.sysml#Package@0",
+          "a:flota.sysml#PartDefinition@87",
+          "a:flota.sysml#AttributeUsage@115",
+          "a:flota.sysml#PartUsage@146",
+          "a:flota.sysml#PartUsage@174",
+          "a:flota.sysml#PartUsage@204",
+          "a:flota.sysml#PartUsage@226",
+          "a:flota.sysml#ConnectionUsage@256",
+          "a:flota.sysml#PartUsage@282",
+          "a:flota.sysml#PartDefinition@312",
+          "a:flota.sysml#AttributeUsage@329",
+          "a:modulos.sysml#Package@0",
+          "a:modulos.sysml#PartDefinition@22",
+          "a:modulos.sysml#PartDefinition@42",
+          "a:objetivos.sysml#Package@0",
+          "a:objetivos.sysml#RequirementUsage@24",
+          "a:objetivos.sysml#RequirementUsage@53",
+          "a:objetivos.sysml#RequirementUsage@81"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@121",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@121",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_caso_fuente_0.5.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@166"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@121"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@194",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@194",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_caso_fuente_0.5.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [
+        "r:ensayos.sysml#RequirementVerificationMembership@238"
+      ],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@194"
+        ]
+      },
+      "bloqueos": []
+    },
+    {
+      "id": "b:verify:caso:e:ensayos.sysml#VerificationCaseUsage@265",
+      "forma": "verificaciones",
+      "ambito_id": "a:ensayos.sysml#VerificationCaseUsage@265",
+      "estado": "exhaustiva",
+      "metodo": "emf_verify_caso_fuente_0.5.0",
+      "archivos_consultados": [
+        "ensayos.sysml"
+      ],
+      "dependencias_consultadas": [],
+      "candidatos": [],
+      "diagnosticos_relevantes": [],
+      "pruebas": {
+        "archivos_verificados": [
+          "ensayos.sysml"
+        ],
+        "dependencias_resueltas": [],
+        "ambitos_recorridos": [
+          "a:ensayos.sysml#VerificationCaseUsage@265"
+        ]
+      },
+      "bloqueos": []
+    }
+  ],
+  "fragmentos": []
+}
