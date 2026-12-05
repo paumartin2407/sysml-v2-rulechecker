@@ -1,11 +1,13 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderInicio, renderResultado } from './vistas.mjs';
+import { archivoSysmlValido, idEjecucionValido, reconocerRuta, rutas } from './rutas.mjs';
+import { detalleEjecucion, fichaEjecucion } from './datos-ejecucion.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const launcher=join(root,'motor','ejecutar.mjs');
@@ -15,7 +17,6 @@ const defaultProfile=JSON.parse(readFileSync(join(root,'motor','controles-e01-co
 const clientScript=readFileSync(join(root,'aplicacion','app.js'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const readJson=path=>JSON.parse(readFileSync(path,'utf8'));
-const idPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 const bodyLimit=25_000_000;
 
 class InputError extends Error {}
@@ -37,8 +38,7 @@ function parseArgs(args){
 }
 
 function safePath(value){
-  if(typeof value!=='string'||!value.endsWith('.sysml')||value.includes('\\')||/[<>:"|?*\x00-\x1f]/u.test(value)||
-    value.split('/').some(part=>!part||part==='.'||part==='..'||part.endsWith(' ')||part.endsWith('.'))){
+  if(!archivoSysmlValido(value)){
     invalid('Cada archivo debe tener una ruta relativa .sysml válida');
   }
   return value;
@@ -163,10 +163,21 @@ mkdirSync(options.datos,{recursive:true});
 let busy=false;
 const server=createServer(async(req,res)=>{
   try{
-    const path=new URL(req.url,'http://127.0.0.1').pathname;
-    if(req.method==='GET'&&path==='/') return send(res,200,renderInicio(defaultProfile,language));
-    if(req.method==='GET'&&path==='/app.js') return send(res,200,clientScript,'text/javascript; charset=utf-8');
-    if(req.method==='POST'&&path==='/api/analisis'){
+    const route=reconocerRuta(req.method,req.url);
+    if(route.tipo==='inicio') return send(res,200,renderInicio(defaultProfile,language));
+    if(route.tipo==='formulario_script') return send(res,200,clientScript,'text/javascript; charset=utf-8');
+    if(route.tipo==='leer_perfil') return sendJson(res,200,defaultProfile);
+    if(route.tipo==='listar_ejecuciones'){
+      const entries=readdirSync(options.datos,{withFileTypes:true}).filter(item=>item.isDirectory()&&idEjecucionValido(item.name));
+      const list=entries.filter(item=>existsSync(join(options.datos,item.name,'respuesta.json'))).map(item=>{
+        const dir=join(options.datos,item.name),response=readJson(join(dir,'respuesta.json'));
+        const report=response.estado==='informe'?readJson(join(dir,'salida','informe.json')):null;
+        const profile=readJson(join(dir,'perfil.json'));
+        return fichaEjecucion(item.name,response,report,profile);
+      }).sort((a,b)=>a.id_ejecucion.localeCompare(b.id_ejecucion));
+      return sendJson(res,200,{ejecuciones:list});
+    }
+    if(route.tipo==='analisis'){
       if(busy) return sendJson(res,409,{mensaje:'Ya hay un análisis en curso'});
       if(!req.headers['content-type']?.startsWith('application/json')) return sendJson(res,415,{mensaje:'Se requiere JSON'});
       busy=true;
@@ -178,23 +189,27 @@ const server=createServer(async(req,res)=>{
         writeFileSync(join(input.dir,'registro.log'),outcome.stderr);
         const response=checkedResponse(outcome,input);
         writeFileSync(join(input.dir,'respuesta.json'),`${JSON.stringify(response,null,2)}\n`);
-        return sendJson(res,200,{id_ejecucion:input.id,url:`/ejecuciones/${input.id}`,respuesta:response});
+        return sendJson(res,200,{id_ejecucion:input.id,url:rutas.ejecucion(input.id),respuesta:response});
       }finally{busy=false;}
     }
-    const match=path.match(/^\/ejecuciones\/([0-9a-f-]{36})(?:\/(informe\.json|modelo-adaptado\.json))?$/u);
-    if(req.method==='GET'&&match&&idPattern.test(match[1])){
-      const dir=join(options.datos,match[1]),responsePath=join(dir,'respuesta.json');
-      if(!existsSync(responsePath)) return send(res,404,'No existe esa ejecución','text/plain; charset=utf-8');
+    if(['pagina_ejecucion','detalle_ejecucion','informe_json','modelo_json'].includes(route.tipo)){
+      const dir=join(options.datos,route.id),responsePath=join(dir,'respuesta.json');
+      if(!existsSync(responsePath)) return sendJson(res,404,{mensaje:'No existe esa ejecución'});
       const response=readJson(responsePath),hasReport=response.estado==='informe';
-      if(match[2]){
-        if(!hasReport) return send(res,404,'Esta ejecución no tiene informe','text/plain; charset=utf-8');
-        const file=join(dir,'salida',match[2]);
+      if(route.tipo==='informe_json'||route.tipo==='modelo_json'){
+        if(!hasReport) return sendJson(res,404,{mensaje:'Esta ejecución no tiene informe'});
+        const file=join(dir,'salida',route.tipo==='informe_json'?'informe.json':'modelo-adaptado.json');
         return send(res,200,readFileSync(file),'application/json; charset=utf-8');
       }
       const model=hasReport?readJson(join(dir,'salida','modelo-adaptado.json')):null;
       const report=hasReport?readJson(join(dir,'salida','informe.json')):null;
-      return send(res,200,renderResultado(match[1],response,model,report));
+      if(route.tipo==='detalle_ejecucion') return sendJson(res,200,detalleEjecucion(route.id,response,model,report,
+        readJson(join(dir,'perfil.json')),readJson(join(dir,'revision','revision.json'))));
+      return send(res,200,renderResultado(route.id,response,model,report));
     }
+    if(route.tipo==='solicitud_invalida') return sendJson(res,400,{codigo:'PARAMETROS_INVALIDOS',mensaje:'Parámetros de ruta inválidos'});
+    if(['guardar_perfil','comparacion','informe_html','fuente','resultados_script'].includes(route.tipo))
+      return sendJson(res,501,{codigo:'PENDIENTE_IMPLEMENTACION',mensaje:'Esta ruta está reservada en el contrato de la aplicación'});
     return send(res,404,'Página no encontrada','text/plain; charset=utf-8');
   }catch(error){
     if(error instanceof InputError) return sendJson(res,400,{mensaje:error.message});

@@ -1,0 +1,16 @@
+import { page, escape, json } from './plantilla.mjs';
+
+export function renderInicio(profile,language){
+  return page('Analizador SysML v2',`<header><h1>Analizador SysML v2</h1><p class="muted">Revisión local · ${escape(language)} · piloto 2026-08</p></header>
+  <main class="card"><h2>Preparar análisis</h2><p>Seleccione los archivos del modelo. Los archivos esperados que falten se declaran aparte; el servidor calcula las huellas y conserva una copia de la revisión y del perfil usados.</p>
+  <form id="analisis">
+    <label for="archivos">Archivos .sysml</label><input id="archivos" type="file" accept=".sysml" multiple>
+    <label for="carpeta">O seleccionar una carpeta</label><input id="carpeta" type="file" webkitdirectory multiple>
+    <label for="ausentes">Archivos esperados ausentes, uno por línea</label><textarea id="ausentes" rows="3" placeholder="tipos.sysml"></textarea>
+    <label for="dependencias">Dependencias declaradas (JSON)</label><textarea id="dependencias" spellcheck="false">[]</textarea>
+    <label for="perfil">Perfil de reglas (JSON)</label><textarea id="perfil" spellcheck="false">${json(profile)}</textarea>
+    <label><input id="completo" type="checkbox" checked> El inventario declarado es completo</label>
+    <p><button id="enviar" type="submit">Analizar revisión</button></p><p id="estado" role="status"></p>
+  </form></main><script src="/app.js" defer></script>`);
+}
+
