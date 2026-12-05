@@ -10,6 +10,19 @@ node evaluacion/verificar-corpus.mjs
 
 El verificador comprueba fuentes reproducibles, hashes, manifiestos, perfiles, unicidad de IDs, motivos y cobertura de estados. `crear-revisiones.mjs` solo verifica por defecto; `--crear` fue utilizado una vez para preparar las fuentes. `verificar-corpus.mjs --sellar` solo funciona si aún no existe `sellado.json`.
 
+## Primer contraste de la implementación
+
+La primera ejecución reservada sobre `d3a61e9` está en [`resultados/aceptacion-2026-12-05/`](resultados/aceptacion-2026-12-05/). Conserva los 15 modelos e informes producidos por la aplicación, la correspondencia por contexto, el contraste de etiquetas y un informe breve. Coinciden 49/53 etiquetas; las cuatro discrepancias permanecen documentadas y el criterio EV-04 no queda superado. Dos revisiones se repitieron con estados y evidencias idénticos. Las etiquetas y el sellado no se modificaron.
+
+Para repetir en un directorio nuevo, desde la raíz:
+
+```powershell
+node evaluacion/ejecutar-corpus.mjs <jar-piloto> <sysml.library> <directorio-nuevo>
+node evaluacion/contrastar-corpus.mjs <directorio-con-correspondencias>
+```
+
+`contrastar-corpus.mjs` requiere una `correspondencias.json` explícita para atribuir cada etiqueta a un resultado o a la ausencia de contexto. Esa correspondencia se fija por regla, archivo, nombre, rol y texto escrito; no debe escogerse por el estado observado. [`resultados/aceptacion-2026-12-05/correspondencias.json`](resultados/aceptacion-2026-12-05/correspondencias.json) documenta la primera atribución. Los recuentos se limitan a contextos etiquetados; no estiman rendimiento general.
+
 ## Matriz de etiquetas
 
 | Regla | Cumple | Incumple | No evaluable | No aplicable / fuera de política |

@@ -39,4 +39,5 @@ Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defe
 - [Planteamiento de la investigación](docs/00-planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
 - [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
 - [Manual de usuario](docs/manual-usuario.md): instalación y uso de la aplicación local.
+- [Estado de aceptación](docs/aceptacion-implementacion.md): contraste del corpus reservado, discrepancias y trabajo pendiente.
 - [Página web de la entrega](https://paumartin2407.github.io/sysml-v2-rulechecker/).
