@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 if(process.argv.length!==4) throw new Error('Uso: node aplicacion/comprobar-navegador.mjs <jar-piloto> <sysml.library>');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const chrome=process.env.SYSML_BROWSER??'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const realLocalAi=process.env.SYSML_PRUEBA_IA_REAL==='1';
 if(!existsSync(chrome)) throw new Error(`No se encuentra el navegador en ${chrome}`);
 const work=mkdtempSync(join(tmpdir(),'sysml-navegador-'));
 const sleep=ms=>new Promise(resolveSleep=>setTimeout(resolveSleep,ms));
@@ -158,8 +159,10 @@ async function upload(cdp,files,profile,missing=[],dependencies=[],complete=true
 
 let server,browser,failedServer,mockAi;
 try{
-  mockAi=await startMockAi();
-  server=await startServer(resolve(process.argv[2]),join(work,'datos'),
+  if(!realLocalAi) mockAi=await startMockAi();
+  server=await startServer(resolve(process.argv[2]),join(work,'datos'),realLocalAi?
+    {OPENAI_API_KEY:'',SYSML_IA_PROVEEDOR:'ollama',
+      SYSML_IA_MODELO:process.env.SYSML_IA_MODELO||'qwen3.5:9b-text-q4'}:
     {OPENAI_API_KEY:'clave-de-prueba',SYSML_IA_ENDPOINT:mockAi.url});
   browser=await openBrowser(server.url);
   const cdp=browser.cdp;
@@ -184,19 +187,29 @@ try{
   await cdp.evaluate(`document.querySelector('a.fuente').click()`);
   assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('#visor-fuente')?.open &&
     document.querySelector('#contenido-fuente')?.textContent.includes('   1  ')`)));
+  const reportBeforeAi=realLocalAi?
+    await fetch(`${server.url}/ejecuciones/${completeId}/informe.json`).then(r=>r.json()):null;
   await cdp.evaluate(`document.querySelector('#visor-fuente').close();
     document.querySelector('.ayuda-ia button[data-ayuda="explicacion"]').click()`);
   assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('Ayuda recibida')`)));
   const helpText=await cdp.evaluate(`document.querySelector('.ayuda-ia .respuesta-ayuda')?.innerText`);
-  for(const label of ['Hechos contrastados','Hipótesis','propuesta','Información insuficiente','Referencia no contrastada'])
+  const expectedLabels=realLocalAi?['Hechos contrastados','Hipótesis','propuesta']:
+    ['Hechos contrastados','Hipótesis','propuesta','Información insuficiente','Referencia no contrastada'];
+  for(const label of expectedLabels)
     assert.ok(helpText.includes(label),`Falta ${label} en la ayuda`);
-  assert.equal(mockAi.state.request.store,false);
-  assert.ok(JSON.parse(mockAi.state.request.input[0].content[0].text).hallazgo.id);
-  mockAi.state.fail=true;
-  await cdp.evaluate(`document.querySelector('.ayuda-ia button[data-ayuda="sugerencia"]').click()`);
-  assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('No se pudo obtener ayuda')`)));
+  if(realLocalAi){
+    const report=await fetch(`${server.url}/ejecuciones/${completeId}/informe.json`).then(r=>r.json());
+    assert.deepEqual(report,reportBeforeAi,'La ayuda local cambió el informe guardado');
+    console.log(`Navegador: ayuda de Ollama visible; ${helpText.length} caracteres`);
+  }else{
+    assert.equal(mockAi.state.request.store,false);
+    assert.ok(JSON.parse(mockAi.state.request.input[0].content[0].text).hallazgo.id);
+    mockAi.state.fail=true;
+    await cdp.evaluate(`document.querySelector('.ayuda-ia button[data-ayuda="sugerencia"]').click()`);
+    assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('No se pudo obtener ayuda')`)));
+  }
   assert.match(await cdp.evaluate('document.body.innerText'),/Resultados/u);
-  console.log('Navegador: ayuda separada por categorías; fallo del servicio sin alterar resultados');
+  if(!realLocalAi) console.log('Navegador: ayuda separada por categorías; fallo del servicio sin alterar resultados');
   console.log(`Navegador: dron completo de cuatro archivos, diez reglas: ${completeId}`);
 
   await cdp.navigate(server.url);

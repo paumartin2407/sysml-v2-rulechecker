@@ -8,6 +8,8 @@ El paquete multimodal 9B cargó solo parte en VRAM (`size_vram = 5 458 456 739` 
 
 La [prueba HTTP](http-con-fallo.json) analizó el dron mediante la aplicación, pidió ayuda para un hallazgo T02 y recibió dos entradas en 5448 ms. Después dirigió otra solicitud a un servicio no disponible: devolvió HTTP 503 con `IA_NO_DISPONIBLE`. Las huellas del informe determinista antes de la ayuda, después de la ayuda y después del fallo son iguales. La interfaz ya separaba categorías y mostraba el fallo en su prueba de navegador con respuestas controladas.
 
+También se ejecutó `aplicacion/comprobar-navegador.mjs` con `SYSML_PRUEBA_IA_REAL=1`, Edge sin ventana visible y `qwen3.5:9b-text-q4`. La pantalla mostró la ayuda real del modelo local para un hallazgo del dron y los apartados de hechos contrastados, hipótesis y propuesta. La prueba comprobó la igualdad del informe guardado antes y después de pedir ayuda; después abrió una revisión parcial, comparó las dos ejecuciones, contrastó HTML y JSON y mostró una ejecución fallida sin veredicto. El recorrido con IA simulada se repitió y también pasó. Esta comprobación cubre la presentación de una respuesta real, pero no constituye una evaluación independiente de su calidad.
+
 ## Revisión de tres explicaciones reales
 
 Las [respuestas y contextos enviados](muestras/) corresponden a E01 con `verify` roto, T02 con vínculo ausente y T02 con dependencia ausente. El contexto incluye hallazgo, regla, evidencia, cobertura y objetos de la revisión guardada. Las referencias cualificadas presentes en el texto se cruzaron con el modelo guardado; las citas a `Objetivos::alcance` identificaron un único elemento. El nombre escrito `requisitoFantasma` no se convirtió en elemento contrastado.

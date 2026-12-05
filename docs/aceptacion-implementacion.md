@@ -10,7 +10,7 @@ La primera evaluación del 05/12/2026 se conserva [sin cambios](../evaluacion/re
 | Controles adicionales | [6/6 estados](../evaluacion/resultados/controles-adicionales-2026-12-05/informe.md) con nombres y posiciones distintos, fijados antes de ejecutarlos | Verificados; derivados de fallos conocidos |
 | EV-05, defectos etiquetados | 14 TP, 0 FN y 0 FP en los contextos concluyentes predefinidos | Documentado para este corpus |
 | EV-06, reproducibilidad | [`base` y `modulos_ausentes`](../evaluacion/resultados/regresion-2026-12-05/reproducibilidad.json) repetidos con modelo, resultados y cobertura idénticos | Verificado en dos revisiones |
-| Ayuda de IA real | [Ollama y Qwen3.5-9B Q4 de texto](../evaluacion/resultados/ia-local-2026-12-05/informe.md): tres hallazgos, ruta HTTP, fallo 503 e informe intacto | Integración verificada |
+| Ayuda de IA real | [Ollama y Qwen3.5-9B Q4 de texto](../evaluacion/resultados/ia-local-2026-12-05/informe.md): tres hallazgos, ruta HTTP, pantalla en Edge, fallo 503 e informe intacto | Integración verificada |
 | EV-07, calidad de explicaciones | Tres respuestas valoradas por fidelidad, claridad y utilidad aparente por Codex, el mismo agente que ajustó las instrucciones | Revisión provisional; falta revisión humana independiente |
 
 ## Alcance de la conclusión
