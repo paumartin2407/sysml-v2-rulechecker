@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { renderInicio, renderResultado } from './vistas.mjs';
 import { archivoSysmlValido, idEjecucionValido, reconocerRuta, rutas } from './rutas.mjs';
 import { detalleEjecucion, fichaEjecucion } from './datos-ejecucion.mjs';
+import { compararEjecuciones } from './comparar.mjs';
+import { renderInformeHtml } from './exportar.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const launcher=join(root,'motor','ejecutar.mjs');
@@ -118,6 +120,17 @@ function listExecutions(dataDir){
     const profile=readJson(join(dir,'perfil.json'));
     return fichaEjecucion(item.name,response,report,profile);
   }).sort((a,b)=>a.id_ejecucion.localeCompare(b.id_ejecucion));
+}
+
+function savedReport(dataDir,id){
+  const dir=join(dataDir,id),responsePath=join(dir,'respuesta.json');
+  if(!existsSync(responsePath)) return null;
+  const response=readJson(responsePath);
+  if(response.estado!=='informe') return {id_ejecucion:id,respuesta:response,modelo:null,informe:null};
+  const modelPath=join(dir,'salida','modelo-adaptado.json'),reportPath=join(dir,'salida','informe.json');
+  if(!existsSync(modelPath)||!existsSync(reportPath)||!validate('modelo',modelPath)||!validate('informe',reportPath))
+    throw new Error(`Informe guardado inválido: ${id}`);
+  return {id_ejecucion:id,respuesta:response,modelo:readJson(modelPath),informe:readJson(reportPath)};
 }
 
 function localFailure(id){
@@ -235,8 +248,21 @@ const server=createServer(async(req,res)=>{
         return sendJson(res,400,{codigo:'PARAMETROS_INVALIDOS',mensaje:'El archivo sale de la revisión'});
       return send(res,200,readFileSync(realFile),'text/plain; charset=utf-8');
     }
+    if(route.tipo==='comparacion'){
+      const anterior=savedReport(options.datos,route.anterior),actual=savedReport(options.datos,route.actual);
+      if(!anterior||!actual) return sendJson(res,404,{mensaje:'No existe alguna de las ejecuciones'});
+      if(!anterior.informe||!actual.informe)
+        return sendJson(res,409,{codigo:'INFORME_NO_DISPONIBLE',mensaje:'Ambas ejecuciones deben tener informe'});
+      return sendJson(res,200,compararEjecuciones(anterior,actual));
+    }
+    if(route.tipo==='informe_html'){
+      const stored=savedReport(options.datos,route.id);
+      if(!stored) return sendJson(res,404,{mensaje:'No existe esa ejecución'});
+      if(!stored.informe) return sendJson(res,404,{mensaje:'Esta ejecución no tiene informe'});
+      return send(res,200,renderInformeHtml(stored));
+    }
     if(route.tipo==='solicitud_invalida') return sendJson(res,400,{codigo:'PARAMETROS_INVALIDOS',mensaje:'Parámetros de ruta inválidos'});
-    if(['comparacion','informe_html','resultados_script'].includes(route.tipo))
+    if(route.tipo==='resultados_script')
       return sendJson(res,501,{codigo:'PENDIENTE_IMPLEMENTACION',mensaje:'Esta ruta está reservada en el contrato de la aplicación'});
     return send(res,404,'Página no encontrada','text/plain; charset=utf-8');
   }catch(error){

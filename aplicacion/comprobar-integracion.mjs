@@ -33,7 +33,7 @@ function startServer(){
       output+=chunk;
       const line=output.split(/\r?\n/u)[0];
       if(line){
-        try{const info=JSON.parse(line);clearTimeout(timeout);resolveStart({child,url:info.url});}catch{}
+        try{const info=JSON.parse(line);clearTimeout(timeout);resolveStart({child,url:info.url,errors:()=>errors});}catch{}
       }
     });
     child.stderr.on('data',chunk=>{errors+=chunk;});
@@ -101,6 +101,8 @@ try{
   assert.match(completePage,/Resultados/u);
   assert.match(completePage,/Cobertura/u);
   assert.match(completePage,/Diagnósticos de entrada/u);
+  assert.match(completePage,/Comparar ejecuciones/u);
+  assert.equal((await fetch(`${server.url}${rutas.resultadosScript}`)).status,200);
   console.log('Dron completo: solicitud única, cuatro archivos, ambos JSON y resultados visibles');
 
   const singleInput=fixture('base');
@@ -177,12 +179,26 @@ try{
   assert.equal(recovered.revision.archivos.length,4);
   console.log('Reinicio: perfil válido y ejecuciones anteriores recuperados');
 
-  const reserved=await fetch(`${server.url}${rutas.comparar(complete.id_ejecucion,e02.id_ejecucion)}`);
-  assert.equal(reserved.status,501);
-  assert.equal((await reserved.json()).codigo,'PENDIENTE_IMPLEMENTACION');
+  const compared=await fetch(`${server.url}${rutas.comparar(complete.id_ejecucion,ten.id_ejecucion)}`);
+  const comparedBody=await compared.text();
+  assert.equal(compared.status,200,`${comparedBody}\n${server.errors()}`);
+  const comparison=JSON.parse(comparedBody);
+  assert.equal(comparison.anterior_id,complete.id_ejecucion);
+  assert.equal(comparison.actual_id,ten.id_ejecucion);
+  assert.ok(Array.isArray(comparison.correspondencias));
+  assert.ok(comparison.correspondencias.length>0);
+  const htmlResponse=await fetch(`${server.url}${rutas.informeHtml(ten.id_ejecucion)}`);
+  assert.equal(htmlResponse.status,200);
+  assert.match(htmlResponse.headers.get('content-type'),/text\/html/u);
+  const html=await htmlResponse.text();
+  assert.ok(html.includes(tenReport.ejecucion.revision_id));
+  assert.ok(html.includes(tenReport.cobertura.estado));
+  assert.ok(html.includes(String(tenReport.resumen.fallos)));
+  for(const item of tenReport.resultados) assert.ok(html.includes(item.regla)&&html.includes(item.estado));
+  assert.equal((await fetch(`${server.url}${rutas.informeHtml(rejected.id_ejecucion)}`)).status,404);
   const invalidQuery=await fetch(`${server.url}${rutas.comparacion}?anterior=no-valido&actual=${e02.id_ejecucion}`);
   assert.equal(invalidQuery.status,400);
-  console.log('Rutas compartidas: lista, detalle y perfil activos; comparación reservada y parámetros inválidos rechazados');
+  console.log('Rutas compartidas: lista, detalle, perfil, comparación y HTML activos; parámetros inválidos rechazados');
 }finally{
   server?.child.kill();
   rmSync(work,{recursive:true,force:true});
