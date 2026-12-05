@@ -1,0 +1,626 @@
+{
+  "version_esquema": "1.0.0",
+  "fecha_fijacion": "2026-12-05",
+  "etiquetador": "Codex (propuesta técnica previa a la ejecución final)",
+  "revision_independiente": false,
+  "versiones_regla": {
+    "E01": "1.0.0",
+    "E02": "1.0.0",
+    "E03": "1.0.0",
+    "E04": "1.0.0",
+    "E05": "1.0.0",
+    "T01": "1.0.0",
+    "T02": "1.0.0",
+    "T03": "1.0.0",
+    "P01": "1.0.0",
+    "P02": "1.0.0"
+  },
+  "nota": "Estados esperados por lectura del texto y del ámbito declarado. Ningún resultado del motor final se ha usado para ajustarlos. Una discrepancia se registra, no se reetiqueta.",
+  "casos": [
+    {
+      "id": "base",
+      "etiquetas": [
+        {
+          "id": "base-e01",
+          "regla": "E01",
+          "contexto": "flota.sysml:tipo escrito de Flota::Vehiculo::rotor, Rotor",
+          "estado": "cumple",
+          "dato": "Modulos::Rotor declarado e importado",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de E01."
+        },
+        {
+          "id": "base-e02",
+          "regla": "E02",
+          "contexto": "flota.sysml:connection bus",
+          "estado": "cumple",
+          "dato": "origen rotor y destino sensor escritos",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de E02."
+        },
+        {
+          "id": "base-e03",
+          "regla": "E03",
+          "contexto": "flota.sysml:connection bus, rol destino sensor",
+          "estado": "cumple",
+          "dato": "sensor es PartUsage resuelto",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de E03."
+        },
+        {
+          "id": "base-e04",
+          "regla": "E04",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+          "estado": "cumple",
+          "dato": "un solo PartUsage rotor en el propietario Vehiculo",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de E04."
+        },
+        {
+          "id": "base-e04-na",
+          "regla": "E04",
+          "contexto": "flota.sysml:paquete raíz Flota",
+          "estado": "no_aplicable",
+          "dato": "el paquete raíz carece de propietario sujeto a unicidad",
+          "motivo": "fuera de la tabla de miembros directos",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de E04 no se aplica: fuera de la tabla de miembros directos."
+        },
+        {
+          "id": "base-e05",
+          "regla": "E05",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor : Rotor",
+          "estado": "cumple",
+          "dato": "tipo Rotor resuelto en Modulos",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de E05."
+        },
+        {
+          "id": "base-e05-na",
+          "regla": "E05",
+          "contexto": "flota.sysml:Flota::Vehiculo::reserva",
+          "estado": "no_aplicable",
+          "dato": "part sin tipo escrito",
+          "motivo": "sin tipo escrito que resolver",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de E05 no se aplica: sin tipo escrito que resolver."
+        },
+        {
+          "id": "base-t01-si",
+          "regla": "T01",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "cumple",
+          "dato": "satisfy estabilidad by aeronave explícito y resuelto",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de T01."
+        },
+        {
+          "id": "base-t01-no",
+          "regla": "T01",
+          "contexto": "objetivos.sysml:Objetivos::aterrizaje",
+          "estado": "incumple",
+          "dato": "no hay satisfy para aterrizaje en la revisión completa",
+          "motivo": null,
+          "defecto_origen_id": "sin-satisfaccion-aterrizaje",
+          "justificacion": "La evidencia indicada demuestra el defecto sin-satisfaccion-aterrizaje para T01."
+        },
+        {
+          "id": "base-t01-na",
+          "regla": "T01",
+          "contexto": "objetivos.sysml:Objetivos::alcance",
+          "estado": "no_aplicable",
+          "dato": "alcance no figura en politicas.T01",
+          "motivo": "fuera de política",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de T01 no se aplica: fuera de política."
+        },
+        {
+          "id": "base-t02-si",
+          "regla": "T02",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "cumple",
+          "dato": "pruebaEstabilidad contiene verify estabilidad explícito",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de T02."
+        },
+        {
+          "id": "base-t02-no",
+          "regla": "T02",
+          "contexto": "objetivos.sysml:Objetivos::alcance",
+          "estado": "incumple",
+          "dato": "no hay verify alcance en la revisión completa",
+          "motivo": null,
+          "defecto_origen_id": "sin-verificacion-alcance",
+          "justificacion": "La evidencia indicada demuestra el defecto sin-verificacion-alcance para T02."
+        },
+        {
+          "id": "base-t02-na",
+          "regla": "T02",
+          "contexto": "objetivos.sysml:Objetivos::aterrizaje",
+          "estado": "no_aplicable",
+          "dato": "aterrizaje no figura en politicas.T02",
+          "motivo": "fuera de política",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de T02 no se aplica: fuera de política."
+        },
+        {
+          "id": "base-t03-si",
+          "regla": "T03",
+          "contexto": "ensayos.sysml:Ensayos::pruebaEstabilidad",
+          "estado": "cumple",
+          "dato": "el caso contiene verify estabilidad resuelto",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de T03."
+        },
+        {
+          "id": "base-t03-no",
+          "regla": "T03",
+          "contexto": "ensayos.sysml:Ensayos::pruebaSinObjetivo",
+          "estado": "incumple",
+          "dato": "objective vacío en el caso sujeto a política",
+          "motivo": null,
+          "defecto_origen_id": "caso-sin-objetivo",
+          "justificacion": "La evidencia indicada demuestra el defecto caso-sin-objetivo para T03."
+        },
+        {
+          "id": "base-t03-na",
+          "regla": "T03",
+          "contexto": "ensayos.sysml:Ensayos::pruebaAterrizaje",
+          "estado": "no_aplicable",
+          "dato": "pruebaAterrizaje no figura en politicas.T03",
+          "motivo": "fuera de política",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de T03 no se aplica: fuera de política."
+        },
+        {
+          "id": "base-p01-si",
+          "regla": "P01",
+          "contexto": "flota.sysml:Flota::Carga",
+          "estado": "cumple",
+          "dato": "atributo propio volumen presente",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de P01."
+        },
+        {
+          "id": "base-p01-no",
+          "regla": "P01",
+          "contexto": "flota.sysml:Flota::Vehiculo",
+          "estado": "incumple",
+          "dato": "peso presente; autonomía requerida ausente",
+          "motivo": null,
+          "defecto_origen_id": "sin-atributo-autonomia",
+          "justificacion": "La evidencia indicada demuestra el defecto sin-atributo-autonomia para P01."
+        },
+        {
+          "id": "base-p01-na",
+          "regla": "P01",
+          "contexto": "modulos.sysml:Modulos::Rotor",
+          "estado": "no_aplicable",
+          "dato": "la definición Rotor no figura en politicas.P01",
+          "motivo": "fuera de política",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de P01 no se aplica: fuera de política."
+        },
+        {
+          "id": "base-p02-si",
+          "regla": "P02",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+          "estado": "cumple",
+          "dato": "bus conecta rotor con sensor",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de P02."
+        },
+        {
+          "id": "base-p02-no",
+          "regla": "P02",
+          "contexto": "flota.sysml:Flota::Vehiculo::reserva",
+          "estado": "incumple",
+          "dato": "reserva no participa en ninguna conexión propia",
+          "motivo": null,
+          "defecto_origen_id": "reserva-aislada",
+          "justificacion": "La evidencia indicada demuestra el defecto reserva-aislada para P02."
+        },
+        {
+          "id": "base-p02-na",
+          "regla": "P02",
+          "contexto": "flota.sysml:Flota::Vehiculo::camara",
+          "estado": "no_aplicable",
+          "dato": "camara no figura en politicas.P02",
+          "motivo": "fuera de política",
+          "defecto_origen_id": null,
+          "justificacion": "La obligación de P02 no se aplica: fuera de política."
+        }
+      ]
+    },
+    {
+      "id": "requisito_roto",
+      "etiquetas": [
+        {
+          "id": "requisito-roto-e01",
+          "regla": "E01",
+          "contexto": "ensayos.sysml:satisfy requisitoFantasma by aeronave, rol requisito",
+          "estado": "incumple",
+          "dato": "no existe requisito visible requisitoFantasma y el nombre escrito recibe diagnóstico de enlace",
+          "motivo": null,
+          "defecto_origen_id": "referencia-requisito-rota",
+          "justificacion": "La evidencia indicada demuestra el defecto referencia-requisito-rota para E01."
+        },
+        {
+          "id": "requisito-roto-t01",
+          "regla": "T01",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "no_evaluable",
+          "dato": "satisfacción candidata con requisito no resuelto",
+          "motivo": "el vínculo roto puede afectar al requisito sujeto",
+          "defecto_origen_id": "referencia-requisito-rota",
+          "justificacion": "No se emite veredicto: el vínculo roto puede afectar al requisito sujeto."
+        }
+      ]
+    },
+    {
+      "id": "tipo_invalido",
+      "etiquetas": [
+        {
+          "id": "tipo-invalido-e05",
+          "regla": "E05",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor : RotorAusente",
+          "estado": "incumple",
+          "dato": "RotorAusente no existe en el ámbito importado",
+          "motivo": null,
+          "defecto_origen_id": "tipo-rotor-roto",
+          "justificacion": "La evidencia indicada demuestra el defecto tipo-rotor-roto para E05."
+        },
+        {
+          "id": "tipo-invalido-e01",
+          "regla": "E01",
+          "contexto": "flota.sysml:tipo escrito RotorAusente de rotor",
+          "estado": "incumple",
+          "dato": "misma referencia de tipo escrita sin destino visible",
+          "motivo": null,
+          "defecto_origen_id": "tipo-rotor-roto",
+          "justificacion": "La evidencia indicada demuestra el defecto tipo-rotor-roto para E01."
+        },
+        {
+          "id": "tipo-invalido-p01",
+          "regla": "P01",
+          "contexto": "flota.sysml:Flota::Carga",
+          "estado": "cumple",
+          "dato": "el error de tipo en rotor no afecta al atributo volumen de Carga",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de P01."
+        }
+      ]
+    },
+    {
+      "id": "modulos_ausentes",
+      "etiquetas": [
+        {
+          "id": "modulos-ausentes-e01",
+          "regla": "E01",
+          "contexto": "flota.sysml:tipo Rotor de rotor",
+          "estado": "no_evaluable",
+          "dato": "modulos.sysml se declara ausente y puede aportar Rotor",
+          "motivo": "dependencia de importación ausente",
+          "defecto_origen_id": "dependencia-modulos-ausente",
+          "justificacion": "No se emite veredicto: dependencia de importación ausente."
+        },
+        {
+          "id": "modulos-ausentes-e05",
+          "regla": "E05",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor : Rotor",
+          "estado": "no_evaluable",
+          "dato": "no se puede decidir resolución del tipo sin Modulos",
+          "motivo": "dependencia de importación ausente",
+          "defecto_origen_id": "dependencia-modulos-ausente",
+          "justificacion": "No se emite veredicto: dependencia de importación ausente."
+        },
+        {
+          "id": "modulos-ausentes-t02-si",
+          "regla": "T02",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "cumple",
+          "dato": "verify estabilidad explícito observado fuera de la dependencia ausente",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de T02."
+        },
+        {
+          "id": "modulos-ausentes-t02-no",
+          "regla": "T02",
+          "contexto": "objetivos.sysml:Objetivos::alcance",
+          "estado": "no_evaluable",
+          "dato": "la revisión global tiene una dependencia ausente y no acredita ausencia exhaustiva de vínculos",
+          "motivo": "ámbito de búsqueda global incompleto",
+          "defecto_origen_id": "dependencia-modulos-ausente",
+          "justificacion": "No se emite veredicto: ámbito de búsqueda global incompleto."
+        }
+      ]
+    },
+    {
+      "id": "conexion_vacia",
+      "etiquetas": [
+        {
+          "id": "conexion-vacia-e02",
+          "regla": "E02",
+          "contexto": "flota.sysml:connection bus",
+          "estado": "incumple",
+          "dato": "relación interpretada sin origen ni destino obligatorios",
+          "motivo": null,
+          "defecto_origen_id": "conexion-sin-extremos",
+          "justificacion": "La evidencia indicada demuestra el defecto conexion-sin-extremos para E02."
+        },
+        {
+          "id": "conexion-vacia-e03",
+          "regla": "E03",
+          "contexto": "flota.sysml:connection bus, rol origen ausente",
+          "estado": "no_aplicable",
+          "dato": "no hay extremo al que aplicar categoría",
+          "motivo": "extremo ausente",
+          "defecto_origen_id": "conexion-sin-extremos",
+          "justificacion": "La obligación de E03 no se aplica: extremo ausente."
+        }
+      ]
+    },
+    {
+      "id": "conexion_categoria",
+      "etiquetas": [
+        {
+          "id": "conexion-categoria-e02",
+          "regla": "E02",
+          "contexto": "flota.sysml:connection bus",
+          "estado": "cumple",
+          "dato": "ambos roles están escritos",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de E02."
+        },
+        {
+          "id": "conexion-categoria-e03",
+          "regla": "E03",
+          "contexto": "flota.sysml:connection bus, rol destino peso",
+          "estado": "incumple",
+          "dato": "peso resuelve AttributeUsage y el rol exige PartUsage",
+          "motivo": null,
+          "defecto_origen_id": "conexion-destino-atributo",
+          "justificacion": "La evidencia indicada demuestra el defecto conexion-destino-atributo para E03."
+        }
+      ]
+    },
+    {
+      "id": "conexion_sin_resolver",
+      "etiquetas": [
+        {
+          "id": "conexion-sin-resolver-e03",
+          "regla": "E03",
+          "contexto": "flota.sysml:connection bus, rol destino miembroFantasma",
+          "estado": "no_evaluable",
+          "dato": "el extremo escrito no tiene destino semántico acreditado",
+          "motivo": "categoría del destino indeterminada",
+          "defecto_origen_id": "conexion-destino-roto",
+          "justificacion": "No se emite veredicto: categoría del destino indeterminada."
+        },
+        {
+          "id": "conexion-sin-resolver-p02",
+          "regla": "P02",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+          "estado": "no_evaluable",
+          "dato": "la conexión candidata de rotor tiene destino sin resolver",
+          "motivo": "no se puede contar conexión binaria válida ni probar ausencia",
+          "defecto_origen_id": "conexion-destino-roto",
+          "justificacion": "No se emite veredicto: no se puede contar conexión binaria válida ni probar ausencia."
+        }
+      ]
+    },
+    {
+      "id": "conexion_sintaxis",
+      "etiquetas": [
+        {
+          "id": "conexion-sintaxis-e02",
+          "regla": "E02",
+          "contexto": "flota.sysml:connection bus connect rotor to ;",
+          "estado": "no_evaluable",
+          "dato": "la recuperación sintáctica puede haber perdido el destino",
+          "motivo": "integridad de relación no acreditada",
+          "defecto_origen_id": "conexion-sintaxis",
+          "justificacion": "No se emite veredicto: integridad de relación no acreditada."
+        },
+        {
+          "id": "conexion-sintaxis-e03",
+          "regla": "E03",
+          "contexto": "flota.sysml:connection bus, rol destino",
+          "estado": "no_evaluable",
+          "dato": "no hay destino fiable tras error sintáctico",
+          "motivo": "rol parcial",
+          "defecto_origen_id": "conexion-sintaxis",
+          "justificacion": "No se emite veredicto: rol parcial."
+        }
+      ]
+    },
+    {
+      "id": "componente_duplicado",
+      "etiquetas": [
+        {
+          "id": "componente-duplicado-e04",
+          "regla": "E04",
+          "contexto": "flota.sysml:dos PartUsage Flota::Vehiculo::sensor",
+          "estado": "incumple",
+          "dato": "dos miembros sensor de igual categoría y propietario",
+          "motivo": null,
+          "defecto_origen_id": "sensor-duplicado",
+          "justificacion": "La evidencia indicada demuestra el defecto sensor-duplicado para E04."
+        },
+        {
+          "id": "componente-duplicado-p02",
+          "regla": "P02",
+          "contexto": "flota.sysml:Flota::Vehiculo::sensor",
+          "estado": "no_evaluable",
+          "dato": "la política P02 no identifica un componente único sensor",
+          "motivo": "componente de política ambiguo",
+          "defecto_origen_id": "sensor-duplicado",
+          "justificacion": "No se emite veredicto: componente de política ambiguo."
+        }
+      ]
+    },
+    {
+      "id": "atributo_sintaxis",
+      "etiquetas": [
+        {
+          "id": "atributo-sintaxis-e04",
+          "regla": "E04",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+          "estado": "no_evaluable",
+          "dato": "error de miembro directo dentro de Vehiculo puede ocultar otra declaración",
+          "motivo": "enumeración local no certificada",
+          "defecto_origen_id": "atributo-sintaxis",
+          "justificacion": "No se emite veredicto: enumeración local no certificada."
+        },
+        {
+          "id": "atributo-sintaxis-p01",
+          "regla": "P01",
+          "contexto": "flota.sysml:Flota::Vehiculo",
+          "estado": "no_evaluable",
+          "dato": "attribute peso : ; tiene error sintáctico dentro de la definición",
+          "motivo": "no puede cerrarse la búsqueda de atributos propios",
+          "defecto_origen_id": "atributo-sintaxis",
+          "justificacion": "No se emite veredicto: no puede cerrarse la búsqueda de atributos propios."
+        },
+        {
+          "id": "atributo-sintaxis-p01-independiente",
+          "regla": "P01",
+          "contexto": "flota.sysml:Flota::Carga",
+          "estado": "cumple",
+          "dato": "Carga conserva volumen fuera del propietario con error",
+          "motivo": null,
+          "defecto_origen_id": null,
+          "justificacion": "La evidencia indicada satisface la condición de P01."
+        }
+      ]
+    },
+    {
+      "id": "sin_satisfaccion",
+      "etiquetas": [
+        {
+          "id": "sin-satisfaccion-t01",
+          "regla": "T01",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "incumple",
+          "dato": "se retiró satisfy estabilidad en revisión completa",
+          "motivo": null,
+          "defecto_origen_id": "satisfaccion-retirada",
+          "justificacion": "La evidencia indicada demuestra el defecto satisfaccion-retirada para T01."
+        }
+      ]
+    },
+    {
+      "id": "verificacion_rota",
+      "etiquetas": [
+        {
+          "id": "verificacion-rota-e01",
+          "regla": "E01",
+          "contexto": "ensayos.sysml:verify requisitoFantasma",
+          "estado": "incumple",
+          "dato": "requisito escrito sin destino visible y diagnóstico atribuible",
+          "motivo": null,
+          "defecto_origen_id": "referencia-verify-rota",
+          "justificacion": "La evidencia indicada demuestra el defecto referencia-verify-rota para E01."
+        },
+        {
+          "id": "verificacion-rota-t02",
+          "regla": "T02",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "no_evaluable",
+          "dato": "objetivo verify roto puede afectar a estabilidad",
+          "motivo": "vínculo de verificación indeterminado",
+          "defecto_origen_id": "referencia-verify-rota",
+          "justificacion": "No se emite veredicto: vínculo de verificación indeterminado."
+        },
+        {
+          "id": "verificacion-rota-t03",
+          "regla": "T03",
+          "contexto": "ensayos.sysml:Ensayos::pruebaEstabilidad",
+          "estado": "no_evaluable",
+          "dato": "el objetivo del caso no resuelve RequirementUsage",
+          "motivo": "objetivo explícito pendiente",
+          "defecto_origen_id": "referencia-verify-rota",
+          "justificacion": "No se emite veredicto: objetivo explícito pendiente."
+        }
+      ]
+    },
+    {
+      "id": "sin_conexion",
+      "etiquetas": [
+        {
+          "id": "sin-conexion-p02",
+          "regla": "P02",
+          "contexto": "flota.sysml:Flota::Vehiculo::rotor",
+          "estado": "incumple",
+          "dato": "sin conexiones propias de Vehiculo, rotor queda aislado",
+          "motivo": null,
+          "defecto_origen_id": "bus-retirado",
+          "justificacion": "La evidencia indicada demuestra el defecto bus-retirado para P02."
+        }
+      ]
+    },
+    {
+      "id": "definicion_ambigua",
+      "etiquetas": [
+        {
+          "id": "definicion-ambigua-e04",
+          "regla": "E04",
+          "contexto": "flota.sysml:dos PartDefinition Flota::Vehiculo",
+          "estado": "incumple",
+          "dato": "dos definiciones homónimas directas en Flota",
+          "motivo": null,
+          "defecto_origen_id": "vehiculo-duplicado",
+          "justificacion": "La evidencia indicada demuestra el defecto vehiculo-duplicado para E04."
+        },
+        {
+          "id": "definicion-ambigua-p01",
+          "regla": "P01",
+          "contexto": "política Flota::Vehiculo",
+          "estado": "no_evaluable",
+          "dato": "la política identifica dos PartDefinition",
+          "motivo": "definición de política ambigua",
+          "defecto_origen_id": "vehiculo-duplicado",
+          "justificacion": "No se emite veredicto: definición de política ambigua."
+        },
+        {
+          "id": "definicion-ambigua-p02",
+          "regla": "P02",
+          "contexto": "política Flota::Vehiculo",
+          "estado": "no_evaluable",
+          "dato": "la política identifica dos PartDefinition",
+          "motivo": "definición de política ambigua",
+          "defecto_origen_id": "vehiculo-duplicado",
+          "justificacion": "No se emite veredicto: definición de política ambigua."
+        }
+      ]
+    },
+    {
+      "id": "flota_ausente",
+      "etiquetas": [
+        {
+          "id": "flota-ausente-t01",
+          "regla": "T01",
+          "contexto": "objetivos.sysml:Objetivos::estabilidad",
+          "estado": "no_evaluable",
+          "dato": "flota.sysml se declaró ausente y puede contener el satisfactor o vínculos adicionales",
+          "motivo": "dependencia Flota ausente",
+          "defecto_origen_id": "dependencia-flota-ausente",
+          "justificacion": "No se emite veredicto: dependencia Flota ausente."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version_esquema": "1.0.0",
+  "perfil_lenguaje": "prototipo_dron_2026_08",
+  "ambito_declarado_completo": true,
+  "archivos": [
+    {
+      "ruta": "ensayos.sysml",
+      "estado": "presente",
+      "sha256": "bd886b468b937dd94e34df70ca2d0d577f8c305538b255d7b1b48f27bd41e39b"
+    },
+    {
+      "ruta": "flota.sysml",
+      "estado": "ausente",
+      "sha256": null
+    },
+    {
+      "ruta": "modulos.sysml",
+      "estado": "presente",
+      "sha256": "04baaf1a16f6a51facc5a35316f363cbd9ad8fec8f3a40ed6a8e50b4c55e3608"
+    },
+    {
+      "ruta": "objetivos.sysml",
+      "estado": "presente",
+      "sha256": "c570dba7d070eb4575b40bdacb8cf043a381a7451fd292abf2bb0462b1920716"
+    }
+  ],
+  "dependencias": [
+    {
+      "origen": "flota.sysml",
+      "destino": "modulos.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Modulos"
+    },
+    {
+      "origen": "ensayos.sysml",
+      "destino": "flota.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Flota"
+    },
+    {
+      "origen": "ensayos.sysml",
+      "destino": "objetivos.sysml",
+      "tipo": "importacion_paquete",
+      "paquete": "Objetivos"
+    }
+  ]
+}
