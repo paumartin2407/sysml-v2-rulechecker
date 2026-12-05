@@ -18,6 +18,7 @@ export const rutas=Object.freeze({
   informeJson:id=>`/ejecuciones/${idObligatorio(id)}/informe.json`,
   modeloJson:id=>`/ejecuciones/${idObligatorio(id)}/modelo-adaptado.json`,
   informeHtml:id=>`/ejecuciones/${idObligatorio(id)}/informe.html`,
+  ayuda:id=>`/api/ejecuciones/${idObligatorio(id)}/ayuda`,
   fuente:(id,archivo)=>{
     if(!archivoSysmlValido(archivo)) throw new TypeError('Ruta SysML inválida');
     return `/api/ejecuciones/${idObligatorio(id)}/fuente?archivo=${encodeURIComponent(archivo)}`;
@@ -40,6 +41,8 @@ export function reconocerRuta(method,rawUrl){
     return idEjecucionValido(anterior)&&idEjecucionValido(actual)&&[...url.searchParams.keys()].length===2?
       {tipo:'comparacion',anterior,actual}:{tipo:'solicitud_invalida'};
   }
+  const help=path.match(/^\/api\/ejecuciones\/([0-9a-f-]{36})\/ayuda$/u);
+  if(method==='POST'&&help&&idEjecucionValido(help[1])) return {tipo:'ayuda',id:help[1]};
   const match=path.match(/^\/(api\/)?ejecuciones\/([0-9a-f-]{36})(?:\/(informe\.json|modelo-adaptado\.json|informe\.html|fuente))?$/u);
   if(method!=='GET'||!match||!idEjecucionValido(match[2])) return {tipo:'no_encontrada'};
   const id=match[2],artifact=match[3];

@@ -10,6 +10,7 @@ import { archivoSysmlValido, idEjecucionValido, reconocerRuta, rutas } from './r
 import { detalleEjecucion, fichaEjecucion } from './datos-ejecucion.mjs';
 import { compararEjecuciones } from './comparar.mjs';
 import { renderInformeHtml } from './exportar.mjs';
+import { AyudaNoDisponible, prepararContexto, solicitarAyuda, construirAyuda } from './ayuda-ia.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const launcher=join(root,'motor','ejecutar.mjs');
@@ -221,6 +222,33 @@ const server=createServer(async(req,res)=>{
         writeFileSync(join(input.dir,'respuesta.json'),`${JSON.stringify(response,null,2)}\n`);
         return sendJson(res,200,{id_ejecucion:input.id,url:rutas.ejecucion(input.id),respuesta:response});
       }finally{busy=false;}
+    }
+    if(route.tipo==='ayuda'){
+      if(!req.headers['content-type']?.startsWith('application/json')) return sendJson(res,415,{mensaje:'Se requiere JSON'});
+      const request=await readBody(req);
+      if(!request||typeof request!=='object'||Array.isArray(request)||
+        !['explicacion','sugerencia'].includes(request.tipo)||typeof request.hallazgo_id!=='string'||
+        !request.hallazgo_id||Object.keys(request).sort().join(',')!=='hallazgo_id,tipo')
+        return sendJson(res,400,{codigo:'SOLICITUD_IA_INVALIDA',mensaje:'Indique un hallazgo y el tipo de ayuda'});
+      const stored=savedReport(options.datos,route.id);
+      if(!stored) return sendJson(res,404,{mensaje:'No existe esa ejecución'});
+      if(!stored.informe) return sendJson(res,409,{codigo:'INFORME_NO_DISPONIBLE',mensaje:'La ejecución no tiene informe'});
+      let prepared;
+      try {prepared=prepararContexto(stored,request.hallazgo_id,request.tipo);}
+      catch {return sendJson(res,400,{codigo:'SOLICITUD_IA_INVALIDA',mensaje:'La solicitud de ayuda es inválida'});}
+      if(!prepared) return sendJson(res,404,{codigo:'HALLAZGO_NO_ENCONTRADO',mensaje:'El hallazgo no pertenece a esta ejecución'});
+      try{
+        const model=process.env.SYSML_IA_MODELO||'gpt-6-luna';
+        const generated=await solicitarAyuda(prepared,{apiKey:process.env.OPENAI_API_KEY,model,
+          endpoint:process.env.SYSML_IA_ENDPOINT});
+        const help=construirAyuda(stored,request.hallazgo_id,request.tipo,generated,model);
+        return sendJson(res,200,help);
+      }catch(error){
+        if(error instanceof AyudaNoDisponible)
+          return sendJson(res,503,{codigo:error.codigo,mensaje:error.message,
+            id_ejecucion:route.id,hallazgo_id:request.hallazgo_id});
+        throw error;
+      }
     }
     if(['pagina_ejecucion','detalle_ejecucion','informe_json','modelo_json'].includes(route.tipo)){
       const dir=join(options.datos,route.id),responsePath=join(dir,'respuesta.json');

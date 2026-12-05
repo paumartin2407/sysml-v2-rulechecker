@@ -15,9 +15,12 @@ El servidor escucha solo en `127.0.0.1`. [`rutas.mjs`](rutas.mjs) centraliza los
 | `GET /ejecuciones/:id/informe.json`, `GET /ejecuciones/:id/modelo-adaptado.json` | Artefacto original; 404 si no existe | Operativas |
 | `GET /ejecuciones/:id/informe.html` | HTML generado desde el mismo informe guardado que alimenta la página | Operativa |
 | `GET /api/comparacion?anterior=<id>&actual=<id>` | Comparación de dos ejecuciones guardadas conforme a C-COMP | Operativa |
+| `POST /api/ejecuciones/:id/ayuda` | Ayuda bajo demanda para `{hallazgo_id, tipo}`; `tipo` es `explicacion` o `sugerencia` | Operativa con `OPENAI_API_KEY`; 503 si la IA no está disponible |
 | `GET /resultados.js` | Script de filtros, navegación a la fuente y comparación | Operativa |
 
 Los parámetros de comparación o de fuente ausentes o mal formados responden **400**; un ID inexistente responde **404**. La comparación responde **409** si alguna ejecución existe pero carece de informe. Una respuesta del motor con código 0 y `ejecucion_estado: fallida` sigue siendo un informe consultable, con sus resultados y `fallos`. Una respuesta sin informe válido conserva su error de proceso y no crea veredictos.
+
+La petición de ayuda acepta solo el ID de un hallazgo guardado y el tipo de ayuda. El servidor selecciona de la revisión original la regla, evidencia, cobertura y representación de los elementos pertinentes. Devuelve los hechos del informe por separado y clasifica el contenido generado en hipótesis, propuestas, decisiones pendientes e información insuficiente. Una referencia se marca `contrastada` solo cuando resuelve a un elemento único por ID o nombre cualificado exacto. La falta de clave, un error del servicio o una respuesta inválida producen **503** con `IA_NO_DISPONIBLE`; el informe determinista no se modifica.
 
 ## Funciones compartidas y propiedad de archivos
 
