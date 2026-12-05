@@ -23,7 +23,8 @@ const generated={entradas:[
     referencias:[{id:null,nombre_cualificado:'Dron::pruebaNueva'}]},
   {pregunta:'importancia',categoria:'informacion_insuficiente',texto:'El nombre citado no coincide.',
     referencias:[{id:'e:pendiente',nombre_cualificado:'Dron::pendienteVerificacoin'}]},
-  {pregunta:'abordaje',categoria:'decision_pendiente',texto:'Decidir el alcance de la prueba.',referencias:[]}
+  {pregunta:'abordaje',categoria:'decision_pendiente',texto:'Decidir el alcance de la prueba.',referencias:[]},
+  {pregunta:'importancia',categoria:'hipotesis',texto:'Revisar Dron::pendienteVerificacion.',referencias:[]}
 ]};
 let sent;
 const fetcher=async(url,request)=>{
@@ -48,9 +49,24 @@ assert.equal(help.entradas[0].referencias[0].estado,'contrastada');
 assert.equal(help.entradas[1].referencias[0].estado,'no_contrastada');
 assert.equal(help.entradas[2].referencias[0].estado,'no_contrastada');
 assert.equal(help.entradas[3].categoria,'decision_pendiente');
+assert.equal(help.entradas[4].referencias[0].estado,'contrastada');
+assert.equal(help.entradas[4].referencias[0].elemento_id,'e:pendiente');
 assert.deepEqual(help.hechos.map(item=>item.fuente).slice(0,2),['hallazgo','resultado']);
 assert.equal(JSON.stringify(stored.informe),original);
 console.log('Ayuda: contexto de revisión, regla, evidencia y cobertura; referencias exactas y no contrastadas');
+
+const local=await solicitarAyuda(prepared,{proveedor:'ollama',model:'qwen3.5:9b-q4_K_M',fetcher:async(url,request)=>{
+  assert.equal(String(url),'http://127.0.0.1:11434/api/chat');
+  assert.equal(request.headers.Authorization,undefined);
+  const body=JSON.parse(request.body);
+  assert.equal(body.stream,false);
+  assert.equal(body.format.properties.entradas.type,'array');
+  assert.equal(JSON.parse(body.messages[1].content).hallazgo.id,id);
+  return new Response(JSON.stringify({done:true,message:{content:JSON.stringify(generated)}}),{status:200});
+}});
+assert.equal(construirAyuda(stored,id,'explicacion',local).entradas[0].referencias[0].estado,'contrastada');
+await assert.rejects(()=>solicitarAyuda(prepared,{proveedor:'ollama',endpoint:'https://example.com/api/chat'}),AyudaNoDisponible);
+console.log('Ollama local: esquema, contexto y referencias contrastados sin clave');
 
 await assert.rejects(()=>solicitarAyuda(prepared),AyudaNoDisponible);
 await assert.rejects(()=>solicitarAyuda(prepared,{apiKey:'test',fetcher:async()=>new Response('error',{status:503})}),AyudaNoDisponible);

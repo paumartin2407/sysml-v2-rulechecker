@@ -238,9 +238,10 @@ const server=createServer(async(req,res)=>{
       catch {return sendJson(res,400,{codigo:'SOLICITUD_IA_INVALIDA',mensaje:'La solicitud de ayuda es inválida'});}
       if(!prepared) return sendJson(res,404,{codigo:'HALLAZGO_NO_ENCONTRADO',mensaje:'El hallazgo no pertenece a esta ejecución'});
       try{
-        const model=process.env.SYSML_IA_MODELO||'gpt-6-luna';
+        const proveedor=process.env.SYSML_IA_PROVEEDOR||'openai';
+        const model=process.env.SYSML_IA_MODELO||(proveedor==='ollama'?'qwen3.5:9b-text-q4':'gpt-6-luna');
         const generated=await solicitarAyuda(prepared,{apiKey:process.env.OPENAI_API_KEY,model,
-          endpoint:process.env.SYSML_IA_ENDPOINT});
+          endpoint:process.env.SYSML_IA_ENDPOINT,proveedor});
         const help=construirAyuda(stored,request.hallazgo_id,request.tipo,generated,model);
         return sendJson(res,200,help);
       }catch(error){
