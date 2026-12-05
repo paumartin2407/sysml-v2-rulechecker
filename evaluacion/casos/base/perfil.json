@@ -1,0 +1,55 @@
+{
+  "version_esquema": "1.0.0",
+  "nombre": "corpus-dron-reservado",
+  "reglas_activas": {
+    "E01": true,
+    "E02": true,
+    "E03": true,
+    "E04": true,
+    "E05": true,
+    "T01": true,
+    "T02": true,
+    "T03": true,
+    "P01": true,
+    "P02": true
+  },
+  "politicas": {
+    "T01": [
+      "Objetivos::estabilidad",
+      "Objetivos::aterrizaje"
+    ],
+    "T02": [
+      "Objetivos::estabilidad",
+      "Objetivos::alcance"
+    ],
+    "T03": [
+      "Ensayos::pruebaEstabilidad",
+      "Ensayos::pruebaSinObjetivo"
+    ],
+    "P01": [
+      {
+        "definicion": "Flota::Vehiculo",
+        "atributos": [
+          "peso",
+          "autonomia"
+        ]
+      },
+      {
+        "definicion": "Flota::Carga",
+        "atributos": [
+          "volumen"
+        ]
+      }
+    ],
+    "P02": [
+      {
+        "definicion": "Flota::Vehiculo",
+        "componentes": [
+          "rotor",
+          "sensor",
+          "reserva"
+        ]
+      }
+    ]
+  }
+}
