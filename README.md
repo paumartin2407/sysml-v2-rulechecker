@@ -4,9 +4,9 @@ Propuesta de una herramienta para revisar modelos SysML v2 mediante reglas de es
 
 Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, centrado en la verificación y validación inteligente de modelos SysML v2.
 
-> **Analizador seleccionado:** el piloto 2026-08 se integra dentro del subconjunto certificado. El motor local implementa las diez reglas del catálogo con informes JSON y pruebas sobre el dron; la aplicación de navegador sigue en desarrollo. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
+> **Analizador seleccionado:** el piloto 2026-08 se integra dentro del subconjunto certificado. El motor local implementa las diez reglas del catálogo y la aplicación local permite analizarlas, consultar resultados y solicitar ayuda de IA bajo demanda. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
 
-**Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La aplicación completa sigue en desarrollo.
+**Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La [aplicación local](aplicacion/README.md) conserva revisiones, presenta informes, compara ejecuciones, exporta HTML/JSON y ofrece ayuda de IA cuando se configura el servicio. Falta contrastar la implementación con el corpus reservado antes de declararla aceptada.
 
 ## Qué se pretende hacer
 
@@ -20,7 +20,7 @@ La primera entrega se plantea como una aplicación local, accesible desde el nav
 
 El motor de reglas determinará los resultados; la IA ayudará a interpretarlos. Las reglas de calidad del proyecto se distinguirán de las obligaciones del lenguaje. La aplicación no incluirá un editor completo, corrección automática ni simulación física, y no demostrará por sí sola que el sistema satisfaga las necesidades reales.
 
-La [primera integración local](aplicacion/README.md) ya permite cargar una revisión y un perfil, ejecutar el piloto con una sola solicitud y consultar resultados, cobertura y diagnósticos. El resto de funciones de la entrega sigue en desarrollo.
+El [manual de usuario](docs/manual-usuario.md) explica la instalación, la carga de revisiones, la lectura de resultados y la ayuda de IA.
 
 ## Objetivo e hipótesis
 
@@ -38,4 +38,5 @@ Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defe
 - [Inventario de licencias del JAR](docs/inventario-licencias-jar.md): metadatos transitivos observados y verificaciones pendientes para redistribución.
 - [Planteamiento de la investigación](docs/00-planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
 - [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
+- [Manual de usuario](docs/manual-usuario.md): instalación y uso de la aplicación local.
 - [Página web de la entrega](https://paumartin2407.github.io/sysml-v2-rulechecker/).

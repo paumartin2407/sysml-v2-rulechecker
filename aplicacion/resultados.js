@@ -35,6 +35,63 @@ function updateRevisionWarning(){
   warning.hidden=!revisionVisibleDifiere(current,document.querySelector('main')?.dataset.revisionId);
 }
 
+const categoriaAyuda={hipotesis:'Hipótesis',propuesta:'Elemento o actuación propuesta',
+  decision_pendiente:'Decisión pendiente',informacion_insuficiente:'Información insuficiente'};
+
+function renderAyuda(container,data){
+  container.replaceChildren();
+  const heading=document.createElement('h3');heading.textContent='Ayuda generada para este hallazgo';container.append(heading);
+  const origin=document.createElement('p');origin.textContent=`Revisión ${data.revision_id} · ${data.modelo_ia} · contenido generado`;
+  container.append(origin);
+  for(const [title,value] of [['Qué se detectó',data.preguntas.que_se_detecto],
+    ['Qué evidencia lo respalda',data.preguntas.evidencia]]){
+    const section=document.createElement('section'),h=document.createElement('h4'),p=document.createElement('p');
+    h.textContent=title;p.textContent=value;section.append(h,p);container.append(section);
+  }
+  const facts=document.createElement('section'),factsTitle=document.createElement('h4'),factsList=document.createElement('ul');
+  factsTitle.textContent='Hechos contrastados del informe';
+  for(const fact of data.hechos){const li=document.createElement('li');li.textContent=`${fact.texto} (${fact.fuente})`;factsList.append(li);}
+  facts.append(factsTitle,factsList);container.append(facts);
+  for(const [question,title] of [['importancia','Por qué puede importar'],['abordaje','Qué información o actuación ayudaría']]){
+    const section=document.createElement('section'),h=document.createElement('h4');h.textContent=title;section.append(h);
+    const entries=data.entradas.filter(item=>item.pregunta===question);
+    if(!entries.length){const p=document.createElement('p');p.textContent='El servicio no aportó información para esta pregunta.';section.append(p);}
+    for(const entry of entries){
+      const article=document.createElement('article'),label=document.createElement('strong'),p=document.createElement('p');
+      label.textContent=categoriaAyuda[entry.categoria]??'Contenido generado';p.textContent=entry.texto;article.append(label,p);
+      for(const ref of entry.referencias){
+        const note=document.createElement('p');
+        note.textContent=ref.estado==='contrastada'?`Referencia contrastada: ${ref.nombre_cualificado} (${ref.elemento_id})`:
+          `Referencia no contrastada: ${ref.nombre_sugerido??ref.id_sugerido??'sin identificador'}. No se presenta como hecho del modelo.`;
+        article.append(note);
+      }
+      section.append(article);
+    }
+    container.append(section);
+  }
+}
+
+async function requestHelp(button){
+  const wrapper=button.closest('.ayuda-ia'),status=wrapper.querySelector('.estado-ayuda');
+  const output=wrapper.querySelector('.respuesta-ayuda');
+  const buttons=[...wrapper.querySelectorAll('button[data-ayuda]')];
+  for(const item of buttons) item.disabled=true;
+  status.textContent='Solicitando ayuda…';output.replaceChildren();
+  try{
+    const id=document.querySelector('#comparacion')?.dataset.actual;
+    const response=await fetch(wrapper.dataset.ayudaUrl,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({hallazgo_id:wrapper.dataset.hallazgoId,tipo:button.dataset.ayuda})});
+    const body=await response.json();
+    if(!response.ok) throw new Error(body.mensaje??`HTTP ${response.status}`);
+    if(body.hallazgo_id!==wrapper.dataset.hallazgoId||body.id_ejecucion!==id)
+      throw new Error('La respuesta no corresponde al hallazgo solicitado');
+    renderAyuda(output,body);
+    status.textContent='Ayuda recibida; los resultados deterministas siguen siendo los del informe.';
+  }catch(error){status.textContent=`No se pudo obtener ayuda para este hallazgo: ${error.message}`;}
+  finally{for(const item of buttons) item.disabled=false;}
+}
+
 async function initComparison(){
   const section=document.querySelector('#comparacion');
   if(!section) return;
@@ -117,6 +174,8 @@ function init(){
   form?.addEventListener('change',updateFilters);
   form?.addEventListener('reset',()=>setTimeout(updateFilters,0));
   document.addEventListener('click',event=>{
+    const help=event.target.closest?.('button[data-ayuda]');
+    if(help){void requestHelp(help);return;}
     const anchor=event.target.closest?.('a.fuente');
     if(!anchor) return;
     event.preventDefault();

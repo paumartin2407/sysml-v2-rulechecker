@@ -6,6 +6,7 @@ theme:
 nav:
   - Inicio: index.md
   - Requisitos: 01-requisitos.md
+  - Manual de usuario: manual-usuario.md
   - Criterios de aceptación: 02-criterios-aceptacion-analizador.md
   - Resumen de ensayos: 03-ensayos-del-prototipo.md
   - Resultados de las diez reglas: 04-bateria-aceptacion-datos.md

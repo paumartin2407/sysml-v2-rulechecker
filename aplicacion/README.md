@@ -18,6 +18,10 @@ El selector admite archivos sueltos o una carpeta. Las rutas que escriba en “a
 
 La vista de resultados distingue `cumple`, `incumple`, `no_evaluable` y `fallida`, además de reglas no seleccionadas, diagnósticos, cobertura y fallos internos. Permite combinar filtros y abrir la fuente cuando hay posición. Desde una ejecución con informe se puede comparar con otra guardada y descargar los formatos JSON y HTML. La comparación conserva estados y motivos; ante cobertura insuficiente no declara que un hallazgo se haya resuelto.
 
+Cada hallazgo ofrece explicación y sugerencia de revisión bajo demanda. El servidor toma el contexto de la revisión guardada y usa la API Responses de OpenAI con salida JSON estructurada; no acepta texto libre del navegador como evidencia. La aplicación presenta los hechos del informe por separado del contenido generado y comprueba IDs y nombres cualificados exactos antes de marcar una referencia como contrastada. Para activar la ayuda, defina `OPENAI_API_KEY` en el entorno del servidor. `SYSML_IA_MODELO` permite elegir el modelo (por defecto `gpt-6-luna`). El servidor no guarda la clave ni altera el informe al usar IA. La petición envía a OpenAI el hallazgo, la regla, su evidencia, cobertura, configuración y los objetos relacionados del modelo adaptado; el formulario avisa antes de solicitarla. Sin clave o si el servicio falla, las reglas y los informes siguen funcionando.
+
+Para pruebas locales controladas, `SYSML_IA_ENDPOINT` puede apuntar a un servicio compatible con Responses; se exige HTTPS, salvo `localhost` y `127.0.0.1`. El comportamiento de la API Responses y de las salidas estructuradas se tomó de la [referencia oficial](https://developers.openai.com/api/reference/resources/responses/methods/create) y la [guía de salidas estructuradas](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
+
 La prueba de extremo a extremo usa un archivo único, el dron de cuatro archivos completo y parcial, un perfil inválido, E02 activa y un perfil con las diez reglas. Comprueba también la persistencia del perfil y de las ejecuciones tras reiniciar:
 
 ```powershell
@@ -33,3 +37,9 @@ node aplicacion/comprobar-navegador.mjs <jar-piloto> <sysml.library>
 ```
 
 Las funciones de comparación y exportación, y la vista de resultados, tienen comprobaciones independientes en `comprobar-comparacion-exportacion.mjs` y `comprobar-resultados.mjs`. El corpus reservado y su protocolo están en [`evaluacion/`](../evaluacion/).
+
+```powershell
+node aplicacion/comprobar-ayuda-ia.mjs
+```
+
+Esta prueba usa un proveedor simulado y comprueba el contexto enviado, el contraste de referencias y la independencia del informe cuando el servicio falla. `comprobar-navegador.mjs` también cubre la interacción de ayuda en la página con un proveedor simulado.

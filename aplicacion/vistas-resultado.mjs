@@ -70,7 +70,13 @@ function renderHallazgos(id,report,contexts){
       data-regla="${escape(item.regla??'')}" data-elemento="${escape(item.contexto_id??'')}">
       <td>${pill(item.severidad)}<br>${escape(item.categoria)}</td><td>${escape(item.regla??'Entrada')} ${item.version_regla?`<small>v${escape(item.version_regla)}</small>`:''}</td>
       <td><strong>${escape(name(ctx,item.contexto_id))}</strong><br>${source(id,item.archivo??ctx?.archivo,item.posicion??ctx?.posicion)}</td>
-      <td>${escape(item.mensaje)}<br><small>${escape(item.condiciones_aplicacion)}</small>${details('Evidencia del hallazgo',item.evidencia)}</td></tr>`;
+      <td>${escape(item.mensaje)}<br><small>${escape(item.condiciones_aplicacion)}</small>${details('Evidencia del hallazgo',item.evidencia)}
+      <div class="ayuda-ia" data-hallazgo-id="${escape(item.id)}" data-ayuda-url="${escape(rutas.ayuda(id))}">
+        <button type="button" data-ayuda="explicacion">Explicar con IA</button>
+        <button type="button" data-ayuda="sugerencia">Sugerir revisión con IA</button>
+        <p class="muted">Al solicitar ayuda se envían este hallazgo y su contexto a OpenAI. La respuesta no cambia el informe.</p>
+        <p class="estado-ayuda" role="status"></p><div class="respuesta-ayuda"></div>
+      </div></td></tr>`;
   }).join('');
   return `<section class="card"><h2>Hallazgos</h2>${items.length?`${filters}<div class="tabla"><table><thead><tr><th>Severidad y categoría</th><th>Regla</th><th>Elemento y fuente</th><th>Mensaje y evidencia</th></tr></thead><tbody id="filas-hallazgos">${rows}</tbody></table></div>`:
     '<p>No hay hallazgos registrados. Consulte los resultados, la cobertura y los fallos antes de concluir.</p>'}</section>`;

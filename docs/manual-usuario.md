@@ -1,0 +1,49 @@
+# Manual de la aplicación local
+
+## Preparación
+
+La aplicación analiza el subconjunto declarado de SysML 2.1 Beta 2 y KerML 1.1 Beta 2 con el piloto 2026-08/0.62.0. Requiere Node.js, JDK 21, el JAR del piloto y la carpeta `sysml.library` fijada en [`config/lenguaje.json`](../config/lenguaje.json). El [manual del motor](../motor/README.md) explica la instalación del piloto y la comprobación de sus huellas.
+
+Desde la raíz del repositorio:
+
+```powershell
+node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>
+```
+
+Abra la URL que imprime el servidor (por defecto `http://127.0.0.1:8765`). La aplicación escucha solo en el equipo. Las ejecuciones se guardan en `~/.sysml-v2-rulechecker/ejecuciones`; `--datos <directorio>` cambia esa ubicación. La interfaz se comprobó automáticamente con Microsoft Edge en Windows.
+
+## Preparar y analizar una revisión
+
+1. Seleccione uno o varios `.sysml`, o una carpeta que los contenga. El ejemplo de cuatro archivos está en [`contratos/ejemplos/dron-completo/`](../contratos/ejemplos/dron-completo/).
+2. Escriba los nombres de archivos esperados que faltan, uno por línea. No cree un archivo vacío en su lugar. Las rutas deben ser relativas y acabar en `.sysml`.
+3. Declare las dependencias conocidas como arreglo JSON conforme al [manifiesto de revisión](../contratos/README.md). Marque «El inventario declarado es completo» solo cuando haya enumerado todos los archivos previstos, incluidos los ausentes.
+4. Edite el perfil JSON y pulse «Guardar perfil». Un valor inválido se rechaza sin reemplazar el último perfil válido. El [perfil de ejemplo](../contratos/ejemplos/perfil-valido.json) activa las diez reglas.
+5. Pulse «Analizar revisión». Cada ejecución conserva una copia de archivos, manifiesto, perfil, modelo adaptado e informe. Puede reabrirla desde «Ejecuciones guardadas» después de reiniciar el servidor.
+
+Un archivo ausente o un error de enlace puede dejar algunas comprobaciones `no_evaluable` sin impedir resultados independientes. Un fallo interno aparece separado de `cumple`, `incumple`, `no_evaluable` y `no_aplicable`.
+
+## Leer, comparar y exportar
+
+La página de una ejecución muestra resumen por regla, hallazgos, resultados favorables, diagnósticos, cobertura y fallos. Los filtros de hallazgos combinan alternativas dentro de cada campo y condiciones entre campos. «Abrir fuente» muestra el archivo y la línea guardados con la revisión; el informe no se reinterpreta con archivos que hayan cambiado después.
+
+«Comparar ejecuciones» contrasta dos informes guardados. `persistente`, `resuelto`, `nuevo` e `indeterminada` indican el grado de correspondencia; una ausencia con cobertura incompleta no se declara resuelta. Los enlaces «Descargar informe JSON» y «Abrir informe HTML» usan el mismo informe guardado. El HTML conserva los estados y motivos; JSON contiene el detalle íntegro.
+
+## Ayuda de IA
+
+La ayuda es opcional. Para activarla, configure `OPENAI_API_KEY` en el entorno **del proceso servidor** antes de iniciarlo. Puede elegir el modelo con `SYSML_IA_MODELO`; el predeterminado es `gpt-6-luna`. La clave no se introduce en el navegador ni se guarda en una ejecución.
+
+Cada hallazgo ofrece «Explicar con IA» y «Sugerir revisión con IA». Al pulsar uno, la aplicación envía a OpenAI el hallazgo, la regla, evidencia, cobertura, configuración y los objetos relacionados del modelo adaptado. No envía la revisión completa. La respuesta separa los hechos extraídos del informe de hipótesis, propuestas, decisiones pendientes e información insuficiente. Una referencia se marca contrastada solo si su ID o nombre cualificado identifica exactamente un elemento del modelo guardado; los nombres parecidos y elementos nuevos no se presentan como hechos existentes.
+
+La ayuda generada **no modifica los veredictos**. Si falta la clave, falla el servicio o la respuesta es inválida, aparece un aviso junto al hallazgo y el informe sigue accesible. Las sugerencias requieren revisión humana antes de editar el modelo; un vínculo modelado no demuestra que se haya ejecutado una prueba física.
+
+## Reproducir comprobaciones
+
+```powershell
+node aplicacion/comprobar-ayuda-ia.mjs
+node aplicacion/comprobar-resultados.mjs
+node aplicacion/comprobar-comparacion-exportacion.mjs
+node aplicacion/comprobar-integracion.mjs <ruta-al-jar> <ruta-a-sysml.library>
+node aplicacion/comprobar-navegador.mjs <ruta-al-jar> <ruta-a-sysml.library>
+```
+
+La prueba de navegador usa Edge sin ventana visible y un servicio de IA simulado. No necesita una clave real. Los modelos y límites de cada regla están en el [catálogo](../contratos/catalogo-reglas.md); la evaluación reservada y sus etiquetas se documentan en [`evaluacion/`](../evaluacion/).

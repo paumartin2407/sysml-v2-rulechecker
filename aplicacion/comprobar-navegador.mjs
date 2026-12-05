@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,11 +23,11 @@ async function waitFor(fn,timeout=180_000){
   throw new Error('Tiempo agotado esperando al navegador o al análisis');
 }
 
-function startServer(jar,dataDir){
+function startServer(jar,dataDir,extraEnv={}){
   return new Promise((resolveStart,rejectStart)=>{
     const child=spawn(process.execPath,[join(root,'aplicacion','servidor.mjs'),'--jar',jar,
       '--biblioteca',resolve(process.argv[3]),'--datos',dataDir,'--puerto','0'],
-    {stdio:['ignore','pipe','pipe'],windowsHide:true});
+    {stdio:['ignore','pipe','pipe'],windowsHide:true,env:{...process.env,...extraEnv}});
     let output='',errors='';
     const timeout=setTimeout(()=>rejectStart(new Error(`Servidor sin respuesta: ${errors}`)),15_000);
     child.stdout.on('data',chunk=>{
@@ -37,6 +38,31 @@ function startServer(jar,dataDir){
     child.stderr.on('data',chunk=>{errors+=chunk;});
     child.on('error',error=>{clearTimeout(timeout);rejectStart(error);});
   });
+}
+
+async function startMockAi(){
+  const state={fail:false,request:null};
+  const server=createServer(async(req,res)=>{
+    const chunks=[];
+    for await(const chunk of req) chunks.push(chunk);
+    state.request=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if(state.fail){res.writeHead(503);res.end('Servicio indisponible');return;}
+    const context=JSON.parse(state.request.input[0].content[0].text);
+    const first=context.modelo.elementos[0];
+    const entries={entradas:[
+      {pregunta:'importancia',categoria:'hipotesis',texto:'Podría afectar a la trazabilidad.',
+        referencias:first?[{id:first.id,nombre_cualificado:first.nombre_cualificado}]:[]},
+      {pregunta:'abordaje',categoria:'propuesta',texto:'Revisar el vínculo esperado.',
+        referencias:[{id:null,nombre_cualificado:'Propuesta::NuevoElemento'}]},
+      {pregunta:'importancia',categoria:'informacion_insuficiente',texto:'Falta confirmar el alcance.',referencias:[]},
+      {pregunta:'abordaje',categoria:'decision_pendiente',texto:'Decidir si se añade una prueba.',referencias:[]}
+    ]};
+    res.writeHead(200,{'Content-Type':'application/json'});
+    res.end(JSON.stringify({status:'completed',output:[{type:'message',content:[
+      {type:'output_text',text:JSON.stringify(entries)}]}]}));
+  });
+  await new Promise(resolveListen=>server.listen(0,'127.0.0.1',resolveListen));
+  return {server,state,url:`http://127.0.0.1:${server.address().port}/v1/responses`};
 }
 
 class Cdp {
@@ -130,9 +156,11 @@ async function upload(cdp,files,profile,missing=[],dependencies=[],complete=true
   });
 }
 
-let server,browser,failedServer;
+let server,browser,failedServer,mockAi;
 try{
-  server=await startServer(resolve(process.argv[2]),join(work,'datos'));
+  mockAi=await startMockAi();
+  server=await startServer(resolve(process.argv[2]),join(work,'datos'),
+    {OPENAI_API_KEY:'clave-de-prueba',SYSML_IA_ENDPOINT:mockAi.url});
   browser=await openBrowser(server.url);
   const cdp=browser.cdp;
   const profile=JSON.parse(readFileSync(join(root,'contratos','ejemplos','perfil-valido.json'),'utf8'));
@@ -156,6 +184,19 @@ try{
   await cdp.evaluate(`document.querySelector('a.fuente').click()`);
   assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('#visor-fuente')?.open &&
     document.querySelector('#contenido-fuente')?.textContent.includes('   1  ')`)));
+  await cdp.evaluate(`document.querySelector('#visor-fuente').close();
+    document.querySelector('.ayuda-ia button[data-ayuda="explicacion"]').click()`);
+  assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('Ayuda recibida')`)));
+  const helpText=await cdp.evaluate(`document.querySelector('.ayuda-ia .respuesta-ayuda')?.innerText`);
+  for(const label of ['Hechos contrastados','Hipótesis','propuesta','Información insuficiente','Referencia no contrastada'])
+    assert.ok(helpText.includes(label),`Falta ${label} en la ayuda`);
+  assert.equal(mockAi.state.request.store,false);
+  assert.ok(JSON.parse(mockAi.state.request.input[0].content[0].text).hallazgo.id);
+  mockAi.state.fail=true;
+  await cdp.evaluate(`document.querySelector('.ayuda-ia button[data-ayuda="sugerencia"]').click()`);
+  assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('No se pudo obtener ayuda')`)));
+  assert.match(await cdp.evaluate('document.body.innerText'),/Resultados/u);
+  console.log('Navegador: ayuda separada por categorías; fallo del servicio sin alterar resultados');
   console.log(`Navegador: dron completo de cuatro archivos, diez reglas: ${completeId}`);
 
   await cdp.navigate(server.url);
@@ -206,6 +247,7 @@ try{
   }
   server?.child.kill();
   failedServer?.child.kill();
+  mockAi?.server.close();
   await sleep(500);
   try {rmSync(work,{recursive:true,force:true,maxRetries:10,retryDelay:500});}
   catch(error){console.warn(`No se pudo borrar el perfil temporal del navegador: ${error.message}`);}
