@@ -87,6 +87,11 @@ try{
   assert.equal(detail.revision.archivos.length,4);
   assert.deepEqual(detail.perfil,completeInput.perfil);
   assert.equal(detail.informe.ejecucion.revision_id,detail.modelo.revision.id);
+  const source=await fetch(`${server.url}${rutas.fuente(complete.id_ejecucion,'arquitectura.sysml')}`);
+  assert.equal(source.status,200);
+  assert.equal(await source.text(),readFileSync(join(completeDir,'revision','arquitectura.sysml'),'utf8'));
+  const invalidSource=await fetch(`${server.url}/api/ejecuciones/${complete.id_ejecucion}/fuente?archivo=../otro.sysml`);
+  assert.equal(invalidSource.status,400);
   const completeReport=await (await fetch(`${server.url}${complete.url}/informe.json`)).json();
   const completeModel=await (await fetch(`${server.url}${complete.url}/modelo-adaptado.json`)).json();
   assert.equal(completeReport.ejecucion.estado,'finalizada');
@@ -98,6 +103,14 @@ try{
   assert.match(completePage,/Diagnósticos de entrada/u);
   console.log('Dron completo: solicitud única, cuatro archivos, ambos JSON y resultados visibles');
 
+  const singleInput=fixture('base');
+  singleInput.archivos=singleInput.archivos.filter(item=>item.ruta==='tipos.sysml');
+  singleInput.dependencias=[];
+  const single=await submit(server.url,singleInput);
+  assert.equal(single.respuesta.estado,'informe');
+  assert.equal(read(join(work,single.id_ejecucion,'revision','revision.json')).archivos.length,1);
+  console.log('Archivo único: revisión válida y recuperable');
+
   const partial=await submit(server.url,fixture('tipos_ausentes'));
   assert.equal(partial.respuesta.estado,'informe');
   const partialReport=await (await fetch(`${server.url}${partial.url}/informe.json`)).json();
@@ -105,6 +118,8 @@ try{
   assert.equal(partialStates.cumple,4);
   assert.equal(partialStates.no_evaluable,4);
   assert.equal(partialReport.cobertura.estado,'parcial');
+  const missingSource=await fetch(`${server.url}${rutas.fuente(partial.id_ejecucion,'tipos.sysml')}`);
+  assert.equal(missingSource.status,404);
   const partialPage=await (await fetch(`${server.url}${partial.url}`)).text();
   assert.match(partialPage,/no_evaluable/u);
   assert.match(partialPage,/ARCHIVO_AUSENTE/u);
@@ -127,6 +142,40 @@ try{
   assert.ok(e02Report.resultados.some(item=>item.regla==='E02'));
   assert.equal(e02Report.fallos.length,0);
   console.log('E02 activa: la aplicación conserva el informe y muestra sus resultados');
+
+  const fullProfile=read(join(root,'contratos','ejemplos','perfil-valido.json'));
+  const save=await fetch(`${server.url}${rutas.perfil}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(fullProfile)});
+  assert.equal(save.status,200);
+  assert.deepEqual(await save.json(),fullProfile);
+  const invalidProfile=structuredClone(fullProfile);
+  invalidProfile.politicas.P01[0].atributos=[];
+  const badSave=await fetch(`${server.url}${rutas.perfil}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(invalidProfile)});
+  assert.equal(badSave.status,400);
+  assert.equal((await badSave.json()).codigo,'PERFIL_INVALIDO');
+  assert.deepEqual(await (await fetch(`${server.url}${rutas.perfil}`)).json(),fullProfile);
+  const allRules=fixture('base',join(root,'contratos','ejemplos','perfil-valido.json'));
+  const ten=await submit(server.url,allRules);
+  assert.equal(ten.respuesta.estado,'informe');
+  const tenReport=await (await fetch(`${server.url}${rutas.informeJson(ten.id_ejecucion)}`)).json();
+  for(const rule of Object.keys(fullProfile.reglas_activas))
+    assert.ok(tenReport.resultados.some(item=>item.regla===rule),`Falta ${rule}`);
+  assert.deepEqual((await (await fetch(`${server.url}${rutas.detalle(complete.id_ejecucion)}`)).json()).perfil,completeInput.perfil);
+  assert.deepEqual(read(join(completeDir,'perfil.json')),completeInput.perfil);
+  const history=await (await fetch(`${server.url}${rutas.ejecuciones}`)).json();
+  assert.ok(history.ejecuciones.some(item=>item.id_ejecucion===complete.id_ejecucion));
+  assert.ok(history.ejecuciones.some(item=>item.id_ejecucion===ten.id_ejecucion));
+  const refreshedHome=await (await fetch(server.url)).text();
+  assert.match(refreshedHome,/Ejecuciones guardadas/u);
+  assert.ok(refreshedHome.includes(complete.id_ejecucion)&&refreshedHome.includes(ten.id_ejecucion));
+  console.log('Perfil editable: diez reglas, rechazo sin pérdida e historial con copias originales');
+
+  server.child.kill();
+  server=await startServer();
+  assert.deepEqual(await (await fetch(`${server.url}${rutas.perfil}`)).json(),fullProfile);
+  const recovered=await (await fetch(`${server.url}${rutas.detalle(complete.id_ejecucion)}`)).json();
+  assert.deepEqual(recovered.perfil,completeInput.perfil);
+  assert.equal(recovered.revision.archivos.length,4);
+  console.log('Reinicio: perfil válido y ejecuciones anteriores recuperados');
 
   const reserved=await fetch(`${server.url}${rutas.comparar(complete.id_ejecucion,e02.id_ejecucion)}`);
   assert.equal(reserved.status,501);
