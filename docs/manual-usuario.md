@@ -2,12 +2,17 @@
 
 ## Preparación
 
-La aplicación analiza el subconjunto declarado de SysML 2.1 Beta 2 y KerML 1.1 Beta 2 con el piloto 2026-08/0.62.0. Requiere Node.js, JDK 21, el JAR del piloto y la carpeta `sysml.library` fijada en [`config/lenguaje.json`](../config/lenguaje.json). El [manual del motor](../motor/README.md) explica la instalación del piloto y la comprobación de sus huellas.
+La aplicación analiza el subconjunto declarado de SysML 2.1 Beta 2 y KerML 1.1 Beta 2 con el piloto **2026-08/0.62.0**. Requiere Node.js y JDK 21 con `java` y `javac` disponibles. Descargue `jupyter-sysml-kernel-0.62.0.zip` desde la [versión oficial 2026-08 del piloto](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/tag/2026-08) y descomprímalo fuera de este repositorio. Dentro de la carpeta `sysml` extraída se encuentran `jupyter-sysml-kernel-0.62.0-all.jar` y `sysml.library`; pase sus rutas reales a `--jar` y `--biblioteca`.
 
-Desde la raíz del repositorio:
+El JAR y la biblioteca son dependencias externas y no se incluyen en este repositorio. La huella SHA-256 esperada del JAR es `b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350`. La biblioteca debe contener 94 archivos `.sysml`/`.kerml`; la huella conjunta esperada es `4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f`, calculada por el motor sobre rutas relativas y huellas individuales ordenadas. El motor rechaza automáticamente un JAR o una biblioteca distintos de los fijados en la prueba. El perfil de lenguaje se conserva en [`config/lenguaje.json`](../config/lenguaje.json) y el [manual del motor](../motor/README.md) describe sus comprobaciones.
+
+Desde la raíz del repositorio, sustituya las dos rutas del ejemplo por las de su instalación:
 
 ```powershell
-node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>
+$jar = 'C:\ruta\sysml\jupyter-sysml-kernel-0.62.0-all.jar'
+$biblioteca = 'C:\ruta\sysml\sysml.library'
+Get-FileHash $jar -Algorithm SHA256
+node aplicacion/servidor.mjs --jar $jar --biblioteca $biblioteca
 ```
 
 Abra la URL que imprime el servidor (por defecto `http://127.0.0.1:8765`). La aplicación escucha solo en el equipo. Las ejecuciones se guardan en `~/.sysml-v2-rulechecker/ejecuciones`; `--datos <directorio>` cambia esa ubicación. La interfaz se comprobó automáticamente con Microsoft Edge en Windows.
