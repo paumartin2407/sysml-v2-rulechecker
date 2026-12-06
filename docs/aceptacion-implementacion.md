@@ -1,5 +1,7 @@
 # Estado de aceptación de la implementación
 
+La [trazabilidad de requisitos](trazabilidad-requisitos.md) distingue las capacidades verificadas de los criterios que todavía tienen evidencia parcial. Esta aceptación técnica se refiere al subconjunto y a la batería ensayados; no declara cerrados automáticamente todos los criterios funcionales.
+
 La primera evaluación del 05/12/2026 se conserva [sin cambios](../evaluacion/resultados/aceptacion-2026-12-05/informe.md): 49 de 53 etiquetas coincidieron. Se corrigieron las cuatro discrepancias de E01, E03, P01 y P02 y se repitió el mismo corpus sellado sobre `ee9120f`. La [regresión](../evaluacion/resultados/regresion-2026-12-05/informe.md) obtuvo **53/53**, sin fallos internos. Es una comprobación posterior a las correcciones, no una nueva prueba ciega.
 
 | Criterio | Evidencia actual | Estado |

@@ -4,7 +4,7 @@ Las [rutas HTTP y funciones compartidas](contrato-http.md) conectan revisiones, 
 
 La aplicación abre un formulario en el navegador para cargar archivos `.sysml`, declarar archivos esperados ausentes y dependencias, e introducir el perfil JSON. El servidor calcula las huellas SHA-256, crea `revision.json`, conserva el perfil y genera `solicitud.json`. Después invoca una sola vez [`motor/ejecutar.mjs`](../motor/ejecutar.mjs), valida la respuesta y los artefactos, y muestra resultados, cobertura y diagnósticos. Un rechazo de entrada y un fallo interno tienen páginas distintas y nunca se convierten en veredictos del modelo.
 
-Requiere Node.js y la instalación del piloto con JDK 21 descrita en [`motor/README.md`](../motor/README.md). Desde la raíz del repositorio:
+Requiere Node.js y JDK 21. El [manual del motor](../motor/README.md) describe la distribución fijada del piloto. Desde la raíz del repositorio:
 
 ```powershell
 .\aplicacion\iniciar-local.ps1
@@ -22,7 +22,7 @@ La vista de resultados distingue `cumple`, `incumple`, `no_evaluable` y `fallida
 
 Cada hallazgo ofrece explicación y sugerencia de revisión bajo demanda. El servidor toma el contexto de la revisión guardada y usa OpenAI o un Ollama local con salida JSON estructurada; no acepta texto libre del navegador como evidencia. La aplicación presenta los hechos del informe por separado del contenido generado y comprueba IDs y nombres cualificados exactos antes de marcar una referencia como contrastada. Para OpenAI, defina `OPENAI_API_KEY` en el entorno del servidor. Para Ollama, prepare el modelo según el [manual](../docs/manual-usuario.md) y defina `SYSML_IA_PROVEEDOR=ollama`. El servidor no guarda la clave ni altera el informe al usar IA. La petición envía al proveedor configurado el hallazgo, la regla, su evidencia, cobertura, configuración y los objetos relacionados del modelo adaptado; el formulario avisa antes de solicitarla. Si el servicio falla, las reglas y los informes siguen funcionando.
 
-Para pruebas locales controladas, `SYSML_IA_ENDPOINT` puede apuntar a un servicio compatible con Responses; se exige HTTPS, salvo `localhost` y `127.0.0.1`. El comportamiento de la API Responses y de las salidas estructuradas se tomó de la [referencia oficial](https://developers.openai.com/api/reference/resources/responses/methods/create) y la [guía de salidas estructuradas](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
+En modo OpenAI y para pruebas controladas, `SYSML_IA_ENDPOINT` puede apuntar a un servicio compatible con Responses; se exige HTTPS, salvo `localhost` y `127.0.0.1`. En modo Ollama, el endpoint local usa `/api/chat`, según el [manual](../docs/manual-usuario.md). El comportamiento de Responses y de las salidas estructuradas se tomó de la [referencia oficial](https://developers.openai.com/api/reference/resources/responses/methods/create) y la [guía de salidas estructuradas](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
 
 La prueba de extremo a extremo usa un archivo único, el dron de cuatro archivos completo y parcial, un perfil inválido, E02 activa y un perfil con las diez reglas. Comprueba también la persistencia del perfil y de las ejecuciones tras reiniciar:
 

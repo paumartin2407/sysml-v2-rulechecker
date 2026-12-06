@@ -1,5 +1,7 @@
 # sysml-v2-rulechecker
 
+> Planteamiento original del proyecto. Las frases de planificación describen el momento en que se redactó; el [estado vigente de la implementación](aceptacion-implementacion.md) y la [trazabilidad](trazabilidad-requisitos.md) recogen las pruebas posteriores.
+
 **Digitalización de Ingeniería de Sistemas Complejos · UC3M**  
 **Proyecto 7:** verificación y validación inteligente de modelos SysML v2  
 

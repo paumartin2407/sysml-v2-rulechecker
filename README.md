@@ -1,6 +1,6 @@
 # sysml-v2-rulechecker
 
-Propuesta de una herramienta para revisar modelos SysML v2 mediante reglas de estructura y trazabilidad. El proyecto combina resultados reproducibles y localizables con explicaciones basadas en la evidencia, asistidas por inteligencia artificial.
+Aplicación local para revisar modelos SysML v2 mediante reglas de estructura y trazabilidad. El proyecto combina resultados reproducibles y localizables con explicaciones basadas en la evidencia, asistidas por inteligencia artificial.
 
 Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, centrado en la verificación y validación inteligente de modelos SysML v2.
 
@@ -8,11 +8,11 @@ Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, ce
 
 **Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La [aplicación local](aplicacion/README.md) conserva revisiones, presenta informes, compara ejecuciones, exporta HTML/JSON y ofrece ayuda de IA cuando se configura el servicio. La [aceptación técnica](docs/aceptacion-implementacion.md) registra el contraste con el corpus y sus límites.
 
-En Windows, con Node.js y JDK 21 instalados, `\.\aplicacion\iniciar-local.ps1` descarga y verifica el piloto oficial en el primer uso y arranca la aplicación sin introducir rutas. Véase el [manual](docs/manual-usuario.md) para el resto del procedimiento.
+En Windows, con Node.js y JDK 21 instalados, `.\aplicacion\iniciar-local.ps1` descarga y verifica el piloto oficial en el primer uso y arranca la aplicación sin introducir rutas. La descarga automática se comprobará en la instalación limpia. Véase el [manual](docs/manual-usuario.md) para el resto del procedimiento.
 
-## Qué se pretende hacer
+## Funciones
 
-La primera entrega se plantea como una aplicación local, accesible desde el navegador, que permita:
+La aplicación local, accesible desde el navegador, permite:
 
 - Cargar archivos `.sysml` y analizar un subconjunto declarado de SysML v2.
 - Aplicar diez reglas configurables de estructura, trazabilidad y propiedades.
@@ -30,7 +30,7 @@ El objetivo general es desarrollar y evaluar una herramienta que detecte problem
 
 La hipótesis técnica propone que, dentro del subconjunto SysML v2 declarado, la herramienta clasifique correctamente casos previamente etiquetados, aporte evidencia reproducible y declare `no_evaluable` cuando falten datos necesarios. La sensibilidad, los avisos falsos y el tiempo de ejecución se documentarán para los modelos ensayados, sin afirmar mejoras de productividad.
 
-Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defectuosos e incompletos, incluidos casos reservados para la evaluación final. Los resultados se compararán con estados esperados fijados antes de esa ejecución. No se realizará un estudio cronometrado con participantes; las conclusiones se limitarán a los modelos y construcciones ensayados.
+La batería del dron contiene modelos correctos, defectuosos e incompletos con estados fijados antes de su primera ejecución. La primera evaluación obtuvo 49/53 coincidencias; tras corregir cuatro discrepancias, la regresión del mismo conjunto obtuvo 53/53. Esa regresión no es una nueva prueba ciega. No se realizó un estudio cronometrado con participantes; las conclusiones se limitan a los modelos y construcciones ensayados.
 
 ## Documentación
 
@@ -42,4 +42,5 @@ Para ponerla a prueba se utilizará un dron pequeño con modelos correctos, defe
 - [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
 - [Manual de usuario](docs/manual-usuario.md): instalación y uso de la aplicación local.
 - [Estado de aceptación](docs/aceptacion-implementacion.md): contraste del corpus reservado, discrepancias y trabajo pendiente.
+- [Trazabilidad de requisitos](docs/trazabilidad-requisitos.md): evidencia de verificación y límites pendientes por requisito.
 - [Página web de la entrega](https://paumartin2407.github.io/sysml-v2-rulechecker/).
