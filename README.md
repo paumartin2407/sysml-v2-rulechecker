@@ -6,7 +6,9 @@ Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, ce
 
 > **Analizador seleccionado:** el piloto 2026-08 se integra dentro del subconjunto certificado. El motor local implementa las diez reglas del catálogo y la aplicación local permite analizarlas, consultar resultados y solicitar ayuda de IA bajo demanda. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
 
-**Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La [aplicación local](aplicacion/README.md) conserva revisiones, presenta informes, compara ejecuciones, exporta HTML/JSON y ofrece ayuda de IA cuando se configura el servicio. Falta contrastar la implementación con el corpus reservado antes de declararla aceptada.
+**Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La [aplicación local](aplicacion/README.md) conserva revisiones, presenta informes, compara ejecuciones, exporta HTML/JSON y ofrece ayuda de IA cuando se configura el servicio. La [aceptación técnica](docs/aceptacion-implementacion.md) registra el contraste con el corpus y sus límites.
+
+En Windows, con Node.js y JDK 21 instalados, `\.\aplicacion\iniciar-local.ps1` descarga y verifica el piloto oficial en el primer uso y arranca la aplicación sin introducir rutas. Véase el [manual](docs/manual-usuario.md) para el resto del procedimiento.
 
 ## Qué se pretende hacer
 

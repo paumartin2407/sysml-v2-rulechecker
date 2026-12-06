@@ -2,6 +2,8 @@
 
 El lanzador carga con el piloto SysML v2 2026-08/0.62.0 los archivos declarados en `revision.json`, verifica sus huellas y las de la distribución fijada, y entrega `modelo-adaptado.json`, `informe.json` y `extraccion-piloto.json`. Compila `ExtractScope.java` con JDK 21 en un directorio temporal. Requiere Node.js, JDK 21 y la biblioteca de 94 archivos fijada en el prototipo. Su entrada y respuesta se describen en el [contrato de invocación](../contratos/invocacion-local.md).
 
+Para preparar la distribución oficial y arrancar sin escribir rutas, use [`iniciar-local.ps1`](../aplicacion/iniciar-local.ps1). Para comprobar por separado una copia ya extraída, use `node motor/verificar-instalacion.mjs <jar-piloto> <sysml.library>`; imprime las huellas efectivas y falla si no coinciden con la versión fijada.
+
 ```powershell
 node motor/ejecutar.mjs --solicitud contratos/ejemplos/solicitud-analisis.json --jar <jar-piloto> --biblioteca <sysml.library>
 ```

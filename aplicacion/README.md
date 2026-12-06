@@ -7,8 +7,10 @@ La aplicación abre un formulario en el navegador para cargar archivos `.sysml`,
 Requiere Node.js y la instalación del piloto con JDK 21 descrita en [`motor/README.md`](../motor/README.md). Desde la raíz del repositorio:
 
 ```powershell
-node aplicacion/servidor.mjs --jar <jar-piloto> --biblioteca <sysml.library>
+.\aplicacion\iniciar-local.ps1
 ```
+
+El script descarga y comprueba el paquete oficial 2026-08 si falta, calcula las rutas del JAR y de `sysml.library` y las pasa al servidor. Puede usarse `-Paquete <carpeta-extraída>` para una copia existente o invocar `node aplicacion/servidor.mjs --jar <jar-piloto> --biblioteca <sysml.library>` de forma manual. Las dependencias externas no se guardan en este repositorio.
 
 El proceso imprime la URL local, por defecto `http://127.0.0.1:8765`. Escucha solo en el equipo. Las ejecuciones se guardan en `~/.sysml-v2-rulechecker/ejecuciones`; `--datos <directorio>` permite elegir otra ubicación y `--puerto 0` solicita un puerto libre. Cada ejecución conserva los archivos aportados, el manifiesto generado, el perfil, la solicitud, la respuesta y, cuando existen, los JSON del modelo y del informe. El formulario lista las ejecuciones anteriores y permite volver a abrirlas incluso después de reiniciar el servidor.
 
@@ -18,7 +20,7 @@ El selector admite archivos sueltos o una carpeta. Las rutas que escriba en “a
 
 La vista de resultados distingue `cumple`, `incumple`, `no_evaluable` y `fallida`, además de reglas no seleccionadas, diagnósticos, cobertura y fallos internos. Permite combinar filtros y abrir la fuente cuando hay posición. Desde una ejecución con informe se puede comparar con otra guardada y descargar los formatos JSON y HTML. La comparación conserva estados y motivos; ante cobertura insuficiente no declara que un hallazgo se haya resuelto.
 
-Cada hallazgo ofrece explicación y sugerencia de revisión bajo demanda. El servidor toma el contexto de la revisión guardada y usa la API Responses de OpenAI con salida JSON estructurada; no acepta texto libre del navegador como evidencia. La aplicación presenta los hechos del informe por separado del contenido generado y comprueba IDs y nombres cualificados exactos antes de marcar una referencia como contrastada. Para activar la ayuda, defina `OPENAI_API_KEY` en el entorno del servidor. `SYSML_IA_MODELO` permite elegir el modelo (por defecto `gpt-6-luna`). El servidor no guarda la clave ni altera el informe al usar IA. La petición envía a OpenAI el hallazgo, la regla, su evidencia, cobertura, configuración y los objetos relacionados del modelo adaptado; el formulario avisa antes de solicitarla. Sin clave o si el servicio falla, las reglas y los informes siguen funcionando.
+Cada hallazgo ofrece explicación y sugerencia de revisión bajo demanda. El servidor toma el contexto de la revisión guardada y usa OpenAI o un Ollama local con salida JSON estructurada; no acepta texto libre del navegador como evidencia. La aplicación presenta los hechos del informe por separado del contenido generado y comprueba IDs y nombres cualificados exactos antes de marcar una referencia como contrastada. Para OpenAI, defina `OPENAI_API_KEY` en el entorno del servidor. Para Ollama, prepare el modelo según el [manual](../docs/manual-usuario.md) y defina `SYSML_IA_PROVEEDOR=ollama`. El servidor no guarda la clave ni altera el informe al usar IA. La petición envía al proveedor configurado el hallazgo, la regla, su evidencia, cobertura, configuración y los objetos relacionados del modelo adaptado; el formulario avisa antes de solicitarla. Si el servicio falla, las reglas y los informes siguen funcionando.
 
 Para pruebas locales controladas, `SYSML_IA_ENDPOINT` puede apuntar a un servicio compatible con Responses; se exige HTTPS, salvo `localhost` y `127.0.0.1`. El comportamiento de la API Responses y de las salidas estructuradas se tomó de la [referencia oficial](https://developers.openai.com/api/reference/resources/responses/methods/create) y la [guía de salidas estructuradas](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
 
