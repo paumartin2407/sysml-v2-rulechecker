@@ -246,6 +246,6 @@ Si una comprobación obligatoria no coincide con la referencia o falla la reprod
 
 ## 9. Documentos de diseño y aceptación
 
-El analizador piloto ya se seleccionó con el alcance del [prototipo](04-bateria-aceptacion-datos.md). El diseño concretará las bibliotecas de interfaz y el servicio de IA. Antes de aceptar la implementación se entregarán la declaración de entrada de C-ENT, las fichas y tablas de C-REG, el esquema JSON de C-SAL, el manual con navegador de referencia y el protocolo de evaluación del apartado 8.
+El analizador piloto ya se seleccionó con el alcance del [prototipo](bateria-aceptacion-datos.md). El diseño concretará las bibliotecas de interfaz y el servicio de IA. Antes de aceptar la implementación se entregarán la declaración de entrada de C-ENT, las fichas y tablas de C-REG, el esquema JSON de C-SAL, el manual con navegador de referencia y el protocolo de evaluación del apartado 8.
 
 Estos documentos concretan la implementación y sus pruebas sin ampliar el alcance descrito aquí. Si una dependencia no permite cumplir una capacidad exigida, se resolverá su integración o se revisará explícitamente el alcance antes de declarar el requisito satisfecho.

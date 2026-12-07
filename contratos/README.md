@@ -16,7 +16,7 @@ La identidad de una revisión depende de nombres relativos y contenido de los ar
 
 ## Perfil único
 
-`perfil.schema.json` define el perfil editable. `reglas_activas` enumera las diez reglas y exige un booleano para cada una. Una regla desactivada queda **no seleccionada** en la ejecución; no recibe un resultado favorable. `politicas` contiene únicamente los parámetros editables previstos en C-REG de `docs/01-requisitos.md`:
+`perfil.schema.json` define el perfil editable. `reglas_activas` enumera las diez reglas y exige un booleano para cada una. Una regla desactivada queda **no seleccionada** en la ejecución; no recibe un resultado favorable. `politicas` contiene únicamente los parámetros editables previstos en C-REG de `docs/requisitos.md`:
 
 | Campo | Dominio y significado |
 | --- | --- |

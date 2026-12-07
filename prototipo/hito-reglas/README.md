@@ -1,6 +1,6 @@
 # Batería de aceptación de datos
 
-La decisión y el cotejo de las diez reglas están en [`docs/04-bateria-aceptacion-datos.md`](../../docs/04-bateria-aceptacion-datos.md). Este directorio conserva las extracciones originales de 14 revisiones y cuatro controles dirigidos adicionales. `evidencia.json` contiene los controles originales; `evidencia-dirigida.json`, los hechos nuevos. Los estados esperados de los controles **no son resultados de las ocho reglas aún no implementadas**.
+La decisión y el cotejo de las diez reglas están en [`docs/bateria-aceptacion-datos.md`](../../docs/bateria-aceptacion-datos.md). Este directorio conserva las extracciones originales de 14 revisiones y cuatro controles dirigidos adicionales. `evidencia.json` contiene los controles originales; `evidencia-dirigida.json`, los hechos nuevos. Los estados esperados de los controles **no son resultados de las ocho reglas aún no implementadas**.
 
 ## Reproducir los cuatro controles dirigidos en Windows
 

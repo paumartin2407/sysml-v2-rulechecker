@@ -1,6 +1,6 @@
 # Criterios de aceptación del analizador para las diez reglas
 
-**Propósito:** definir qué datos, diagnósticos y controles exige el subconjunto inicial de las diez reglas. Deriva del [catálogo y los contratos del producto](01-requisitos.md) y de las políticas declaradas para esa revisión. **No presupone ningún resultado del piloto ni de toolkit y puede aplicarse a cualquiera de los dos.** El perfil de lenguaje se declara en `config/lenguaje.json`.
+**Propósito:** definir qué datos, diagnósticos y controles exige el subconjunto inicial de las diez reglas. Deriva del [catálogo y los contratos del producto](requisitos.md) y de las políticas declaradas para esa revisión. **No presupone ningún resultado del piloto ni de toolkit y puede aplicarse a cualquiera de los dos.** El perfil de lenguaje se declara en `config/lenguaje.json`.
 
 Las construcciones de la tabla delimitan el alcance de aceptación, no toda la conformidad SysML. Históricamente se eligió este subconjunto durante la planificación del prototipo; la validez de cada criterio depende de los requisitos y de la política, no de que una prueba anterior saliera bien.
 

@@ -1,6 +1,6 @@
 # Alcance de la entrega del proyecto
 
-Este documento fija el alcance funcional y semántico que se implementará. Desarrolla [los requisitos](01-requisitos.md) y toma como punto de partida [la evidencia del prototipo](04-bateria-aceptacion-datos.md). Si hay una discrepancia, prevalecen los requisitos. Las tablas siguientes son decisiones de diseño para la entrega: la batería del prototipo acredita los datos extraídos y el motor ya ejecuta las diez reglas con controles reales en el subconjunto documentado.
+Este documento fija el alcance funcional y semántico que se implementará. Desarrolla [los requisitos](requisitos.md) y toma como punto de partida [la evidencia del prototipo](bateria-aceptacion-datos.md). Si hay una discrepancia, prevalecen los requisitos. Las tablas siguientes son decisiones de diseño para la entrega: la batería del prototipo acredita los datos extraídos y el motor ya ejecuta las diez reglas con controles reales en el subconjunto documentado.
 
 ## Producto que se entregará
 

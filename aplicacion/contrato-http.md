@@ -29,4 +29,4 @@ La petición de ayuda acepta solo el ID de un hallazgo guardado y el tipo de ayu
 - [`comparar.mjs`](comparar.mjs) implementa `compararEjecuciones(anterior, actual)`, con cada argumento `{id_ejecucion, modelo, informe}`. Devuelve `{anterior_id, actual_id, correspondencias, avisos}`. Cada correspondencia identifica los hallazgos de origen y destino, su clase `persistente`, `resuelto`, `nuevo` o `indeterminada` y su motivo. `resuelto` exige una comprobación concluyente del contexto correspondiente.
 - [`exportar.mjs`](exportar.mjs) implementa `renderInformeHtml({id_ejecucion, modelo, informe})` y devuelve una cadena HTML completa desde el informe validado y guardado.
 
-Las rutas HTTP cargan y verifican las ejecuciones antes de llamar a estos módulos. Los casos de referencia y estados siguen los contratos [`informe.md`](../contratos/informe.md) y [`01-requisitos.md`](../docs/01-requisitos.md).
+Las rutas HTTP cargan y verifican las ejecuciones antes de llamar a estos módulos. Los casos de referencia y estados siguen los contratos [`informe.md`](../contratos/informe.md) y [`requisitos.md`](../docs/requisitos.md).

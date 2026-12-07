@@ -1,8 +1,8 @@
 # Controles de visibilidad y prueba de atribución
 
-Esta carpeta es una investigación independiente y **no sustituye ni protege la salida del adaptador existente**. La primera puerta `atribucion.py` no certificaba modelos reales; se conserva como antecedente. Véase `docs/09-visibilidad-y-ambitos.md`.
+Esta carpeta es una investigación independiente y **no sustituye ni protege la salida del adaptador existente**. La primera puerta `atribucion.py` no certificaba modelos reales; se conserva como antecedente. Véase el [resumen de ensayos](../../docs/ensayos-del-prototipo.md).
 
-La ampliación posterior `ExtractScope.java` + `certificar.py` sí produce un certificado para el subconjunto delimitado en `docs/10-certificacion-dependencias-y-cotejo-kerml.md`. La puerta original `atribucion.py` sigue aquí como experimento histórico. La ampliación se ejecuta con:
+La ampliación posterior `ExtractScope.java` + `certificar.py` sí produce un certificado para el subconjunto delimitado en la [batería de datos](../../docs/bateria-aceptacion-datos.md). La puerta original `atribucion.py` sigue aquí como experimento histórico. La ampliación se ejecuta con:
 
 ```powershell
 python probar_certificados.py --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library> --adaptador ../adaptador/analizar.py --anteriores ../errores-parciales/casos --salida resultados-certificados.json

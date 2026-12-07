@@ -4,7 +4,7 @@ Aplicación local para revisar modelos SysML v2 mediante reglas de estructura y 
 
 Proyecto de **Digitalización de Ingeniería de Sistemas Complejos · UC3M**, centrado en la verificación y validación inteligente de modelos SysML v2.
 
-> **Analizador seleccionado:** el piloto 2026-08 se integra dentro del subconjunto certificado. El motor local implementa las diez reglas del catálogo y la aplicación local permite analizarlas, consultar resultados y solicitar ayuda de IA bajo demanda. [Decisión y límites](docs/04-bateria-aceptacion-datos.md).
+> **Analizador seleccionado:** el piloto 2026-08 se integra dentro del subconjunto certificado. El motor local implementa las diez reglas del catálogo y la aplicación local permite analizarlas, consultar resultados y solicitar ayuda de IA bajo demanda. [Decisión y límites](docs/bateria-aceptacion-datos.md).
 
 **Implementación actual:** E01–E05, T01–T03 y P01–P02 tienen ejecución y controles reales en el [motor](motor/README.md), limitados a las construcciones certificadas. La [aplicación local](aplicacion/README.md) conserva revisiones, presenta informes, compara ejecuciones, exporta HTML/JSON y ofrece ayuda de IA cuando se configura el servicio. La [aceptación técnica](docs/aceptacion-implementacion.md) registra el contraste con el corpus y sus límites.
 
@@ -34,12 +34,12 @@ La batería del dron contiene modelos correctos, defectuosos e incompletos con e
 
 ## Documentación
 
-- [02 · Criterios de aceptación](docs/02-criterios-aceptacion-analizador.md): datos que debe entregar cualquier analizador candidato.
-- [03 · Ensayos del prototipo](docs/03-ensayos-del-prototipo.md): nueve pruebas y sus observaciones principales.
-- [04 · Batería de datos y decisión](docs/04-bateria-aceptacion-datos.md): controles de las diez reglas, límites y analizador seleccionado.
+- [Criterios de aceptación del analizador](docs/criterios-aceptacion-analizador.md): datos que debe entregar cualquier candidato.
+- [Ensayos del prototipo](docs/ensayos-del-prototipo.md): once pruebas y sus observaciones principales.
+- [Batería de datos y decisión](docs/bateria-aceptacion-datos.md): controles de las diez reglas, límites y analizador seleccionado.
 - [Inventario de licencias del JAR](docs/inventario-licencias-jar.md): metadatos transitivos observados y verificaciones pendientes para redistribución.
-- [Planteamiento de la investigación](docs/00-planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
-- [Requisitos de la aplicación](docs/01-requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
+- [Planteamiento de la investigación](docs/planteamiento.md): contexto, objetivos, antecedentes y propuesta de evaluación.
+- [Requisitos de la aplicación](docs/requisitos.md): alcance, funciones, catálogo inicial de reglas y criterios de verificación.
 - [Manual de usuario](docs/manual-usuario.md): instalación y uso de la aplicación local.
 - [Estado de aceptación](docs/aceptacion-implementacion.md): contraste del corpus reservado, discrepancias y trabajo pendiente.
 - [Trazabilidad de requisitos](docs/trazabilidad-requisitos.md): evidencia de verificación y límites pendientes por requisito.

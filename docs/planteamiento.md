@@ -91,7 +91,7 @@ La tabla resume qué aporta cada trabajo y qué queda por explorar en nuestra pr
 
 ## Propuesta técnica
 
-Trabajaremos con componentes, atributos, requisitos y las relaciones de satisfacción, verificación y conexión admitidas por las reglas. El [prototipo de selección](04-bateria-aceptacion-datos.md) ya eligió la implementación piloto de SysML v2 para leer esos modelos, con límites explícitos de cobertura. La implementación deberá conservar elementos, relaciones, diagnósticos y dependencias sin presentar como incumplimiento lo que no pueda evaluarse.
+Trabajaremos con componentes, atributos, requisitos y las relaciones de satisfacción, verificación y conexión admitidas por las reglas. El [prototipo de selección](bateria-aceptacion-datos.md) ya eligió la implementación piloto de SysML v2 para leer esos modelos, con límites explícitos de cobertura. La implementación deberá conservar elementos, relaciones, diagnósticos y dependencias sin presentar como incumplimiento lo que no pueda evaluarse.
 
 Cada aviso mostrará la regla aplicada, el elemento afectado, dónde está y qué evidencia lo respalda. Una relación de verificación ausente se señalará como posible problema de trazabilidad según las reglas acordadas; no significa necesariamente que el modelo incumpla SysML v2. La IA explicará los avisos a partir de estos datos y podrá sugerir qué revisar.
 

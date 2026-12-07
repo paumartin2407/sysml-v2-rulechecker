@@ -2,7 +2,7 @@
 
 [`catalogo-reglas.json`](catalogo-reglas.json) es el catálogo versionado que la aplicación mostrará. Su estructura se valida con [`catalogo.schema.json`](catalogo.schema.json). Cada ficha identifica la obligación, construcciones y tipos admitidos, ámbito, precondiciones, condición, parámetros con dominio, severidad del incumplimiento, evidencia, causas de `no_evaluable`, condición de `no_aplicable` y pruebas de datos. `version: 1.0.0` identifica la semántica de cada regla; un cambio de condición, política o ámbito certificado requiere revisar esa versión. La severidad de `no_evaluable` es siempre `informacion` en el informe.
 
-Las pruebas enlazadas del prototipo acreditan **datos extraídos**, no una implementación funcional. Los ejemplos de `motor/` acreditan además los resultados que ya produce el ejecutable restringido. No se convierte una carencia señalada en la [batería de datos](../docs/04-bateria-aceptacion-datos.md) en un resultado favorable. El [alcance de la entrega](../docs/alcance-implementacion.md) fija las formas que se pretenden implementar.
+Las pruebas enlazadas del prototipo acreditan **datos extraídos**, no una implementación funcional. Los ejemplos de `motor/` acreditan además los resultados que ya produce el ejecutable restringido. No se convierte una carencia señalada en la [batería de datos](../docs/bateria-aceptacion-datos.md) en un resultado favorable. El [alcance de la entrega](../docs/alcance-implementacion.md) fija las formas que se pretenden implementar.
 
 ## Tablas fijas de la política
 

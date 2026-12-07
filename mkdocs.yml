@@ -1,14 +1,23 @@
 site_name: sysml-v2-rulechecker
-site_description: Estado y evidencia del prototipo de análisis SysML v2
+site_description: Manual, alcance y evidencia de aceptación de sysml-v2-rulechecker
+site_url: https://paumartin2407.github.io/sysml-v2-rulechecker/
+repo_url: https://github.com/paumartin2407/sysml-v2-rulechecker
+repo_name: Repositorio
 docs_dir: docs
 theme:
   name: mkdocs
 nav:
   - Inicio: index.md
-  - Requisitos: 01-requisitos.md
   - Manual de usuario: manual-usuario.md
   - Estado de aceptación: aceptacion-implementacion.md
-  - Criterios de aceptación: 02-criterios-aceptacion-analizador.md
-  - Resumen de ensayos: 03-ensayos-del-prototipo.md
-  - Resultados de las diez reglas: 04-bateria-aceptacion-datos.md
-  - Planteamiento de investigación: 00-planteamiento.md
+  - Producto:
+      - Requisitos: requisitos.md
+      - Alcance: alcance-implementacion.md
+      - Trazabilidad: trazabilidad-requisitos.md
+  - Selección del analizador:
+      - Criterios: criterios-aceptacion-analizador.md
+      - Ensayos: ensayos-del-prototipo.md
+      - Batería de datos y decisión: bateria-aceptacion-datos.md
+  - Proyecto:
+      - Planteamiento: planteamiento.md
+      - Licencias: inventario-licencias-jar.md

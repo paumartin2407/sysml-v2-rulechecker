@@ -1,6 +1,6 @@
 # Evaluación ampliada del piloto
 
-Ensayo reproducible de la implementación piloto 2026-08 / JAR 0.62.0. La decisión, matriz y límites están en `docs/05-matriz-evaluacion-piloto.md`. La carpeta `modelo/` contiene un dron textual repartido en cuatro archivos. Los demás casos se crean temporalmente aplicando una modificación explícita a esa base; el script comprueba que sus precondiciones se cumplen y no modifica los archivos originales.
+Ensayo reproducible de la implementación piloto 2026-08 / JAR 0.62.0. La decisión, matriz y límites están en la [batería de datos](../../docs/bateria-aceptacion-datos.md). La carpeta `modelo/` contiene un dron textual repartido en cuatro archivos. Los demás casos se crean temporalmente aplicando una modificación explícita a esa base; el script comprueba que sus precondiciones se cumplen y no modifica los archivos originales.
 
 La base contiene deliberadamente problemas de calidad: el requisito `pendienteVerificacion` carece de vínculo de verificación, el caso `pruebaHuerfana` carece de requisito y `bateria` no tiene conexión representada en la definición del dron. Son defectos **respecto a políticas de revisión que se definan**; no son necesariamente errores del lenguaje. La parte estructural permite además observar un atributo tipado, componentes y una conexión entre ellos. La definición de los ámbitos y propiedades exigibles sigue pendiente.
 

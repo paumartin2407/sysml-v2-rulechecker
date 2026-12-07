@@ -1,6 +1,6 @@
 # Pruebas de errores parciales y de la API Python
 
-Esta carpeta contiene nueve revisiones del dron y pruebas con el adaptador piloto 0.1.2 y la API Python de sysml-toolkit 0.11.3. La [comparación y sus límites](../../docs/08-errores-parciales-y-toolkit-python.md) explican qué puede y qué no puede concluirse. Las salidas observadas están en `resultados-piloto.json` y `resultados-toolkit-python.json`; `sombra-antes.json` conserva el resultado previo a la corrección del adaptador.
+Esta carpeta contiene nueve revisiones del dron y pruebas con el adaptador piloto 0.1.2 y la API Python de sysml-toolkit 0.11.3. El [resumen de ensayos](../../docs/ensayos-del-prototipo.md) y la [batería de datos](../../docs/bateria-aceptacion-datos.md) explican qué puede y qué no puede concluirse. Las salidas observadas están en `resultados-piloto.json` y `resultados-toolkit-python.json`; `sombra-antes.json` conserva el resultado previo a la corrección del adaptador.
 
 Cada subcarpeta de `casos/` tiene un `revision.json`. Los archivos ausentes están nombrados en el manifiesto pero no existen en la carpeta: es intencional. En `dependencia_recuperada`, el archivo recuperado aporta un vínculo de verificación que cambia la conclusión posible. En `sombra_presente` y `sombra_orden_inverso` se cambia únicamente el orden de dos importaciones potencialmente en conflicto. En `sintaxis_independiente` existe un archivo con sintaxis incorrecta.
 

@@ -2,7 +2,7 @@
 
 El [motor restringido](../motor/README.md) ya genera informes con `procedencia: ejecucion` para los tres modelos de control. Los informes enlazados más abajo en `contratos/ejemplos/` se conservan como fixtures del formato; los informes obtenidos del piloto están en `motor/ejemplos/`.
 
-El [esquema `informe.schema.json`](informe.schema.json) define el documento que la aplicación guarda, presenta y exporta. Desarrolla C-RES, C-SAL y C-REP de [los requisitos](../docs/01-requisitos.md). La versión `1.0.0` identifica **el formato del informe**. La ayuda generada por IA se almacena y presenta como contenido separado; nunca altera los campos deterministas de este documento.
+El [esquema `informe.schema.json`](informe.schema.json) define el documento que la aplicación guarda, presenta y exporta. Desarrolla C-RES, C-SAL y C-REP de [los requisitos](../docs/requisitos.md). La versión `1.0.0` identifica **el formato del informe**. La ayuda generada por IA se almacena y presenta como contenido separado; nunca altera los campos deterministas de este documento.
 
 El informe es autocontenido para la interfaz: incluye revisión y manifiesto de origen, copia del perfil efectivo, versiones, contextos de los elementos, resultados, reglas no seleccionadas, hallazgos, diagnósticos de entrada, fallos internos, cobertura y resumen. `versiones.catalogo` y cada `version_regla` deben coincidir con las [fichas publicadas](catalogo-reglas.json). `procedencia: fixture` identifica los ejemplos de diseño; la aplicación usará `procedencia: ejecucion` al producir datos reales.
 
