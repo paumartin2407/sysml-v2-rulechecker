@@ -1,6 +1,6 @@
 # Batería de datos para las diez reglas
 
-> Documento histórico del cierre del prototipo (03/12/2026). Las referencias a reglas aún no implementadas describen aquel momento; el estado vigente del motor y sus pruebas está en [motor/README.md](../motor/README.md).
+> Documento histórico del cierre del prototipo (03/12/2026). Las referencias a reglas aún no implementadas describen aquel momento; el estado vigente del motor y sus pruebas está en [motor/README.md](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/motor/README.md).
 
 Esta página reúne la evidencia de datos, las carencias y la decisión de selección del analizador.
 

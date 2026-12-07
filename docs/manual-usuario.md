@@ -10,7 +10,7 @@ La aplicación analiza el subconjunto declarado de SysML 2.1 Beta 2 y KerML 1.1 
 
 En el primer uso, el script descarga `jupyter-sysml-kernel-0.62.0.zip` desde la [versión oficial 2026-08 del piloto](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/tag/2026-08), comprueba su huella, lo extrae en la carpeta de datos locales del usuario, comprueba el JAR y la biblioteca, y pasa ambas rutas a la aplicación. En usos posteriores reutiliza la copia verificada. No instala Java ni Node.js. Puede ejecutar `-SoloPreparar` para descargar y comprobar sin abrir el servidor.
 
-El JAR y la biblioteca son dependencias externas y no se incluyen en este repositorio. La huella SHA-256 esperada del archivo descargado es `5a015ed3f2b3d2dae14e9c3fb9602d9e1fef5f9ce33cf396c422329405cc3cb2`; la del JAR extraído es `b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350`. La biblioteca debe contener 94 archivos `.sysml`/`.kerml`; la huella conjunta esperada es `4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f`, calculada sobre rutas relativas y huellas individuales ordenadas. Tanto el script como el motor rechazan una distribución que no coincida. El perfil de lenguaje se conserva en [`config/lenguaje.json`](../config/lenguaje.json).
+El JAR y la biblioteca son dependencias externas y no se incluyen en este repositorio. La huella SHA-256 esperada del archivo descargado es `5a015ed3f2b3d2dae14e9c3fb9602d9e1fef5f9ce33cf396c422329405cc3cb2`; la del JAR extraído es `b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350`. La biblioteca debe contener 94 archivos `.sysml`/`.kerml`; la huella conjunta esperada es `4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f`, calculada sobre rutas relativas y huellas individuales ordenadas. Tanto el script como el motor rechazan una distribución que no coincida. El perfil de lenguaje se conserva en [`config/lenguaje.json`](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/config/lenguaje.json).
 
 Si ya tiene el paquete oficial extraído, puede indicar su carpeta raíz sin copiarlo ni descargarlo otra vez:
 
@@ -18,16 +18,16 @@ Si ya tiene el paquete oficial extraído, puede indicar su carpeta raíz sin cop
 .\aplicacion\iniciar-local.ps1 -Paquete 'C:\ruta\paquete-extraido'
 ```
 
-El modo manual `node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>` sigue disponible. El [manual del motor](../motor/README.md) describe la comprobación independiente de la distribución.
+El modo manual `node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>` sigue disponible. El [manual del motor](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/motor/README.md) describe la comprobación independiente de la distribución.
 
 Abra la URL que imprime el servidor (por defecto `http://127.0.0.1:8765`). La aplicación escucha solo en el equipo. Las ejecuciones se guardan en `~/.sysml-v2-rulechecker/ejecuciones`; `--datos <directorio>` cambia esa ubicación. La interfaz se comprobó automáticamente con Microsoft Edge en Windows.
 
 ## Preparar y analizar una revisión
 
-1. Seleccione uno o varios `.sysml`, o una carpeta que los contenga. El ejemplo de cuatro archivos está en [`contratos/ejemplos/dron-completo/`](../contratos/ejemplos/dron-completo/).
+1. Seleccione uno o varios `.sysml`, o una carpeta que los contenga. El ejemplo de cuatro archivos está en [`contratos/ejemplos/dron-completo/`](https://github.com/paumartin2407/sysml-v2-rulechecker/tree/main/contratos/ejemplos/dron-completo/).
 2. Escriba los nombres de archivos esperados que faltan, uno por línea. No cree un archivo vacío en su lugar. Las rutas deben ser relativas y acabar en `.sysml`.
-3. Declare las dependencias conocidas como arreglo JSON conforme al [manifiesto de revisión](../contratos/README.md). Marque «El inventario declarado es completo» solo cuando haya enumerado todos los archivos previstos, incluidos los ausentes.
-4. Edite el perfil JSON y pulse «Guardar perfil». Un valor inválido se rechaza sin reemplazar el último perfil válido. El [perfil de ejemplo](../contratos/ejemplos/perfil-valido.json) activa las diez reglas.
+3. Declare las dependencias conocidas como arreglo JSON conforme al [manifiesto de revisión](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/contratos/README.md). Marque «El inventario declarado es completo» solo cuando haya enumerado todos los archivos previstos, incluidos los ausentes.
+4. Edite el perfil JSON y pulse «Guardar perfil». Un valor inválido se rechaza sin reemplazar el último perfil válido. El [perfil de ejemplo](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/contratos/ejemplos/perfil-valido.json) activa las diez reglas.
 5. Pulse «Analizar revisión». Cada ejecución conserva una copia de archivos, manifiesto, perfil, modelo adaptado e informe. Puede reabrirla desde «Ejecuciones guardadas» después de reiniciar el servidor.
 
 Un archivo ausente o un error de enlace puede dejar algunas comprobaciones `no_evaluable` sin impedir resultados independientes. Un fallo interno aparece separado de `cumple`, `incumple`, `no_evaluable` y `no_aplicable`.
@@ -68,4 +68,4 @@ node aplicacion/comprobar-integracion.mjs <ruta-al-jar> <ruta-a-sysml.library>
 node aplicacion/comprobar-navegador.mjs <ruta-al-jar> <ruta-a-sysml.library>
 ```
 
-La prueba de navegador usa Edge sin ventana visible y un servicio de IA simulado. No necesita una clave real. Con Ollama y el modelo local ya activos, `$env:SYSML_PRUEBA_IA_REAL='1'` antes del mismo comando sustituye la respuesta simulada por una respuesta real y comprueba que el informe guardado siga idéntico. Los modelos y límites de cada regla están en el [catálogo](../contratos/catalogo-reglas.md); la evaluación reservada y sus etiquetas se documentan en [`evaluacion/`](../evaluacion/).
+La prueba de navegador usa Edge sin ventana visible y un servicio de IA simulado. No necesita una clave real. Con Ollama y el modelo local ya activos, `$env:SYSML_PRUEBA_IA_REAL='1'` antes del mismo comando sustituye la respuesta simulada por una respuesta real y comprueba que el informe guardado siga idéntico. Los modelos y límites de cada regla están en el [catálogo](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/contratos/catalogo-reglas.md); la evaluación reservada y sus etiquetas se documentan en [`evaluacion/`](https://github.com/paumartin2407/sysml-v2-rulechecker/tree/main/evaluacion/).
