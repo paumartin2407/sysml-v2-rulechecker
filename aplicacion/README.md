@@ -32,16 +32,17 @@ node aplicacion/comprobar-integracion.mjs <jar-piloto> <sysml.library>
 
 La prueba inicia el servidor en un puerto libre, envía los archivos por HTTP, verifica la solicitud y las copias guardadas, consulta las páginas y los artefactos JSON, y elimina sus datos temporales al terminar.
 
-La prueba de navegador ejecuta el formulario en Edge sin interfaz visible, carga el dron completo y parcial, consulta el historial, compara ambas ejecuciones y verifica los enlaces y contenidos HTML/JSON. También provoca una ejecución fallida con una instalación del piloto inexistente y comprueba que la pantalla no emita veredictos. Puede indicarse otro ejecutable Chromium mediante `SYSML_BROWSER`:
+La prueba de navegador ejecuta el formulario en Edge sin interfaz visible, carga el dron completo y parcial, acciona los filtros, muestra un diagnóstico sin posición, cambia y restaura un archivo para comprobar identidad y aviso, consulta el historial, compara ejecuciones y verifica HTML/JSON. También provoca una ejecución fallida con una instalación del piloto inexistente y comprueba que la pantalla no emita veredictos. Puede indicarse otro ejecutable Chromium mediante `SYSML_BROWSER`:
 
 ```powershell
 node aplicacion/comprobar-navegador.mjs <jar-piloto> <sysml.library>
 ```
 
-Las funciones de comparación y exportación, y la vista de resultados, tienen comprobaciones independientes en `comprobar-comparacion-exportacion.mjs` y `comprobar-resultados.mjs`. El corpus reservado y su protocolo están en [`evaluacion/`](../evaluacion/).
+Las funciones de comparación y exportación, y la vista de resultados, tienen comprobaciones independientes en `comprobar-comparacion-exportacion.mjs`, `comprobar-resultados.mjs` y `comprobar-salidas-dirigidas.mjs`. La última contrasta una misma ejecución parcial con fallo inyectado y resultados no evaluables en pantalla, HTML y JSON. El corpus reservado y su protocolo están en [`evaluacion/`](../evaluacion/).
 
 ```powershell
 node aplicacion/comprobar-ayuda-ia.mjs
+node aplicacion/comprobar-salidas-dirigidas.mjs
 ```
 
-Esta prueba usa un proveedor simulado y comprueba el contexto enviado, el contraste de referencias y la independencia del informe cuando el servicio falla. `comprobar-navegador.mjs` también cubre la interacción de ayuda en la página con un proveedor simulado.
+La prueba de IA usa un proveedor simulado y comprueba el contexto enviado, el contraste de referencias, la independencia del informe cuando el servicio falla y una explicación y sugerencia para un hallazgo concluyente de cada regla. Esto verifica la integración funcional; las respuestas reales guardadas de E01 y T02 siguen siendo la muestra de calidad disponible. `comprobar-navegador.mjs` también cubre la interacción de ayuda en la página con un proveedor simulado.

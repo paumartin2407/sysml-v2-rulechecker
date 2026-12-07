@@ -65,7 +65,7 @@ export function renderInformeHtml({id_ejecucion,modelo,informe}={}){
     ${rows(informe.cobertura.archivos,item=>`<tr><td>${escape(item.ruta)}</td><td>${escape(item.estado)}</td>
       <td>${escape(item.sha256??'Sin archivo')}</td></tr>`)}</tbody></table>
     ${details('Búsquedas y bloqueos',informe.cobertura.busquedas)}
-    ${details('Fragmentos no interpretados',informe.cobertura.fragmentos)}
+    ${details('Fragmentos fuera de cobertura',informe.cobertura.fragmentos)}
     <h3>Límites comunicados</h3>${informe.cobertura.limites.length?
       `<ul>${informe.cobertura.limites.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>`:'<p>Sin límites adicionales.</p>'}
     </section>`;

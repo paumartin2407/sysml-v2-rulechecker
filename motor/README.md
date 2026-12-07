@@ -14,6 +14,7 @@ Para verificar la llamada completa, la revisión parcial y los errores de entrad
 
 ```powershell
 node motor/comprobar-lanzador.mjs <jar-piloto> <sysml.library>
+node motor/comprobar-importacion-dirigida.mjs <jar-piloto> <sysml.library>
 ```
 
 Los comandos siguientes son las etapas internas que también pueden invocarse por separado para depuración:
@@ -65,7 +66,7 @@ T01 evalúa cada requisito de la política con una relación explícita `satisfy
 
 T03 evalúa cada caso de la política. Un objetivo `verify` propio con requisito resuelto prueba presencia. La búsqueda de ausencia recorre las relaciones con el caso como propietario EMF y coteja cada posición fuente con los `verify` escritos dentro del rango del caso. La búsqueda registra archivo, ámbito, candidatos, diagnósticos y bloqueos; errores fuera del caso no bloquean su ausencia local. Los nombres de política ausentes o ambiguos se informan como `no_evaluable`; los elementos fuera de política, como `no_aplicable`.
 
-Los certificados son conservadores: el recuento léxico de `satisfy` y `verify` también puede contar palabras en comentarios o cadenas, y en ese caso produce `no_evaluable` si no coincide con las relaciones extraídas. El certificado global de T01 se limita a la organización e importaciones admitidas por el adaptador; T03 requiere rango fuente y propietario inequívocos. Los vínculos modelados no demuestran satisfacción física ni ejecución de pruebas. Los cambios se identifican con adaptador y motor 0.5.0; no requieren cambios de esquema ni del extractor.
+Los certificados son conservadores: el recuento léxico de `satisfy` y `verify` también puede contar palabras en comentarios o cadenas, y en ese caso produce `no_evaluable` si no coincide con las relaciones extraídas. El certificado global de T01 se limita a la organización e importaciones admitidas por el adaptador; T03 requiere rango fuente y propietario inequívocos. Los vínculos modelados no demuestran satisfacción física ni ejecución de pruebas. El adaptador actual se identifica como 0.5.1 y el motor como 0.5.0; no requieren cambios de esquema ni del extractor.
 
 La batería ejecuta el piloto y valida cada informe:
 
@@ -93,7 +94,7 @@ La batería verifica duplicados y nombres únicos de las cuatro categorías de P
 
 El extractor obtiene las conexiones `ConnectionUsage` del piloto y sus listas semánticas `source` y `target`; los proxies y destinos no representados no se convierten en destinos resueltos. El adaptador solo interpreta las formas `connection [nombre] connect A to B;` con nombres simples o cualificados y `connection [nombre];`. La segunda forma es una relación interpretable sin extremos; E02 la declara `incumple`. Una referencia escrita sin resolver sigue contando como rol presente en E02 y produce `no_evaluable` en E03. Las formas distintas y la recuperación sintáctica parcial quedan sin evaluar. Las satisfacciones y verificaciones usan sus referencias escritas y, para el caso de verificación, su contención EMF. Un diagnóstico sintáctico que no se atribuye a una relación se conserva como fragmento no interpretable, sin crear una relación.
 
-Cada relación y cada rol tienen un certificado propio con fuente, ámbitos, bloqueos y diagnósticos; E03 compara el metatipo semántico del destino con la tabla del catálogo. La ausencia demostrada de un extremo no crea un destino que clasificar y se registra como `no_aplicable`. El adaptador y el motor de este comportamiento se identifican como `0.5.0`; los identificadores siguen siendo locales a la revisión. Esta implementación no acredita otras formas de conexión, encadenamientos de características, destinos externos no representados ni conformidad general del lenguaje.
+Cada relación y cada rol tienen un certificado propio con fuente, ámbitos, bloqueos y diagnósticos; E03 compara el metatipo semántico del destino con la tabla del catálogo. La ausencia demostrada de un extremo no crea un destino que clasificar y se registra como `no_aplicable`. El adaptador se identifica como `0.5.1` y el motor como `0.5.0`; los identificadores siguen siendo locales a la revisión. Esta implementación no acredita otras formas de conexión, encadenamientos de características, destinos externos no representados ni conformidad general del lenguaje.
 
 ```powershell
 node motor/comprobar-e02-e03.mjs <jar-piloto> <sysml.library>

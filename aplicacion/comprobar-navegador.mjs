@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -139,11 +139,7 @@ async function openBrowser(url){
 }
 
 async function upload(cdp,files,profile,missing=[],dependencies=[],complete=true){
-  await waitFor(()=>cdp.evaluate('Boolean(document.querySelector("#archivos"))'));
-  const {root:document}=await cdp.send('DOM.getDocument');
-  const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:document.nodeId,selector:'#archivos'});
-  assert.ok(nodeId);
-  await cdp.send('DOM.setFileInputFiles',{nodeId,files});
+  await selectFiles(cdp,files);
   await cdp.evaluate(`(()=>{
     document.querySelector('#perfil').value=${JSON.stringify(JSON.stringify(profile))};
     document.querySelector('#ausentes').value=${JSON.stringify(missing.join('\n'))};
@@ -155,6 +151,15 @@ async function upload(cdp,files,profile,missing=[],dependencies=[],complete=true
     const path=await cdp.evaluate('location.pathname');
     return /^\/ejecuciones\/[0-9a-f-]{36}$/u.test(path)?path.split('/')[2]:null;
   });
+}
+
+async function selectFiles(cdp,files){
+  await waitFor(()=>cdp.evaluate('Boolean(document.querySelector("#archivos"))'));
+  const {root:document}=await cdp.send('DOM.getDocument');
+  const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:document.nodeId,selector:'#archivos'});
+  assert.ok(nodeId);
+  await cdp.send('DOM.setFileInputFiles',{nodeId,files});
+  await cdp.evaluate(`document.querySelector('#archivos').dispatchEvent(new Event('change',{bubbles:true}))`);
 }
 
 let server,browser,failedServer,mockAi;
@@ -184,6 +189,39 @@ try{
     filtros:document.querySelectorAll('#filtros-hallazgos input[data-filtro]').length,
     fuentes:document.querySelectorAll('a.fuente').length})`);
   assert.ok(controls.hallazgos>0&&controls.filtros>0&&controls.fuentes>0);
+  const contextVisible=await cdp.evaluate(`(()=>{
+    const details=document.querySelector('#filas-hallazgos .contexto-elemento');
+    details.querySelector('summary').click();
+    return details.open&&['Identidad:','Tipo:','Nombre:','Relaciones interpretadas:']
+      .every(label=>details.innerText.includes(label));
+  })()`);
+  assert.ok(contextVisible,'RF-18: falta contexto del elemento al abrir el hallazgo');
+  const filterCheck=await cdp.evaluate(`(()=>{
+    const rows=[...document.querySelectorAll('#filas-hallazgos tr[data-hallazgo]')];
+    const form=document.querySelector('#filtros-hallazgos');
+    const inputs=[...form.querySelectorAll('input[data-filtro]')];
+    const clear=()=>{for(const input of inputs)input.checked=false;form.dispatchEvent(new Event('change',{bubbles:true}));};
+    const pick=(key,value)=>{const input=inputs.find(item=>item.dataset.filtro===key&&item.value===value);
+      input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));};
+    const equal=expected=>rows.every(row=>row.hidden===!expected.includes(row));
+    const singles=[];
+    for(const key of ['severidad','categoria','regla','elemento']){
+      clear();const value=rows[0].dataset[key];pick(key,value);
+      singles.push(equal(rows.filter(row=>row.dataset[key]===value)));
+    }
+    clear();
+    const rule=rows[0].dataset.regla,severity=rows[0].dataset.severidad;
+    pick('regla',rule);pick('severidad',severity);
+    const expected=rows.filter(row=>row.dataset.regla===rule&&row.dataset.severidad===severity);
+    const actual=rows.filter(row=>!row.hidden);
+    const count=document.querySelector('#conteo-hallazgos').textContent;
+    const combined=equal(expected);
+    clear();
+    return {singles,combined,total:rows.length,shown:actual.length,count};
+  })()`);
+  assert.ok(filterCheck.singles.every(Boolean)&&filterCheck.combined);
+  assert.ok(filterCheck.shown>0&&filterCheck.shown<filterCheck.total);
+  assert.match(filterCheck.count,new RegExp('^'+filterCheck.shown+' de '+filterCheck.total+' hallazgos visibles$','u'));
   await cdp.evaluate(`document.querySelector('a.fuente').click()`);
   assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('#visor-fuente')?.open &&
     document.querySelector('#contenido-fuente')?.textContent.includes('   1  ')`)));
@@ -218,6 +256,12 @@ try{
   const partialText=await cdp.evaluate('document.body.innerText');
   assert.match(partialText,/no_evaluable/u);
   assert.match(partialText,/ARCHIVO_AUSENTE/u);
+  assert.ok(await cdp.evaluate(`(()=>{
+    const row=[...document.querySelectorAll('h2')].find(h=>h.textContent==='Diagnósticos de entrada')
+      ?.closest('section')?.querySelector('tbody tr');
+    return row?.innerText.includes('ARCHIVO_AUSENTE')&&row.innerText.includes('Posición no disponible')
+      &&!row.querySelector('a.fuente');
+  })()`),'RF-02: el diagnóstico sin posición debe mostrarlo explícitamente');
   const oldRun=await waitFor(()=>cdp.evaluate(`Boolean(document.querySelector('#comparacion-anterior option[value="${completeId}"]'))`));
   assert.equal(oldRun,true);
   await cdp.evaluate(`document.querySelector('#comparacion-anterior').value=${JSON.stringify(completeId)};
@@ -242,6 +286,30 @@ try{
   assert.ok(html.includes(json.cobertura.estado));
   assert.ok(await cdp.evaluate(`Boolean([...document.querySelectorAll('a')].some(a=>a.href.endsWith('/informe.html')))`));
   console.log('Navegador: exportaciones HTML y JSON coherentes con el informe guardado');
+
+  const modifiedDir=join(work,'modificado');mkdirSync(modifiedDir);
+  const modifiedFile=join(modifiedDir,'tipos.sysml');
+  writeFileSync(modifiedFile,readFileSync(full.files.find(file=>file.endsWith('tipos.sysml')),'utf8')+'\n');
+  const modifiedFiles=full.files.map(file=>file.endsWith('tipos.sysml')?modifiedFile:file);
+  await cdp.navigate(server.url);
+  await selectFiles(cdp,modifiedFiles);
+  const changedRevision=await waitFor(()=>cdp.evaluate(`sessionStorage.getItem('sysml-v2-rulechecker:revision-actual')`));
+  const originalReport=await fetch(`${server.url}/ejecuciones/${completeId}/informe.json`).then(r=>r.json());
+  assert.notEqual(changedRevision,originalReport.ejecucion.revision_id);
+  await cdp.navigate(`${server.url}/ejecuciones/${completeId}`);
+  assert.ok(await waitFor(()=>cdp.evaluate(`Boolean(document.querySelector('#aviso-revision')&&!document.querySelector('#aviso-revision').hidden)`)));
+  await cdp.navigate(server.url);
+  const modifiedId=await upload(cdp,modifiedFiles,profile,full.missing,full.dependencies);
+  const modifiedReport=await fetch(`${server.url}/ejecuciones/${modifiedId}/informe.json`).then(r=>r.json());
+  assert.notEqual(modifiedReport.ejecucion.revision_id,originalReport.ejecucion.revision_id);
+  assert.equal((await fetch(`${server.url}/api/ejecuciones/${completeId}/fuente?archivo=tipos.sysml`).then(r=>r.text())),
+    readFileSync(full.files.find(file=>file.endsWith('tipos.sysml')),'utf8'));
+  await cdp.navigate(server.url);
+  await selectFiles(cdp,full.files);
+  assert.ok(await waitFor(()=>cdp.evaluate(`sessionStorage.getItem('sysml-v2-rulechecker:revision-actual')===${JSON.stringify(originalReport.ejecucion.revision_id)}`)));
+  await cdp.navigate(`${server.url}/ejecuciones/${completeId}`);
+  assert.ok(await waitFor(()=>cdp.evaluate(`Boolean(document.querySelector('#aviso-revision')?.hidden)`)));
+  console.log('Navegador: edición, aviso de revisión diferente, historial inmutable y restauración del contenido original');
 
   failedServer=await startServer(join(work,'piloto-inexistente.jar'),join(work,'datos-fallida'));
   await cdp.navigate(failedServer.url);

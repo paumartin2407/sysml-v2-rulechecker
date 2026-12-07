@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { AyudaNoDisponible, prepararContexto, solicitarAyuda, construirAyuda } from './ayuda-ia.mjs';
 
 const root=new URL('../contratos/ejemplos/atribucion-completa/',import.meta.url);
@@ -72,3 +72,58 @@ await assert.rejects(()=>solicitarAyuda(prepared),AyudaNoDisponible);
 await assert.rejects(()=>solicitarAyuda(prepared,{apiKey:'test',fetcher:async()=>new Response('error',{status:503})}),AyudaNoDisponible);
 assert.equal(JSON.stringify(stored.informe),original);
 console.log('Servicio ausente o fallido: informe determinista intacto');
+
+const regression=new URL('../evaluacion/resultados/regresion-2026-12-05/',import.meta.url);
+const selected=new Map();
+const limited=new Map();
+for(const folder of readdirSync(regression,{withFileTypes:true}).filter(item=>item.isDirectory())){
+  const dir=new URL(`${folder.name}/`,regression);
+  const informe=JSON.parse(readFileSync(new URL('informe.json',dir),'utf8'));
+  const modelo=JSON.parse(readFileSync(new URL('modelo-adaptado.json',dir),'utf8'));
+  for(const finding of informe.hallazgos){
+    const state=informe.resultados.find(item=>item.id===finding.resultado_id)?.estado;
+    const target=state==='incumple'?selected:state==='no_evaluable'?limited:null;
+    if(target&&!target.has(finding.regla)) target.set(finding.regla,{folder:folder.name,finding,stored:{id_ejecucion:folder.name,modelo,informe}});
+  }
+}
+const rules=['E01','E02','E03','E04','E05','T01','T02','T03','P01','P02'];
+for(const rule of rules){
+  const caseData=selected.get(rule);
+  assert.ok(caseData,`Falta hallazgo concluyente para ${rule}`);
+  for(const type of ['explicacion','sugerencia']){
+    const prepared=prepararContexto(caseData.stored,caseData.finding.id,type);
+    assert.equal(prepared.contexto.regla.id,rule);
+    assert.equal(prepared.contexto.resultado.estado,'incumple');
+    assert.ok(prepared.contexto.cobertura.comprobacion);
+    const reportBefore=JSON.stringify(caseData.stored.informe);
+    const mock=async(_url,request)=>{
+      const sent=JSON.parse(request.body);
+      const context=JSON.parse(sent.input[0].content[0].text);
+      assert.equal(context.regla.id,rule);
+      assert.equal(context.tipo,type);
+      assert.equal(context.hallazgo.id,caseData.finding.id);
+      assert.deepEqual(context.hallazgo.evidencia,caseData.finding.evidencia);
+      const value={entradas:[
+        {pregunta:'importancia',categoria:'hipotesis',texto:`Posible efecto del hallazgo ${rule}.`,referencias:[]},
+        {pregunta:'abordaje',categoria:'propuesta',texto:`Revisar la evidencia de ${rule}.`,referencias:[]}
+      ]};
+      return new Response(JSON.stringify({status:'completed',output:[{type:'message',
+        content:[{type:'output_text',text:JSON.stringify(value)}]}]}),{status:200});
+    };
+    const answer=await solicitarAyuda(prepared,{apiKey:'clave-de-prueba',
+      endpoint:'http://127.0.0.1:9999/v1/responses',fetcher:mock});
+    const presented=construirAyuda(caseData.stored,caseData.finding.id,type,answer);
+    assert.equal(presented.revision_id,caseData.stored.modelo.revision.id);
+    assert.deepEqual(presented.entradas.map(item=>item.pregunta),['importancia','abordaje']);
+    assert.equal(JSON.stringify(caseData.stored.informe),reportBefore);
+  }
+}
+for(const rule of ['E01','T02','P02']){
+  const caseData=limited.get(rule);
+  assert.ok(caseData,`Falta hallazgo no evaluable para ${rule}`);
+  const prepared=prepararContexto(caseData.stored,caseData.finding.id,'explicacion');
+  assert.equal(prepared.contexto.resultado.estado,'no_evaluable');
+  assert.equal(prepared.contexto.cobertura.comprobacion.estado,'insuficiente');
+  assert.ok(prepared.contexto.cobertura.comprobacion.bloqueos.length>0);
+}
+console.log('RF-20/21: diez reglas con explicación y sugerencia solicitadas; tres límites con cobertura insuficiente (proveedor controlado)');

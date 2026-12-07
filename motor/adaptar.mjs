@@ -160,13 +160,17 @@ searches.push(...certificarT01({manifest,elements,relations,refs,deps,diags,veri
 searches.push(...certificarT03({elements,relations,refs,diags,verifiedFiles,scopes,caseDir,createSearch:mkSearch}));
 const usableElements=elements.filter(e=>e.metatipo!=='Package');
 const noContent=usableElements.length===0 && relations.length===0;
-const fragments=diags.filter(d=>d.clase==='sintaxis'&&d.archivo&&
+const fragments=raw.miembros.filter(member=>member.id===null && member.archivo && member.posicion?.desplazamiento!=null)
+  .map(member=>({archivo:member.archivo,posicion:pos(member.posicion),clase:'fuera_alcance',
+    descripcion:`${member.tipo}${member.nombre?` ${member.nombre}`:''} reconocido por el analizador, fuera del subconjunto interpretado`,
+    diagnostico_id:null}));
+fragments.push(...diags.filter(d=>d.clase==='sintaxis'&&d.archivo&&
   !relations.some(r=>r.archivo===d.archivo&&inRange(r.posicion,d.posicion)))
-  .map(d=>({archivo:d.archivo,posicion:d.posicion,clase:'no_interpretable',descripcion:d.mensaje,diagnostico_id:d.id}));
+  .map(d=>({archivo:d.archivo,posicion:d.posicion,clase:'no_interpretable',descripcion:d.mensaje,diagnostico_id:d.id})));
 const model={version_esquema:'1.0.0',procedencia:'extraccion',revision:{id:revisionId,manifiesto_sha256:hash(manifestBytes),
   perfil_lenguaje:manifest.perfil_lenguaje,ambito_declarado_completo:manifest.ambito_declarado_completo,archivos:manifest.archivos},
   herramientas:{analizador:'piloto-sysml-v2',version_analizador:'2026-08/0.62.0',jar_sha256:toolHash,
-    biblioteca_sha256:libraryHash,version_adaptador:'0.5.0'},
+    biblioteca_sha256:libraryHash,version_adaptador:'0.5.1'},
   importacion:{estado:noContent?'sin_contenido':globalBlocks.length?'parcial':'utilizable',biblioteca_cargada:true,
     elementos_utilizables:noContent?[]:elements.map(e=>e.id)},
   ambitos:scopes,elementos:elements,relaciones:relations,referencias:refs,dependencias:deps,diagnosticos:diags,busquedas:searches,fragmentos:fragments};

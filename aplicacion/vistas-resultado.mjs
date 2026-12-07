@@ -55,7 +55,25 @@ const filterGroup=(key,title,options)=>`<fieldset><legend>${escape(title)}</lege
   `<label><input type="checkbox" data-filtro="${escape(key)}" value="${escape(value)}"> ${escape(label)}</label>`).join(''):
   '<span class="muted">Sin valores</span>'}</fieldset>`;
 
-function renderHallazgos(id,report,contexts){
+function renderContexto(ctx,model){
+  if(!ctx) return '<p>Sin elemento atribuido.</p>';
+  const relations=new Map(model.relaciones.map(item=>[item.id,item]));
+  const elements=new Map(model.elementos.map(item=>[item.id,item]));
+  const list=(ctx.relaciones_ids??[]).map(relationId=>{
+    const relation=relations.get(relationId);
+    if(!relation) return `<li>${escape(relationId)} · relación no disponible</li>`;
+    const ends=relation.extremos.map(end=>{
+      const target=elements.get(end.destino_id);
+      return `${escape(end.rol)}: ${escape(target?.nombre_cualificado??target?.nombre??end.destino_id??'sin resolver')}`;
+    }).join(' · ');
+    return `<li>${escape(relation.clase)} · ${ends}</li>`;
+  }).join('');
+  return `<p><strong>Identidad:</strong> ${escape(ctx.id_local??ctx.id)}<br><strong>Tipo:</strong> ${escape(ctx.tipo)}<br>
+    <strong>Nombre:</strong> ${escape(name(ctx,ctx.id))}<br><strong>Fuente:</strong> ${escape(ctx.archivo??'Sin archivo')} · ${place(ctx.posicion)}</p>
+    <p><strong>Relaciones interpretadas:</strong></p><ul>${list||'<li>Ninguna relacionada con este contexto.</li>'}</ul>`;
+}
+
+function renderHallazgos(id,report,contexts,model){
   const items=report.hallazgos;
   const options=key=>[...new Set(items.map(item=>item[key]).filter(Boolean))].sort().map(value=>[value,value]);
   const elements=[...new Set(items.map(item=>item.contexto_id).filter(Boolean))].sort().map(ctxId=>
@@ -69,12 +87,13 @@ function renderHallazgos(id,report,contexts){
     return `<tr data-hallazgo="${escape(item.id)}" data-severidad="${escape(item.severidad)}" data-categoria="${escape(item.categoria)}"
       data-regla="${escape(item.regla??'')}" data-elemento="${escape(item.contexto_id??'')}">
       <td>${pill(item.severidad)}<br>${escape(item.categoria)}</td><td>${escape(item.regla??'Entrada')} ${item.version_regla?`<small>v${escape(item.version_regla)}</small>`:''}</td>
-      <td><strong>${escape(name(ctx,item.contexto_id))}</strong><br>${source(id,item.archivo??ctx?.archivo,item.posicion??ctx?.posicion)}</td>
+      <td><strong>${escape(name(ctx,item.contexto_id))}</strong><br>${source(id,item.archivo??ctx?.archivo,item.posicion??ctx?.posicion)}
+        <details class="contexto-elemento"><summary>Ver contexto del elemento</summary>${renderContexto(ctx,model)}</details></td>
       <td>${escape(item.mensaje)}<br><small>${escape(item.condiciones_aplicacion)}</small>${details('Evidencia del hallazgo',item.evidencia)}
       <div class="ayuda-ia" data-hallazgo-id="${escape(item.id)}" data-ayuda-url="${escape(rutas.ayuda(id))}">
         <button type="button" data-ayuda="explicacion">Explicar con IA</button>
         <button type="button" data-ayuda="sugerencia">Sugerir revisión con IA</button>
-        <p class="muted">Al solicitar ayuda se envían este hallazgo y su contexto a OpenAI. La respuesta no cambia el informe.</p>
+        <p class="muted">Al solicitar ayuda se envían este hallazgo y su contexto al proveedor de IA configurado. La respuesta no cambia el informe.</p>
         <p class="estado-ayuda" role="status"></p><div class="respuesta-ayuda"></div>
       </div></td></tr>`;
   }).join('');
@@ -128,7 +147,7 @@ export function renderResultado(id,response,model,report){
   const contexts=new Map(report?.contextos.map(item=>[item.id,item])??[]);
   const body=report?`${renderResumen(id,model,report)}<section class="card"><h2>Reglas no seleccionadas</h2>
     ${report.reglas_no_seleccionadas.length?`<p>${report.reglas_no_seleccionadas.map(item=>`<code>${escape(item)}</code>`).join(' · ')}</p>`:'<p>Todas las reglas seleccionadas.</p>'}</section>
-    ${renderHallazgos(id,report,contexts)}${renderFichas(report)}${renderResultados(id,report,contexts)}${renderDiagnosticos(id,report)}
+    ${renderHallazgos(id,report,contexts,model)}${renderFichas(report)}${renderResultados(id,report,contexts)}${renderDiagnosticos(id,report)}
     ${renderFallos(report,contexts)}${renderCobertura(report)}${renderComparacion(id)}`:'';
   const warning=report?'<p id="aviso-revision" class="card" role="alert" hidden>Los archivos cargados no coinciden con la revisión de este informe. Los resultados siguen vinculados a su revisión original.</p>':'';
   const viewer=report?'<dialog id="visor-fuente" aria-label="Archivo del modelo"><form method="dialog"><button>Cerrar fuente</button></form><h2 id="titulo-fuente">Fuente</h2><pre id="contenido-fuente"></pre></dialog>':'';

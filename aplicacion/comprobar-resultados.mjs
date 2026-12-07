@@ -29,12 +29,24 @@ assert.match(complete.html,/no_aplicable/u);
 for(const key of ['severidad','categoria','regla','elemento'])
   assert.match(complete.html,new RegExp(`data-filtro="${key}"`,'u'));
 assert.match(complete.html,/data-hallazgo="hallazgo:res:T02:pendiente"/u);
+assert.match(complete.html,/Ver contexto del elemento/u);
+assert.match(complete.html,/Identidad:<\/strong> e:pendiente/u);
+assert.match(complete.html,/Tipo:<\/strong> RequirementUsage/u);
+assert.match(complete.html,/Dron::pendienteVerificacion/u);
+assert.match(complete.html,/modelo.sysml · Posición no disponible/u);
+assert.doesNotMatch(complete.html,/fuente\?archivo=modelo.sysml[^<]*pendienteVerificacion/u);
 assert.match(complete.html,/script type="module" src="\/resultados.js"/u);
+const relationReport=structuredClone(complete.report);
+relationReport.hallazgos[0].contexto_id='c:autonomia';
+const relationHtml=renderResultado(id,{estado:'informe',ejecucion_estado:'finalizada',error:null},
+  read(join(root,'contratos','ejemplos','atribucion-completa','modelo-adaptado.json')),relationReport);
+assert.match(relationHtml,/Relaciones interpretadas:<\/strong><\/p><ul><li>verificacion/u);
 console.log('Informe completo: estados, resumen por regla, hallazgo y cuatro filtros');
 
 const partial=render('atribucion-parcial','informe-parcial.json');
 assert.match(partial.html,/no_evaluable/u);
 assert.match(partial.html,/ARCHIVO_AUSENTE/u);
+assert.match(partial.html,/verificacion.sysml · Posición no disponible/u);
 assert.match(partial.html,/verificacion.sysml/u);
 assert.match(partial.html,/Búsquedas certificadas/u);
 assert.match(partial.html,/archivo_ausente/u);
