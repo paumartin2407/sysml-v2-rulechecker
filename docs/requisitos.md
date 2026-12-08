@@ -4,17 +4,17 @@
 
 ## 1. Propósito y usuarios
 
-La aplicación ayudará a revisar modelos SysML v2. Aplicará reglas de estructura y trazabilidad, mostrará los problemas encontrados y permitirá consultar sus evidencias. La inteligencia artificial explicará los hallazgos y sugerirá qué revisar. Los resultados de las reglas procederán del motor determinista.
+La aplicación revisa modelos SysML v2 con reglas de estructura y trazabilidad. Muestra los problemas y sus evidencias. La IA puede explicarlos y sugerir revisiones, pero el motor decide los resultados.
 
-La utilizarán las personas que preparan el modelo y las que lo revisan. Una misma persona puede desempeñar ambos papeles. Los modelos se modificarán fuera de la aplicación.
+Está pensada para quienes crean o revisan el modelo. Los cambios al modelo se hacen fuera de la aplicación.
 
-El caso de estudio será un dron pequeño. La evaluación comprobará los resultados técnicos de la herramienta sobre modelos etiquetados; no afirmará ahorro de tiempo de revisión ni utilidad para usuarios sin un estudio específico.
+El caso de estudio es un dron pequeño. La evaluación contrasta los resultados con modelos etiquetados, sin medir ahorro de tiempo ni utilidad para usuarios.
 
 ## 2. Alcance
 
-La primera entrega tendrá una interfaz visual local, abierta desde el navegador del equipo. Permitirá cargar archivos `.sysml`, configurar un único perfil, ejecutar las diez reglas del apartado 6, consultar resultados, pedir ayuda de IA, comparar ejecuciones y exportar HTML y JSON.
+La aplicación se abre en el navegador del equipo. Permite cargar archivos `.sysml`, configurar un perfil, ejecutar las diez reglas del apartado 6, consultar resultados, pedir ayuda de IA, comparar ejecuciones y exportar HTML y JSON.
 
-Se utilizará un analizador existente. El subconjunto cubrirá los requisitos, componentes, atributos, tipos, relaciones de contención, satisfacción y verificación, casos de verificación y extremos de relaciones que necesiten las reglas. Las conexiones se utilizarán para comprobar extremos y aislamiento; la compatibilidad de puertos, sus direcciones y las restricciones numéricas quedan fuera de esta entrega.
+Se usa un analizador existente para las construcciones que necesitan las reglas: requisitos, componentes, atributos, tipos, contención, satisfacción, verificación, casos de verificación y extremos de relaciones. Las conexiones sirven para comprobar extremos y aislamiento. Quedan fuera la compatibilidad y dirección de puertos y las restricciones numéricas.
 
 No se incluyen un editor completo, modificación automática, simulación física, ejecución de ensayos ni interpretación de todo SysML v2. La aplicación no demuestra por sí sola que el sistema modelado cumpla las necesidades reales.
 
@@ -59,7 +59,7 @@ La ausencia de un vínculo en el modelo no demuestra que no exista satisfacción
 
 ## 4. Requisitos funcionales
 
-Las descripciones explican el contexto. Los contratos del apartado 5 definen los datos y condiciones que se citan en los requisitos. Cada criterio de verificación se aplica al requisito de su fila.
+Los contratos del apartado 5 precisan los datos y condiciones de cada requisito. Cada fila tiene su propio criterio de verificación.
 
 ### 4.1. Entrada
 
@@ -122,15 +122,15 @@ Las descripciones explican el contexto. Los contratos del apartado 5 definen los
 
 ### C-ENT. Entrada y cobertura
 
-La documentación de entrada identificará la versión de SysML v2 admitida, las construcciones interpretadas, los formatos de dependencias y la versión del analizador. Las listas concretas se publicarán con el adaptador antes de aceptar sus pruebas de integración.
+La documentación de entrada identifica la versión de SysML v2, las construcciones admitidas, las dependencias y la versión del analizador.
 
 Cada diagnóstico contendrá origen, tipo o código y mensaje. Incluirá archivo y posición si el analizador los entrega; su ausencia se indicará sin inventar una localización.
 
-El adaptador mantendrá una relación entre diagnósticos, elementos afectados y dependencias de las comprobaciones. Un elemento es utilizable cuando el analizador lo ha entregado y el adaptador puede representar los datos que necesita la regla sin un diagnóstico que los invalide. Una comprobación depende de contenido invalidado si necesita ese elemento o una referencia cuya resolución resulte afectada. Si el alcance del error no puede delimitarse, se consideran no evaluables las comprobaciones que puedan depender de él. Si no puede obtenerse ningún elemento utilizable, se detiene la evaluación.
+El adaptador relaciona diagnósticos, elementos y comprobaciones afectadas. Un elemento es utilizable si conserva los datos que necesita la regla y ningún diagnóstico los invalida. Si un error puede afectar a una comprobación y no se puede delimitar su alcance, el resultado es `no_evaluable`. Si no hay contenido utilizable, la evaluación se detiene.
 
-La falta de destino solo se clasifica como inválida demostrada cuando se han resuelto los ámbitos, importaciones y construcciones necesarios para esa referencia. Si existe una dependencia identificada que no se ha cargado, se clasifica como dependencia ausente. En otro caso, la causa queda indeterminada.
+Una referencia sin destino solo es inválida demostrada si su ámbito e importaciones están completos. Si falta una dependencia declarada, se indica esa causa; si no se puede saber, la causa queda indeterminada.
 
-El informe de importación enumera el contenido utilizable, el reconocido fuera del alcance y los fallos de interpretación. Cuando un fragmento no pueda interpretarse, se comunica esa limitación sin inventariar elementos que el analizador no haya reconocido.
+El informe de importación distingue contenido utilizable, contenido reconocido fuera de alcance y fallos de interpretación. No inventa elementos que el analizador no entregó.
 
 ### C-REG. Reglas y perfil
 
@@ -182,7 +182,7 @@ Una ausencia en la lista de avisos no demuestra que el defecto esté corregido. 
 
 El informe HTML incluye identidad de revisión y ejecución, configuración, resumen, hallazgos, evidencias, motivos de no evaluación, fallos y límites de cobertura. Se comprueba en el navegador de referencia indicado en el manual de la entrega. La inspección visual comprueba que el texto se puede leer completo y que las tablas no superponen ni ocultan sus datos.
 
-El JSON contiene una versión de esquema y bloques de metadatos de ejecución, resultados, hallazgos, fallos y cobertura. Una lista de hallazgos vacía no elimina los demás bloques. Los campos mínimos son los de C-RES y las entradas y versiones descritas en RNF-01. El esquema JSON formal y un ejemplo de cada estado se entregarán con la implementación y se usarán en sus pruebas de aceptación.
+El JSON contiene la versión del esquema, metadatos de ejecución, resultados, hallazgos, fallos y cobertura. Una lista de hallazgos vacía no elimina los demás bloques. Los campos mínimos son los de C-RES y RNF-01. El [contrato del informe](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/contratos/informe.md) define el esquema y los ejemplos usados en las pruebas.
 
 ### C-REP. Comparación de resultados repetidos
 
@@ -217,7 +217,7 @@ E05 es una comprobación especializada de tipos; si coincide con E01 en una mism
 
 ## 8. Evaluación del proyecto
 
-Estos criterios corresponden a la evaluación técnica del proyecto y a su documentación. No exigen participantes ni una comparación cronometrada con revisión manual. La verificación funcional de cada requisito y regla se mantiene en sus apartados respectivos.
+Estos criterios evalúan la herramienta y su documentación. No exigen participantes ni una comparación de tiempos con revisión manual.
 
 | ID | Criterio | Verificación |
 |---|---|---|
@@ -227,9 +227,7 @@ Estos criterios corresponden a la evaluación técnica del proyecto y a su docum
 | EV-04 | Todas las comprobaciones obligatorias predefinidas de la batería deberán coincidir con su estado esperado, incluidos `no_evaluable` y `no_aplicable` cuando procedan. | Comparar resultados y evidencias con la referencia, publicar aciertos y discrepancias por regla y no excluir a posteriori casos difíciles. |
 | EV-05 | El equipo informará la sensibilidad y la proporción de avisos falsos observadas en los defectos conocidos, sin convertirlas en una estimación de rendimiento general. | Publicar detecciones correctas, defectos omitidos, avisos sin defecto, denominadores y política de correspondencia/duplicados. Si un denominador es cero, indicar que la tasa no está definida. |
 | EV-06 | El equipo comprobará la reproducibilidad de estados y evidencias deterministas y registrará el tiempo de ejecución como dato técnico. | Repetir el mismo análisis con versiones, entradas y configuración fijas conforme a C-REP. Si se miden tiempos, indicar equipo, tamaño del modelo y número de repeticiones, sin compararlos con revisión humana. |
-| EV-07 | El equipo evaluará cada explicación de la muestra por fidelidad, claridad y utilidad aparente. | Registrar por dimensión «satisface», «necesita revisión» o «no valorable», con una justificación. |
-
-Para EV-07, fidelidad significa que las afirmaciones se apoyan en la evidencia o se identifican como hipótesis. Claridad significa que se reconocen problema, elemento y motivo sin ambigüedad detectada por el revisor. Utilidad aparente significa que se identifica una actuación posible o el dato que falta, sin inventar información. Se registran estas dimensiones por separado, junto con las cuatro preguntas de C-IA. Una revisión del equipo no demuestra utilidad para usuarios externos.
+| EV-07 | El equipo evaluará cada explicación generada de la muestra. | Validar las explicaciones. |
 
 Antes de la ejecución final se publicará un protocolo con estos datos:
 
@@ -240,12 +238,12 @@ Antes de la ejecución final se publicará un protocolo con estos datos:
 - Correspondencia entre aviso y defecto y tratamiento de avisos duplicados.
 - Responsables de las etiquetas y de la revisión de explicaciones; se indicará expresamente si no hubo revisión independiente.
 
-La sensibilidad y la proporción de avisos falsos se calcularán sobre la referencia fijada, con sus denominadores. Se informarán junto con la cobertura y las discrepancias, sin extrapolarlas a otros modelos. Las reglas o dependencias no evaluables se comunicarán como limitaciones y no se excluirán del conjunto fijado a posteriori para mejorar las medidas.
+La sensibilidad y los avisos falsos se calculan sobre la referencia fijada y se publican con sus denominadores, cobertura y discrepancias. Los casos no evaluables siguen en el conjunto; no se eliminan para mejorar las cifras.
 
-Si una comprobación obligatoria no coincide con la referencia o falla la reproducibilidad exigida en EV-06, la hipótesis técnica no queda respaldada para esa batería. EV-05 describe lo observado, sin umbrales de aprobación. Si falta información para una medida, se indicará. Las conclusiones se limitarán a los modelos y construcciones ensayados; la utilidad y el ahorro de tiempo humano quedarían pendientes de otro estudio.
+Si una comprobación obligatoria no coincide con la referencia o falla la reproducibilidad, la hipótesis no queda respaldada para esa batería. EV-05 describe lo observado, sin umbral de aprobación. Las conclusiones se limitan a los modelos probados; la utilidad y el ahorro de tiempo requerirían otro estudio.
 
 ## 9. Documentos de diseño y aceptación
 
-El analizador piloto ya se seleccionó con el alcance del [prototipo](bateria-aceptacion-datos.md). El diseño concretará las bibliotecas de interfaz y el servicio de IA. Antes de aceptar la implementación se entregarán la declaración de entrada de C-ENT, las fichas y tablas de C-REG, el esquema JSON de C-SAL, el manual con navegador de referencia y el protocolo de evaluación del apartado 8.
+El [prototipo](bateria-aceptacion-datos.md) seleccionó el piloto. Los contratos de entrada, reglas e informe, el manual y el protocolo de evaluación concretan el diseño y la aceptación.
 
-Estos documentos concretan la implementación y sus pruebas sin ampliar el alcance descrito aquí. Si una dependencia no permite cumplir una capacidad exigida, se resolverá su integración o se revisará explícitamente el alcance antes de declarar el requisito satisfecho.
+Si una dependencia impide cumplir un requisito, hay que resolverla o revisar explícitamente el alcance antes de declararlo satisfecho.

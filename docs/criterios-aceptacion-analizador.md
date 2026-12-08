@@ -1,16 +1,16 @@
 # Criterios de aceptación del analizador para las diez reglas
 
-**Propósito:** definir qué datos, diagnósticos y controles exige el subconjunto inicial de las diez reglas. Deriva del [catálogo y los contratos del producto](requisitos.md) y de las políticas declaradas para esa revisión. **No presupone ningún resultado del piloto ni de toolkit y puede aplicarse a cualquiera de los dos.** El perfil de lenguaje se declara en `config/lenguaje.json`.
+Este documento define los datos y pruebas necesarios para aceptar un analizador en el alcance de las diez reglas. Parte de los [requisitos](requisitos.md) y las políticas de revisión, y sirve para comparar candidatos sin dar por bueno a ninguno. La versión del lenguaje está en `config/lenguaje.json`.
 
-Las construcciones de la tabla delimitan el alcance de aceptación, no toda la conformidad SysML. Históricamente se eligió este subconjunto durante la planificación del prototipo; la validez de cada criterio depende de los requisitos y de la política, no de que una prueba anterior saliera bien.
+La tabla cubre solo las construcciones elegidas para el proyecto, no todo SysML.
 
 ## Condiciones comunes
 
-Para aceptar un analizador en el alcance propuesto, cada caso debe poder reproducirse con versiones y bibliotecas fijadas. Debe ser posible identificar cada declaración reconocida por revisión y archivo, obtener su tipo y nombre cuando existe, los extremos o referencias pertinentes y los diagnósticos de sintaxis/enlace. Se conservará línea y columna cuando el analizador las facilite; su ausencia se declara, no se inventa. Debe distinguirse un destino resuelto de un identificador emitido para una referencia sin resolver y de una biblioteca externa válida.
+Cada caso debe poder repetirse con versiones y bibliotecas fijadas. El analizador debe entregar las declaraciones reconocidas, su archivo, tipo y nombre cuando exista, las referencias y extremos necesarios y los diagnósticos de sintaxis y enlace. Se conserva la posición cuando esté disponible. Hay que distinguir un destino resuelto de un ID sin destino y de una referencia válida a la biblioteca.
 
-Se declaran los archivos y dependencias de cada revisión; la ausencia de un archivo declarado o una importación sin resolver impide inferir un incumplimiento que pueda depender de él. El analizador no tiene por qué clasificar por sí solo el origen de toda referencia no resuelta: el adaptador debe poder conservar la evidencia y asignar `no_evaluable` si falta contexto. La prueba con un error independiente debe mostrar los datos conservados; la evaluación parcial por regla solo se aceptará si se demuestra qué dependencias quedan afectadas.
+Cada revisión declara sus archivos y dependencias. Si falta uno que pueda afectar a la regla, no se puede afirmar un incumplimiento por ausencia. El adaptador debe conservar la evidencia de referencias no resueltas y usar `no_evaluable` cuando no pueda atribuir la causa. También debe demostrar qué datos siguen siendo fiables ante un error independiente.
 
-En la tabla, **+/−/?** significa: ejemplo conforme, defecto conocido y ámbito incompleto o dato ambiguo. Los resultados `cumple`, `incumple` y `no_evaluable` son responsabilidad del motor/adaptador; una relación ausente no es necesariamente una infracción de SysML. Para aceptar una regla se exigen sus tres resultados y evidencia, además de la extracción de datos. Los ejemplos citados son puntos de partida; si una variante aún no existe o no se ha probado, la casilla sigue pendiente.
+En la tabla, **+/−/?** indica un caso conforme, uno defectuoso y uno que no permite decidir. El motor debe producir `cumple`, `incumple` y `no_evaluable` con evidencia. Una relación ausente puede infringir una política del proyecto sin infringir SysML. Un caso no probado sigue pendiente.
 
 ## Subconjunto y criterios
 
@@ -29,4 +29,4 @@ En la tabla, **+/−/?** significa: ejemplo conforme, defecto conocido y ámbito
 
 ## Umbral para la decisión
 
-La elección del analizador requiere una matriz de evidencia que enlace cada dato de la tabla con un ejemplo y una salida observada de la **versión exacta** evaluada. Una categoría no probada o no accesible se marca pendiente; el éxito de un caso no valida toda la regla. Antes de adoptar una opción se comprobarán además instalación por otra persona, licencia y versión efectiva de SysML/KerML, rendimiento suficiente para el caso de estudio, referencias incompletas y límites de identidad entre revisiones. Si un criterio esencial no se demuestra, la decisión debe recoger la brecha y su alternativa, no darlo por cumplido.
+La decisión necesita una matriz que vincule cada dato con un ejemplo y la salida de la **versión exacta** probada. Un caso favorable no valida toda una regla. También hay que revisar instalación independiente, licencia, versión de SysML/KerML, tiempo de análisis, referencias incompletas e identidad entre revisiones. Toda carencia esencial debe quedar explícita en la decisión.

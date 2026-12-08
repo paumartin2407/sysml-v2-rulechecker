@@ -2,7 +2,7 @@
 
 > Registro histórico del prototipo de selección. Para el estado actual de las diez reglas, consulta la [aceptación de la implementación](aceptacion-implementacion.md).
 
-Este documento resume los ensayos realizados entre el 1 de noviembre y el 3 de diciembre de 2026. Los [criterios de aceptación](criterios-aceptacion-analizador.md) son el umbral de selección; la [batería de datos](bateria-aceptacion-datos.md) contrasta cada regla con ese umbral. Este resumen aporta contexto; los resultados y las carencias concretas están en la batería. Los modelos, scripts y resultados JSON siguen en `prototipo/`.
+Estos son los ensayos realizados entre el 1 de noviembre y el 3 de diciembre de 2026. La [batería de datos](bateria-aceptacion-datos.md) contrasta sus resultados con los [criterios de aceptación](criterios-aceptacion-analizador.md). Los modelos, scripts y JSON están en `prototipo/`.
 
 | Ensayo | Qué se probó | Observación principal | Evidencia |
 | --- | --- | --- | --- |
@@ -18,4 +18,4 @@ Este documento resume los ensayos realizados entre el 1 de noviembre y el 3 de d
 | **10 · Batería de las diez reglas** | Dron de cuatro archivos: 14 revisiones iniciales y cuatro controles dirigidos sobre destino de conexión, sintaxis, tipo de atributo y propietario. | Ambos analizadores entregaron datos útiles. El destino roto fue proxy en el piloto e ID huérfano en toolkit; el piloto conservó una conexión parcial ante sintaxis rota. Los casos exactos de `no_evaluable` de E04 y P01 siguen sin acreditar y constan como carencias. | `prototipo/hito-reglas/evidencia.json`, `evidencia-dirigida.json`, [cotejo de datos](bateria-aceptacion-datos.md) |
 | **11 · Instalación aislada y decisión** | Copia nueva de binarios, 94 bibliotecas y el mismo dron; comprobación de hashes, licencias acompañantes y tiempos de una ejecución. | El piloto analizó los cuatro archivos sin diagnósticos desde la copia. Windows bloqueó la copia ejecutable de toolkit; su binario original sí funcionó con el modelo y las bibliotecas copiadas. Se eligió el piloto para la integración inicial, con los límites descritos en la batería. | `prototipo/hito-reglas/instalacion-limpia.json`, [decisión del prototipo](bateria-aceptacion-datos.md) |
 
-**Conclusión de estos ensayos:** se eligió el piloto para integrar el subconjunto probado del perfil SysML 2.1 Beta 2/KerML 1.1 Beta 2. La [batería](bateria-aceptacion-datos.md) explica qué datos se acreditaron entonces y qué carencias motivaron el trabajo posterior. Las diez reglas están implementadas en la entrega actual con el alcance y las pruebas descritos en la [trazabilidad](trazabilidad-requisitos.md).
+**Conclusión:** se eligió el piloto para el subconjunto probado de SysML 2.1 Beta 2/KerML 1.1 Beta 2. La [batería](bateria-aceptacion-datos.md) detalla las carencias encontradas entonces. Las diez reglas ya están implementadas dentro del alcance indicado en la [trazabilidad](trazabilidad-requisitos.md).

@@ -1,6 +1,6 @@
 # Inventario de licencias del JAR del piloto
 
-**Objeto:** `jupyter-sysml-kernel-0.62.0-all.jar` de la distribución 2026-08. SHA-256: `b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350`. El paquete del piloto contiene `LICENSE` (EPL-2.0); [el proyecto de distribución](https://github.com/Systems-Modeling/SysML-v2-Release/tree/2026-08) identifica EPL-2.0 para el software y las bibliotecas. El JAR incluye además `META-INF/LICENSE.txt` (Apache-2.0) y `META-INF/NOTICE.txt` (aviso de Apache Commons Lang).
+Este inventario se refiere a `jupyter-sysml-kernel-0.62.0-all.jar` de la distribución 2026-08 (SHA-256 `b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350`). El paquete incluye `LICENSE` (EPL-2.0), como indica el [proyecto de distribución](https://github.com/Systems-Modeling/SysML-v2-Release/tree/2026-08). Dentro del JAR aparecen también una licencia Apache-2.0 y un aviso de Apache Commons Lang.
 
 El inventario [JSON](inventario-licencias-jar.json) se obtiene de los POM, `pom.properties`, licencias y avisos **incrustados**. Para reproducirlo:
 
@@ -25,4 +25,4 @@ powershell -NoProfile -File motor/inventariar-licencias.ps1 -Jar <ruta-al-jar> -
 
 Los proyectos originales publican licencias para [Gson](https://github.com/google/gson/blob/main/LICENSE) y [Swagger Core](https://github.com/swagger-api/swagger-core/tree/1.5), pero esa evidencia de proyecto no acredita por sí sola el contenido exacto del JAR empaquetado. El POM raíz declara `gson:2.12.1` y `commons-lang3:3.18.0`, mientras sus `pom.properties` incrustados indican `2.8.6` y `3.10`: **no se deben interpretar esas versiones incrustadas como un listado definitivo de las clases incluidas**.
 
-**Estado de distribución: pendiente.** El JAR agrupa miles de clases `org/eclipse`, `net/sourceforge`, `com/google`, `com/ibm`, `com/sun`, `org/apache` e `io/github` sin POM individual conservado. El inventario de 12 POM no es un SBOM completo. Antes de redistribuir este JAR hay que obtener el árbol de dependencias del artefacto exacto o un SBOM del proveedor, conciliar las versiones discordantes, identificar la licencia de cada componente realmente incorporado y adjuntar los textos y avisos exigidos. El uso local del analizador no depende de cerrar esa revisión de distribución.
+**Redistribución pendiente.** El JAR contiene muchas clases sin POM individual; estos 12 POM no forman un inventario completo. Antes de distribuirlo habría que identificar las dependencias y licencias del artefacto exacto, resolver las versiones contradictorias y adjuntar los textos y avisos exigidos. Esta revisión no impide usar el analizador localmente.

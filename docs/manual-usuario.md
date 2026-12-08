@@ -2,15 +2,15 @@
 
 ## Preparación
 
-La aplicación analiza el subconjunto declarado de SysML 2.1 Beta 2 y KerML 1.1 Beta 2 con el piloto **2026-08/0.62.0**. Requiere Node.js y JDK 21 con `java` y `javac` disponibles. En Windows, desde la raíz del repositorio, el arranque recomendado es:
+La aplicación analiza el subconjunto declarado de SysML 2.1 Beta 2 y KerML 1.1 Beta 2 con el piloto **2026-08/0.62.0**. Necesita Node.js y JDK 21 (`java` y `javac`). En Windows, desde la raíz del repositorio:
 
 ```powershell
 .\aplicacion\iniciar-local.ps1
 ```
 
-En el primer uso, el script descarga `jupyter-sysml-kernel-0.62.0.zip` desde la [versión oficial 2026-08 del piloto](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/tag/2026-08), comprueba su huella, lo extrae en la carpeta de datos locales del usuario, comprueba el JAR y la biblioteca, y pasa ambas rutas a la aplicación. En usos posteriores reutiliza la copia verificada. No instala Java ni Node.js. Puede ejecutar `-SoloPreparar` para descargar y comprobar sin abrir el servidor.
+En el primer uso, el lanzador descarga la [distribución oficial 2026-08](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/tag/2026-08), comprueba su integridad y prepara el JAR y las bibliotecas. Después reutiliza esa copia. No instala Java ni Node.js. Use `-SoloPreparar` para comprobar el paquete sin abrir el servidor.
 
-El JAR y la biblioteca son dependencias externas y no se incluyen en este repositorio. La huella SHA-256 esperada del archivo descargado es `5a015ed3f2b3d2dae14e9c3fb9602d9e1fef5f9ce33cf396c422329405cc3cb2`; la del JAR extraído es `b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350`. La biblioteca debe contener 94 archivos `.sysml`/`.kerml`; la huella conjunta esperada es `4a75a8dbf1d8f392cf3e030a6f561a21d78e3a8a3177422329fc06a0dd052a2f`, calculada sobre rutas relativas y huellas individuales ordenadas. Tanto el script como el motor rechazan una distribución que no coincida. El perfil de lenguaje se conserva en [`config/lenguaje.json`](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/config/lenguaje.json).
+El JAR y las bibliotecas no se incluyen en el repositorio. El lanzador y el motor comprueban las huellas SHA-256 y los 94 archivos `.sysml`/`.kerml` antes de usarlos. Las versiones y huellas esperadas están en [`config/lenguaje.json`](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/config/lenguaje.json).
 
 Si ya tiene el paquete oficial extraído, puede indicar su carpeta raíz sin copiarlo ni descargarlo otra vez:
 
@@ -18,9 +18,9 @@ Si ya tiene el paquete oficial extraído, puede indicar su carpeta raíz sin cop
 .\aplicacion\iniciar-local.ps1 -Paquete 'C:\ruta\paquete-extraido'
 ```
 
-El modo manual `node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>` sigue disponible. El [manual del motor](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/motor/README.md) describe la comprobación independiente de la distribución.
+También puede iniciar el servidor con `node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>`. El [manual del motor](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/motor/README.md) explica cómo comprobar el paquete por separado.
 
-Abra la URL que imprime el servidor (por defecto `http://127.0.0.1:8765`). La aplicación escucha solo en el equipo. Las ejecuciones se guardan en `~/.sysml-v2-rulechecker/ejecuciones`; `--datos <directorio>` cambia esa ubicación. La interfaz se comprobó automáticamente con Microsoft Edge en Windows.
+Abra la dirección que muestra el servidor (por defecto `http://127.0.0.1:8765`). La aplicación solo escucha en el equipo. Guarda las ejecuciones en `~/.sysml-v2-rulechecker/ejecuciones`; use `--datos <directorio>` para cambiarlo.
 
 ## Preparar y analizar una revisión
 
@@ -34,9 +34,9 @@ Un archivo ausente o un error de enlace puede dejar algunas comprobaciones `no_e
 
 ## Leer, comparar y exportar
 
-La página de una ejecución muestra resumen por regla, hallazgos, resultados favorables, diagnósticos, cobertura y fallos. Los filtros de hallazgos combinan alternativas dentro de cada campo y condiciones entre campos. «Abrir fuente» muestra el archivo y la línea guardados con la revisión; el informe no se reinterpreta con archivos que hayan cambiado después.
+Cada ejecución muestra un resumen por regla, hallazgos, diagnósticos, cobertura y fallos. Puede combinar filtros por regla, severidad, categoría y elemento. «Abrir fuente» muestra el archivo y la línea guardados en esa ejecución, aunque el modelo haya cambiado después.
 
-«Comparar ejecuciones» contrasta dos informes guardados. `persistente`, `resuelto`, `nuevo` e `indeterminada` indican el grado de correspondencia; una ausencia con cobertura incompleta no se declara resuelta. Los enlaces «Descargar informe JSON» y «Abrir informe HTML» usan el mismo informe guardado. El HTML conserva los estados y motivos; JSON contiene el detalle íntegro.
+«Comparar ejecuciones» muestra qué hallazgos persisten, se resuelven, son nuevos o tienen correspondencia indeterminada. Una cobertura incompleta impide dar por resuelto un hallazgo. Puede descargar el informe en JSON o abrirlo en HTML; ambos reflejan la ejecución guardada.
 
 ## Ayuda de IA
 
@@ -58,4 +58,4 @@ node aplicacion/comprobar-integracion.mjs <ruta-al-jar> <ruta-a-sysml.library>
 node aplicacion/comprobar-navegador.mjs <ruta-al-jar> <ruta-a-sysml.library>
 ```
 
-La prueba de navegador usa Edge sin ventana visible y un servicio de IA simulado. No necesita una clave real. Con Ollama y el modelo local ya activos, `$env:SYSML_PRUEBA_IA_REAL='1'` antes del mismo comando sustituye la respuesta simulada por una respuesta real y comprueba que el informe guardado siga idéntico. Los modelos y límites de cada regla están en el [catálogo](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/contratos/catalogo-reglas.md); la evaluación reservada y sus etiquetas se documentan en [`evaluacion/`](https://github.com/paumartin2407/sysml-v2-rulechecker/tree/main/evaluacion/).
+La prueba de navegador usa Edge y simula el servicio de IA. Para probar un servicio local ya iniciado, defina `$env:SYSML_PRUEBA_IA_REAL='1'` antes de ejecutarla. Las reglas están descritas en el [catálogo](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/contratos/catalogo-reglas.md) y el corpus de aceptación en [`evaluacion/`](https://github.com/paumartin2407/sysml-v2-rulechecker/tree/main/evaluacion/).

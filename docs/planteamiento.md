@@ -26,25 +26,19 @@
 
 ## Resumen
 
-Revisar a mano un modelo SysML v2 puede llevar tiempo y dejar problemas sin detectar.  
-Queremos crear una herramienta que compruebe reglas concretas de estructura y trazabilidad.  
-Cada aviso mostrará qué se ha encontrado y en qué parte del modelo.  
-La IA ayudará a explicar los avisos, pero no decidirá si una regla se cumple.  
-Empezaremos por las partes de SysML v2 que podamos leer con fiabilidad.  
-Compararemos los resultados con una referencia preparada antes de la ejecución final.
-Mediremos aciertos, errores, cobertura y reproducibilidad en esos modelos.
+Queremos facilitar la revisión de modelos SysML v2 con reglas de estructura y trazabilidad. La herramienta mostrará los problemas y su ubicación; la IA ayudará a explicarlos, sin decidir el resultado de las reglas. Evaluaremos el subconjunto que podamos leer con fiabilidad frente a casos etiquetados, incluyendo aciertos, errores, cobertura y reproducibilidad.
 
 ## Introducción
 
-Nuestro trabajo se sitúa en el área de la ingeniería de sistemas basada en modelos. Al revisar modelos SysML v2 pueden pasar desapercibidas referencias incorrectas o relaciones ausentes. Abordamos la falta de una comprobación conjunta y automática de las reglas elegidas para este proyecto, con resultados fáciles de localizar. El objetivo es crear una herramienta que haga esas comprobaciones y ayude a revisar sus resultados. La hipótesis es que, dentro de un subconjunto declarado del lenguaje, podrá clasificar correctamente casos conocidos, mostrar evidencia comprobable y declarar incertidumbre cuando falten datos necesarios.
+En una revisión de SysML v2 pueden pasar desapercibidas referencias incorrectas o relaciones ausentes. Proponemos comprobar automáticamente las reglas elegidas para el proyecto y mostrar dónde aparece cada problema. En el subconjunto declarado, esperamos clasificar casos conocidos, aportar evidencia y reconocer cuándo faltan datos para decidir.
 
-Detectar y entender problemas durante la revisión puede ayudar a corregirlos antes de que se propaguen. Sin esta herramienta habrá que seguir aplicando las comprobaciones por otros medios. El beneficio que sí evaluaremos será obtener resultados localizables, repetibles y fieles a las reglas; no mediremos el ahorro de tiempo humano. Compararemos trabajos existentes sobre validación de modelos e IA. La solución aplicará reglas para detectar problemas y usará IA para explicarlos a partir de la evidencia encontrada. La evaluación contrastará los resultados con una referencia etiquetada y publicará también sus errores y límites de cobertura.
+Evaluaremos si los resultados son localizables, repetibles y fieles a las reglas, sin medir ahorro de tiempo humano. Compararemos trabajos previos, usaremos IA para explicar la evidencia y publicaremos también los errores y límites de cobertura.
 
 ## Hipótesis
 
 **Si** aplicamos las reglas al subconjunto declarado de modelos SysML v2, **entonces** la herramienta asignará el estado esperado a las comprobaciones del conjunto de evaluación previamente etiquetado, mostrará evidencia rastreable para cada decisión y usará `no_evaluable` cuando una dependencia o referencia necesaria impida decidir.
 
-La hipótesis se considerará respaldada **solo en el conjunto ensayado** si todas las comprobaciones obligatorias predefinidas coinciden con la referencia y las ejecuciones repetidas conservan los mismos estados y evidencias. Se incluirán casos reservados antes de la ejecución final, además de los usados durante el desarrollo. Cualquier discrepancia se informará y evitará declarar cumplido ese criterio. No se inferirá rapidez de revisión, utilidad para usuarios ni precisión general en modelos no probados.
+La hipótesis se respaldará **solo para el conjunto probado** si todas las comprobaciones obligatorias coinciden con la referencia y las repeticiones conservan estados y evidencias. Habrá casos reservados, además de los usados en desarrollo. Se publicará cualquier discrepancia. Estos resultados no demostrarán rapidez, utilidad para usuarios ni precisión en otros modelos.
 
 ## Objetivos
 
@@ -91,9 +85,9 @@ La tabla resume qué aporta cada trabajo y qué queda por explorar en nuestra pr
 
 ## Propuesta técnica
 
-Trabajaremos con componentes, atributos, requisitos y las relaciones de satisfacción, verificación y conexión admitidas por las reglas. El [prototipo de selección](bateria-aceptacion-datos.md) ya eligió la implementación piloto de SysML v2 para leer esos modelos, con límites explícitos de cobertura. La implementación deberá conservar elementos, relaciones, diagnósticos y dependencias sin presentar como incumplimiento lo que no pueda evaluarse.
+Trabajaremos con componentes, atributos, requisitos y las relaciones admitidas de satisfacción, verificación y conexión. El [prototipo](bateria-aceptacion-datos.md) eligió el piloto SysML v2 para leerlos. La herramienta deberá conservar elementos, relaciones, diagnósticos y dependencias, sin declarar incumplimientos cuando falten datos.
 
-Cada aviso mostrará la regla aplicada, el elemento afectado, dónde está y qué evidencia lo respalda. Una relación de verificación ausente se señalará como posible problema de trazabilidad según las reglas acordadas; no significa necesariamente que el modelo incumpla SysML v2. La IA explicará los avisos a partir de estos datos y podrá sugerir qué revisar.
+Cada aviso mostrará la regla, el elemento, su ubicación y la evidencia. La ausencia de una relación de verificación puede incumplir nuestra política de trazabilidad sin infringir SysML v2. La IA podrá explicar el aviso y sugerir qué revisar.
 
 ## Validación de la propuesta
 
@@ -109,7 +103,7 @@ Cada aviso mostrará la regla aplicada, el elemento afectado, dónde está y qu�
 | Reproducibilidad | Con la misma revisión y configuración, los estados y evidencias deterministas deberán coincidir en ejecuciones repetidas. |
 | Tiempo de ejecución | Podrá medirse como característica técnica del programa, indicando equipo, modelo y número de repeticiones; no se comparará con tiempos de revisión humana. |
 
-Publicaremos el tamaño y composición del conjunto, los resultados por regla, las limitaciones y cualquier cambio posterior al protocolo. Las explicaciones de IA se revisarán aparte por fidelidad a la evidencia, claridad y utilidad aparente; una revisión del equipo no demostrará utilidad para usuarios externos.
+Publicaremos el tamaño del conjunto, los resultados por regla, las limitaciones y cualquier cambio posterior al protocolo. Las explicaciones de IA se revisarán por separado; su aceptación en esta muestra no demostrará utilidad para otros usuarios.
 
 ## Estándares implicados
 

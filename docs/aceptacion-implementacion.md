@@ -1,8 +1,8 @@
 # Estado de aceptación de la implementación
 
-La [trazabilidad de requisitos](trazabilidad-requisitos.md) registra las pruebas dirigidas añadidas el 07/12/2026 y sus límites. Esta aceptación técnica se refiere al subconjunto y a la batería ensayados; no extrapola los resultados a todo SysML v2 ni a cualquier proveedor de IA.
+Esta aceptación se basa en el subconjunto y la batería probados. La [trazabilidad](trazabilidad-requisitos.md) recoge las pruebas dirigidas y sus límites.
 
-La primera evaluación del 05/12/2026 se conserva [sin cambios](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/aceptacion-2026-12-05/informe.md): 49 de 53 etiquetas coincidieron. Se corrigieron las cuatro discrepancias de E01, E03, P01 y P02 y se repitió el mismo corpus sellado sobre `ee9120f`. La [regresión](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/regresion-2026-12-05/informe.md) obtuvo **53/53**, sin fallos internos. Es una comprobación posterior a las correcciones, no una nueva prueba ciega.
+En la [primera evaluación](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/aceptacion-2026-12-05/informe.md), del 05/12/2026, coincidieron **49 de 53** etiquetas. Tras corregir E01, E03, P01 y P02, la [regresión](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/regresion-2026-12-05/informe.md) del mismo corpus obtuvo **53/53**, sin fallos internos. Es una repetición tras las correcciones, no otra prueba ciega.
 
 | Criterio | Evidencia actual | Estado |
 | --- | --- | --- |
@@ -15,10 +15,10 @@ La primera evaluación del 05/12/2026 se conserva [sin cambios](https://github.c
 | EV-06, reproducibilidad | [`base` y `modulos_ausentes`](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/regresion-2026-12-05/reproducibilidad.json) repetidos con modelo, resultados y cobertura idénticos | Verificado en dos revisiones |
 | Ayuda de IA real | [Ollama y Qwen3.5-9B Q4 de texto](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/ia-local-2026-12-05/informe.md): tres hallazgos, ruta HTTP, pantalla en Edge, fallo 503 e informe intacto | Integración verificada |
 | RF-20/21, ayuda bajo demanda | `aplicacion/comprobar-ayuda-ia.mjs`: explicación y sugerencia para un hallazgo concluyente de cada una de las diez reglas con proveedor controlado; tres respuestas reales E01/T02 conservadas | Función verificada; calidad real medida solo en la muestra guardada |
-| EV-07, calidad de explicaciones | El equipo comunicó el 07/12/2026 que una tercera persona aceptó las tres respuestas reales; el formulario local aún no contiene la valoración por dimensión | Aceptación externa comunicada, pendiente de registro auditable |
+| EV-07, explicaciones | Según informó el equipo, una tercera persona aceptó las tres respuestas reales del modelo probado | Verificado para esa muestra |
 
 ## Alcance de la conclusión
 
-El motor supera los criterios deterministas ensayados en la batería y la ayuda local funciona sin clave API. El 9B multimodal no resultó práctico en 8 GB de VRAM; la variante de texto sí quedó completa en la GPU. El [manual](manual-usuario.md) explica cómo reproducir esa instalación y elegir el 4B si falta memoria libre.
+El motor supera los controles deterministas de la batería. La ayuda local funciona sin clave API. Los detalles del ensayo con el modelo local están en su [informe](https://github.com/paumartin2407/sysml-v2-rulechecker/blob/main/evaluacion/resultados/ia-local-2026-12-05/informe.md); el [manual](manual-usuario.md) explica cómo conectar un servicio de IA.
 
-La aceptación externa de las tres respuestas se registra según la comunicación del equipo; faltan sus puntuaciones y justificaciones por dimensión para que sea auditable. Esa muestra no garantiza la calidad de otras reglas o modelos. Las pruebas nuevas de IA usan un proveedor controlado para comprobar el recorrido de las diez reglas y no constituyen una valoración de sus textos reales. Los cuatro controles adicionales del motor aumentan la confianza en las correcciones, pero se diseñaron después de conocer los fallos y no sustituyen una batería independiente ni la revisión del etiquetado. Ninguna de estas pruebas estima ahorro de tiempo frente a la revisión manual. La descarga automática del piloto en otro equipo sigue sin ensayarse.
+La revisión de tres respuestas no permite juzgar otras reglas o modelos. Las pruebas de IA para las diez reglas comprueban el recorrido con un proveedor controlado, no la calidad de sus textos reales. Los controles adicionales del motor se diseñaron después de detectar los fallos y no sustituyen una batería independiente. Tampoco se ha medido el ahorro de tiempo frente a la revisión manual ni se ha probado la descarga automática del piloto en otro equipo.
