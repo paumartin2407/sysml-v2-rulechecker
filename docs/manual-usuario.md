@@ -40,23 +40,13 @@ La página de una ejecución muestra resumen por regla, hallazgos, resultados fa
 
 ## Ayuda de IA
 
-La ayuda es opcional. Puede usar un servicio OpenAI o un Ollama local. Para OpenAI, configure `OPENAI_API_KEY` en el entorno **del proceso servidor** antes de iniciarlo. Puede elegir el modelo con `SYSML_IA_MODELO`; el predeterminado es `gpt-6-luna`. La clave no se introduce en el navegador ni se guarda en una ejecución.
+La ayuda de IA es opcional. Para usar la API de OpenAI, configure `OPENAI_API_KEY` en el entorno del servidor antes de iniciarlo. Puede elegir el modelo con `SYSML_IA_MODELO`. La clave no se introduce en el navegador ni se guarda con las ejecuciones.
 
-Para trabajar sin clave API, instale [Ollama para Windows](https://github.com/ollama/ollama/blob/main/docs/windows.mdx), inicie `ollama serve` si no está activo y prepare el modelo local desde la raíz del repositorio:
+Si no dispone de una clave API, despliegue un servicio de inferencia local compatible con la API `/api/chat` de Ollama y cargue el modelo que considere adecuado. Configure `SYSML_IA_PROVEEDOR=ollama` y `SYSML_IA_MODELO` en el entorno del servidor. Por defecto, la aplicación se conecta a `http://127.0.0.1:11434/api/chat`; para otro puerto local, defina `SYSML_IA_ENDPOINT`. El servicio debe escuchar en `localhost` o `127.0.0.1`.
 
-```powershell
-.\aplicacion\preparar-qwen-local.ps1
-$env:SYSML_IA_PROVEEDOR='ollama'
-node aplicacion/servidor.mjs --jar <ruta-al-jar> --biblioteca <ruta-a-sysml.library>
-```
+Cada hallazgo ofrece «Explicar con IA» y «Sugerir revisión con IA». La aplicación envía al servicio la regla, la evidencia, la cobertura y el contexto relacionado de la revisión guardada. La respuesta separa hechos contrastados, hipótesis, propuestas e información insuficiente; solo presenta como hechos las referencias a elementos que puede verificar. Revise las sugerencias antes de aplicarlas.
 
-El script descarga `qwen3.5:9b-q4_K_M` y crea `qwen3.5:9b-text-q4` desde su GGUF de texto, sin el proyector de imagen; no duplica los pesos. Este último es el modelo predeterminado del modo local. Ollama debe escuchar en `127.0.0.1:11434`; el servidor usa `http://127.0.0.1:11434/api/chat` de forma predeterminada. Se puede cambiar con `SYSML_IA_ENDPOINT`, siempre que siga siendo `/api/chat` en `localhost` o `127.0.0.1`. No necesita `OPENAI_API_KEY` en este modo.
-
-En el equipo de prueba con 8 GB de VRAM, el paquete multimodal `qwen3.5:9b-q4_K_M` cargó parte del modelo en RAM y agotó el tiempo de espera. Su variante de texto quedó completa en VRAM. Si otro equipo no dispone de memoria libre suficiente, use `ollama pull qwen3.5:4b-q4_K_M` y configure `$env:SYSML_IA_MODELO='qwen3.5:4b-q4_K_M'` antes de iniciar la aplicación. Una primera respuesta del 4B fue imprecisa; el ensayo no separa el efecto del tamaño del modelo de los ajustes posteriores de las instrucciones. Revise cada sugerencia.
-
-Cada hallazgo ofrece «Explicar con IA» y «Sugerir revisión con IA». Al pulsar uno, la aplicación envía al proveedor configurado el hallazgo, la regla, evidencia, cobertura, configuración y los objetos relacionados del modelo adaptado. No envía la revisión completa. La respuesta separa los hechos extraídos del informe de hipótesis, propuestas, decisiones pendientes e información insuficiente. Una referencia se marca contrastada solo si su ID o nombre cualificado identifica exactamente un elemento del modelo guardado; los nombres parecidos y elementos nuevos no se presentan como hechos existentes.
-
-La ayuda generada **no modifica los veredictos**. Si falta la clave en modo OpenAI, falla el servicio o la respuesta es inválida, aparece un aviso junto al hallazgo y el informe sigue accesible. Las sugerencias requieren revisión humana antes de editar el modelo; un vínculo modelado no demuestra que se haya ejecutado una prueba física.
+La ayuda de IA **no modifica los veredictos**. Si falta la clave, falla el servicio o la respuesta es inválida, el informe permanece accesible.
 
 ## Reproducir comprobaciones
 
