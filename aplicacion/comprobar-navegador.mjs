@@ -205,14 +205,14 @@ try{
       input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));};
     const equal=expected=>rows.every(row=>row.hidden===!expected.includes(row));
     const singles=[];
-    for(const key of ['severidad','categoria','regla','elemento']){
+    for(const key of ['categoria','regla','elemento']){
       clear();const value=rows[0].dataset[key];pick(key,value);
       singles.push(equal(rows.filter(row=>row.dataset[key]===value)));
     }
     clear();
-    const rule=rows[0].dataset.regla,severity=rows[0].dataset.severidad;
-    pick('regla',rule);pick('severidad',severity);
-    const expected=rows.filter(row=>row.dataset.regla===rule&&row.dataset.severidad===severity);
+    const rule=rows[0].dataset.regla,category=rows[0].dataset.categoria;
+    pick('regla',rule);pick('categoria',category);
+    const expected=rows.filter(row=>row.dataset.regla===rule&&row.dataset.categoria===category);
     const actual=rows.filter(row=>!row.hidden);
     const count=document.querySelector('#conteo-hallazgos').textContent;
     const combined=equal(expected);
@@ -229,12 +229,19 @@ try{
     await fetch(`${server.url}/ejecuciones/${completeId}/informe.json`).then(r=>r.json()):null;
   await cdp.evaluate(`document.querySelector('#visor-fuente').close();
     document.querySelector('.ayuda-ia button[data-ayuda="explicacion"]').click()`);
-  assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('Ayuda recibida')`)));
-  const helpText=await cdp.evaluate(`document.querySelector('.ayuda-ia .respuesta-ayuda')?.innerText`);
-  const expectedLabels=realLocalAi?['Hechos contrastados','Hipótesis','propuesta']:
-    ['Hechos contrastados','Hipótesis','propuesta','Información insuficiente','Referencia no contrastada'];
+  assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.fila-ayuda:not([hidden]) .estado-ayuda')
+    ?.textContent.startsWith('Contenido generado')`)));
+  const helpLayout=await cdp.evaluate(`({
+    columnSpan:document.querySelector('.fila-ayuda td')?.colSpan,
+    followsFinding:document.querySelector('tr[data-hallazgo]')?.nextElementSibling?.classList.contains('fila-ayuda')
+  })`);
+  assert.deepEqual(helpLayout,{columnSpan:5,followsFinding:true});
+  const helpText=await cdp.evaluate(`document.querySelector('.fila-ayuda:not([hidden])')?.innerText`);
+  const expectedLabels=realLocalAi?['Hechos contrastados usados como base','Hipótesis','Qué hacer ahora']:
+    ['Hechos contrastados usados como base','Hipótesis','Propuesta','Información insuficiente','Referencia no contrastada'];
   for(const label of expectedLabels)
     assert.ok(helpText.includes(label),`Falta ${label} en la ayuda`);
+  assert.ok(!helpText.includes('"elementos_ids"'),'La ayuda repite la evidencia técnica del hallazgo');
   if(realLocalAi){
     const report=await fetch(`${server.url}/ejecuciones/${completeId}/informe.json`).then(r=>r.json());
     assert.deepEqual(report,reportBeforeAi,'La ayuda local cambió el informe guardado');
@@ -243,8 +250,9 @@ try{
     assert.equal(mockAi.state.request.store,false);
     assert.ok(JSON.parse(mockAi.state.request.input[0].content[0].text).hallazgo.id);
     mockAi.state.fail=true;
-    await cdp.evaluate(`document.querySelector('.ayuda-ia button[data-ayuda="sugerencia"]').click()`);
-    assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelector('.ayuda-ia .estado-ayuda')?.textContent.startsWith('No se pudo obtener ayuda')`)));
+    await cdp.evaluate(`document.querySelectorAll('.ayuda-ia button[data-ayuda="explicacion"]')[1].click()`);
+    assert.ok(await waitFor(()=>cdp.evaluate(`document.querySelectorAll('.fila-ayuda .estado-ayuda')[1]
+      ?.textContent.startsWith('No se pudo obtener ayuda')`)));
   }
   assert.match(await cdp.evaluate('document.body.innerText'),/Resultados/u);
   if(!realLocalAi) console.log('Navegador: ayuda separada por categorías; fallo del servicio sin alterar resultados');
@@ -253,18 +261,25 @@ try{
   await cdp.navigate(server.url);
   const partial=fixture('tipos_ausentes');
   const partialId=await upload(cdp,partial.files,profile,partial.missing,partial.dependencies);
+  await cdp.evaluate(`(()=>{
+    const details=[...document.querySelectorAll('details.seccion-desplegable')]
+      .find(item=>item.querySelector(':scope > summary')?.textContent.startsWith('Diagnósticos de entrada'));
+    details.querySelector('summary').click();
+  })()`);
   const partialText=await cdp.evaluate('document.body.innerText');
   assert.match(partialText,/no_evaluable/u);
   assert.match(partialText,/ARCHIVO_AUSENTE/u);
   assert.ok(await cdp.evaluate(`(()=>{
-    const row=[...document.querySelectorAll('h2')].find(h=>h.textContent==='Diagnósticos de entrada')
-      ?.closest('section')?.querySelector('tbody tr');
+    const row=[...document.querySelectorAll('details.seccion-desplegable')]
+      .find(item=>item.querySelector(':scope > summary')?.textContent.startsWith('Diagnósticos de entrada'))
+      ?.querySelector('tbody tr');
     return row?.innerText.includes('ARCHIVO_AUSENTE')&&row.innerText.includes('Posición no disponible')
       &&!row.querySelector('a.fuente');
   })()`),'RF-02: el diagnóstico sin posición debe mostrarlo explícitamente');
   const oldRun=await waitFor(()=>cdp.evaluate(`Boolean(document.querySelector('#comparacion-anterior option[value="${completeId}"]'))`));
   assert.equal(oldRun,true);
-  await cdp.evaluate(`document.querySelector('#comparacion-anterior').value=${JSON.stringify(completeId)};
+  await cdp.evaluate(`document.querySelector('#comparacion > summary').click();
+    document.querySelector('#comparacion-anterior').value=${JSON.stringify(completeId)};
     document.querySelector('#comparar-ejecuciones').click()`);
   const comparison=await waitFor(async()=>{
     const text=await cdp.evaluate('document.querySelector("#estado-comparacion")?.textContent');

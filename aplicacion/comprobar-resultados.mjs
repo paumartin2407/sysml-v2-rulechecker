@@ -26,8 +26,9 @@ assert.match(complete.html,/Precondiciones/u);
 assert.match(complete.html,/Hallazgos/u);
 assert.match(complete.html,/incumple/u);
 assert.match(complete.html,/no_aplicable/u);
-for(const key of ['severidad','categoria','regla','elemento'])
+for(const key of ['categoria','regla','elemento'])
   assert.match(complete.html,new RegExp(`data-filtro="${key}"`,'u'));
+assert.doesNotMatch(complete.html,/data-filtro="severidad"/u);
 assert.match(complete.html,/data-hallazgo="hallazgo:res:T02:pendiente"/u);
 assert.match(complete.html,/Ver contexto del elemento/u);
 assert.match(complete.html,/Identidad:<\/strong> e:pendiente/u);
@@ -41,7 +42,7 @@ relationReport.hallazgos[0].contexto_id='c:autonomia';
 const relationHtml=renderResultado(id,{estado:'informe',ejecucion_estado:'finalizada',error:null},
   read(join(root,'contratos','ejemplos','atribucion-completa','modelo-adaptado.json')),relationReport);
 assert.match(relationHtml,/Relaciones interpretadas:<\/strong><\/p><ul><li>verificacion/u);
-console.log('Informe completo: estados, resumen por regla, hallazgo y cuatro filtros');
+console.log('Informe completo: estados, resumen por regla, hallazgo y tres filtros');
 
 const partial=render('atribucion-parcial','informe-parcial.json');
 assert.match(partial.html,/no_evaluable/u);
@@ -79,11 +80,11 @@ assert.match(positioned,/data-linea="\d+"/u);
 assert.match(positioned,/Abrir fuente · Línea/u);
 console.log('Fuente: ruta relativa y posición disponibles para navegación');
 
-assert.equal(coincideHallazgo({severidad:'error',categoria:'estructura',regla:'E01',elemento:'c:a'},{}),true);
-assert.equal(coincideHallazgo({severidad:'advertencia',categoria:'trazabilidad',regla:'T02',elemento:'c:b'},
-  {severidad:['error','advertencia'],categoria:['trazabilidad'],regla:['T01','T02'],elemento:['c:b']}),true);
-assert.equal(coincideHallazgo({severidad:'advertencia',categoria:'estructura',regla:'T02',elemento:'c:b'},
-  {severidad:['error','advertencia'],categoria:['trazabilidad'],regla:['T02']}),false);
+assert.equal(coincideHallazgo({categoria:'estructura',regla:'E01',elemento:'c:a'},{}),true);
+assert.equal(coincideHallazgo({categoria:'trazabilidad',regla:'T02',elemento:'c:b'},
+  {categoria:['trazabilidad'],regla:['T01','T02'],elemento:['c:b']}),true);
+assert.equal(coincideHallazgo({categoria:'estructura',regla:'T02',elemento:'c:b'},
+  {categoria:['trazabilidad'],regla:['T02']}),false);
 assert.equal(revisionVisibleDifiere('sha256:uno','sha256:dos'),true);
 assert.equal(revisionVisibleDifiere('sha256:uno','sha256:uno'),false);
 assert.equal(revisionVisibleDifiere(null,'sha256:uno'),false);
