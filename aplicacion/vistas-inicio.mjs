@@ -6,7 +6,7 @@ export function renderInicio(profile,language,history=[]){
   <form id="analisis">
     <label for="archivos">Archivos .sysml</label><input id="archivos" type="file" accept=".sysml" multiple>
     <label for="carpeta">O seleccionar una carpeta</label><input id="carpeta" type="file" webkitdirectory multiple>
-    <label for="ausentes">Archivos esperados ausentes, uno por línea</label><textarea id="ausentes" rows="3" placeholder="tipos.sysml"></textarea>
+    <label for="ausentes">Archivos esperados ausentes, uno por línea</label><textarea id="ausentes" rows="3"></textarea>
     <label for="dependencias">Dependencias declaradas (JSON)</label><textarea id="dependencias" spellcheck="false">[]</textarea>
     <label for="perfil">Perfil de reglas (JSON)</label><textarea id="perfil" spellcheck="false">${json(profile)}</textarea>
     <p><button id="guardar-perfil" type="button">Guardar perfil</button> <span id="perfil-estado" role="status" class="muted"></span></p>

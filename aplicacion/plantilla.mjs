@@ -4,7 +4,7 @@ export const escape=value=>String(value??'').replace(/[&<>"']/gu,char=>({
 
 const style=`
   :root{font-family:system-ui,sans-serif;color:#142332;background:#f4f7f8}
-  body{max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.5}
+  body{max-width:1440px;margin:2rem auto;padding:0 1.2rem;line-height:1.5}
   h1,h2{line-height:1.2} a{color:#145c85} .card{background:white;border:1px solid #d5e0e5;border-radius:10px;padding:1.2rem;margin:1rem 0}
   label{display:block;font-weight:600;margin:.9rem 0 .3rem} input,textarea,button{font:inherit}
   input[type=file],textarea{box-sizing:border-box;width:100%;padding:.55rem;border:1px solid #9aadb8;border-radius:5px;background:white}
