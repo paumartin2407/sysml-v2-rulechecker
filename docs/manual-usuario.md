@@ -34,7 +34,7 @@ Un archivo ausente o un error de enlace puede dejar algunas comprobaciones `no_e
 
 ## Leer, comparar y exportar
 
-Cada ejecución muestra un resumen por regla, hallazgos, diagnósticos, cobertura y fallos. Puede combinar filtros por regla, severidad, categoría y elemento. «Abrir fuente» muestra el archivo y la línea guardados en esa ejecución, aunque el modelo haya cambiado después.
+Cada ejecución muestra un resumen por regla, hallazgos, diagnósticos, cobertura y fallos. Puede combinar filtros de hallazgos por categoría, regla y elemento. «Abrir fuente» muestra el archivo y la línea guardados en esa ejecución, aunque el modelo haya cambiado después.
 
 «Comparar ejecuciones» muestra qué hallazgos persisten, se resuelven, son nuevos o tienen correspondencia indeterminada. Una cobertura incompleta impide dar por resuelto un hallazgo. Puede descargar el informe en JSON o abrirlo en HTML; ambos reflejan la ejecución guardada.
 
@@ -44,7 +44,7 @@ La ayuda de IA es opcional. Para usar la API de OpenAI, configure `OPENAI_API_KE
 
 Si no dispone de una clave API, despliegue un servicio de inferencia local compatible con la API `/api/chat` de Ollama y cargue el modelo que considere adecuado. Configure `SYSML_IA_PROVEEDOR=ollama` y `SYSML_IA_MODELO` en el entorno del servidor. Por defecto, la aplicación se conecta a `http://127.0.0.1:11434/api/chat`; para otro puerto local, defina `SYSML_IA_ENDPOINT`. El servicio debe escuchar en `localhost` o `127.0.0.1`.
 
-Cada hallazgo ofrece «Explicar con IA» y «Sugerir revisión con IA». La aplicación envía al servicio la regla, la evidencia, la cobertura y el contexto relacionado de la revisión guardada. La respuesta separa hechos contrastados, hipótesis, propuestas e información insuficiente; solo presenta como hechos las referencias a elementos que puede verificar. Revise las sugerencias antes de aplicarlas.
+Cada hallazgo ofrece «Ayuda con IA» bajo demanda. La aplicación envía al servicio la regla, la evidencia, la cobertura y el contexto relacionado de la revisión guardada. La ayuda aparece debajo del hallazgo y separa los hechos contrastados del informe de las hipótesis, propuestas e información insuficiente generadas. Solo presenta como contrastadas las referencias a elementos que puede verificar. Revise las sugerencias antes de aplicarlas.
 
 La ayuda de IA **no modifica los veredictos**. Si falta la clave, falla el servicio o la respuesta es inválida, el informe permanece accesible.
 

@@ -91,7 +91,7 @@ Los contratos del apartado 5 precisan los datos y condiciones de cada requisito.
 | ID | Requisito | Descripción | Módulo | Criterio de verificación |
 |---|---|---|---|---|
 | RF-16 | La aplicación deberá mostrar cada hallazgo con los campos definidos en C-RES. | La evidencia registrada debe respaldar la afirmación del mensaje. | Resultados | Revisar un incumplimiento y una limitación de cobertura; comprobar campos, procedencia y evidencia. |
-| RF-17 | La aplicación deberá mostrar los hallazgos que satisfagan los filtros seleccionados por el usuario. | Se filtra por severidad, categoría, regla y elemento, con la combinación definida en C-RES. | Resultados | Probar cada filtro y dos filtros combinados sobre un conjunto con resultados esperados. |
+| RF-17 | La aplicación deberá mostrar los hallazgos que satisfagan los filtros seleccionados por el usuario. | Se filtra por categoría, regla y elemento, con la combinación definida en C-RES. | Resultados | Probar cada filtro y dos filtros combinados sobre un conjunto con resultados esperados. |
 | RF-18 | La aplicación deberá mostrar el contexto del elemento seleccionado desde un hallazgo. | C-RES define los datos de contexto y la condición para señalar la fuente. | Resultados | Seleccionar un elemento con posición y otro sin ella; comprobar identidad, tipo y relaciones representadas. |
 | RF-19 | La aplicación deberá presentar el resumen de ejecución definido en C-RES cuando el análisis finalice o se interrumpa por un fallo. | El resumen distingue estados, reglas no seleccionadas, fallos y cobertura. | Resultados | Analizar un caso con todas esas situaciones y comprobar los recuentos y el estado final de la ejecución. |
 
@@ -159,7 +159,7 @@ El resumen cuenta comprobaciones por estado y fallos por separado; identifica la
 
 El contexto enviado a la IA contiene hallazgo, regla, evidencia y fragmento o representación del modelo que interviene en la explicación. La respuesta conserva la revisión de origen.
 
-La explicación responde a cuatro preguntas: qué se detectó, qué evidencia lo respalda, por qué puede importar y qué información o actuación permitiría abordarlo.
+La ayuda cubre cuatro preguntas: qué se detectó, qué evidencia lo respalda, por qué puede importar y qué información o actuación permitiría abordarlo. Las dos primeras se responden con el informe guardado; la IA aporta las otras dos como contenido generado.
 
 Las categorías de presentación son hecho contrastado, hipótesis, elemento nuevo propuesto, decisión pendiente del usuario e información insuficiente. La respuesta se identifica como contenido generado. Una referencia que la aplicación no pueda asociar a un elemento se marca como no contrastada; no se presenta como hecho verificado. El mismo nombre en dos ámbitos no basta para identificar un elemento.
 
