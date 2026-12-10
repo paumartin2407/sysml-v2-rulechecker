@@ -100,6 +100,8 @@ for(const rule of rules){
       const sent=JSON.parse(request.body);
       const context=JSON.parse(sent.input[0].content[0].text);
       assert.equal(context.regla.id,rule);
+      assert.ok(sent.instructions.includes(`Guía ${rule}:`),`Falta guía de ${rule}`);
+      assert.ok(sent.instructions.includes('Para incumple:'),`Falta orientación de incumplimiento de ${rule}`);
       assert.equal(context.tipo,type);
       assert.equal(context.hallazgo.id,caseData.finding.id);
       assert.deepEqual(context.hallazgo.evidencia,caseData.finding.evidencia);
@@ -118,12 +120,24 @@ for(const rule of rules){
     assert.equal(JSON.stringify(caseData.stored.informe),reportBefore);
   }
 }
-for(const rule of ['E01','T02','P02']){
+for(const rule of rules){
   const caseData=limited.get(rule);
   assert.ok(caseData,`Falta hallazgo no evaluable para ${rule}`);
   const prepared=prepararContexto(caseData.stored,caseData.finding.id,'explicacion');
   assert.equal(prepared.contexto.resultado.estado,'no_evaluable');
   assert.equal(prepared.contexto.cobertura.comprobacion.estado,'insuficiente');
   assert.ok(prepared.contexto.cobertura.comprobacion.bloqueos.length>0);
+  await solicitarAyuda(prepared,{apiKey:'clave-de-prueba',endpoint:'http://127.0.0.1:9999/v1/responses',
+    fetcher:async(_url,request)=>{
+      const sent=JSON.parse(request.body);
+      assert.ok(sent.instructions.includes(`Guía ${rule}:`),`Falta guía de ${rule}`);
+      assert.ok(sent.instructions.includes('Para no_evaluable:'),`Falta orientación de cobertura de ${rule}`);
+      const raw={entradas:[
+        {pregunta:'importancia',categoria:'informacion_insuficiente',texto:'La cobertura impide concluir.',referencias:[]},
+        {pregunta:'abordaje',categoria:'decision_pendiente',texto:'Completar la entrada y repetir el análisis.',referencias:[]}
+      ]};
+      return new Response(JSON.stringify({status:'completed',output:[{type:'message',
+        content:[{type:'output_text',text:JSON.stringify(raw)}]}]}),{status:200});
+    }});
 }
-console.log('RF-20/21: diez reglas con explicación y sugerencia solicitadas; tres límites con cobertura insuficiente (proveedor controlado)');
+console.log('RF-20/21: diez reglas con guía de incumplimiento y de no evaluable (proveedor controlado)');
